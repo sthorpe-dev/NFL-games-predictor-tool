@@ -1,1 +1,1019 @@
-{}
+{
+  "season": 2026,
+  "season_type": 2,
+  "week": 15,
+  "updated_at_est": "Tuesday, Dec 15, 2026 at 01:26 PM EST",
+  "schedule_cadence": "Pre-Game Only (Locks at Kickoff) \u2022 Rollover Tue 8:30AM EST",
+  "games": [
+    {
+      "game_id": "401873124",
+      "kickoff_est": "Thu, Dec 17 \u2022 08:15 PM EST",
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "venue": "SoFi Stadium",
+      "status": "PRE-GAME PROJECTION",
+      "is_completed": false,
+      "is_live": false,
+      "home": {
+        "abbr": "LAC",
+        "name": "Los Angeles Chargers",
+        "record": "2-11",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lac.png",
+        "primary_color": "#0080C6",
+        "secondary_color": "#FFC20E",
+        "elo": 1547,
+        "off_epa": 0.06,
+        "def_epa": -0.06,
+        "win_prob": 29.5,
+        "news": [
+          "2027 NFL draft order projections for Round 1, chances for top pick after Week 14"
+        ]
+      },
+      "away": {
+        "abbr": "SF",
+        "name": "San Francisco 49ers",
+        "record": "12-1",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/sf.png",
+        "primary_color": "#AA0000",
+        "secondary_color": "#B3995D",
+        "elo": 1663,
+        "off_epa": 0.12,
+        "def_epa": -0.05,
+        "win_prob": 70.5,
+        "news": []
+      },
+      "betting": {
+        "home_spread": 10.8,
+        "over_under": 50.4,
+        "home_ml": 505,
+        "away_ml": -710,
+        "books_sampled": 9,
+        "vig_free_home_pct": 15.9,
+        "model_edge_pct": 13.6
+      },
+      "weather": {
+        "summary": "Climate Controlled (Dome)",
+        "temp_f": 72,
+        "wind_mph": 0,
+        "precip_prob": 0,
+        "impact_score": 0.0,
+        "note": "Zero wind or precipitation drag; optimal passing conditions."
+      },
+      "prediction": {
+        "winner": "SF",
+        "winner_name": "San Francisco 49ers",
+        "winner_color": "#AA0000",
+        "confidence_pct": 70.5,
+        "projected_home_margin": -5.8
+      }
+    },
+    {
+      "game_id": "401873125",
+      "kickoff_est": "Sat, Dec 19 \u2022 05:00 PM EST",
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "venue": "Lincoln Financial Field",
+      "status": "PRE-GAME PROJECTION",
+      "is_completed": false,
+      "is_live": false,
+      "home": {
+        "abbr": "PHI",
+        "name": "Philadelphia Eagles",
+        "record": "4-9",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/phi.png",
+        "primary_color": "#004C54",
+        "secondary_color": "#A5ACAF",
+        "elo": 1641,
+        "off_epa": 0.13,
+        "def_epa": -0.08,
+        "win_prob": 43.8,
+        "news": [
+          "Sirianni rejects notion losing better for Eagles: 'We're fighting for our lives'"
+        ]
+      },
+      "away": {
+        "abbr": "SEA",
+        "name": "Seattle Seahawks",
+        "record": "8-5",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/sea.png",
+        "primary_color": "#002244",
+        "secondary_color": "#69BE28",
+        "elo": 1558,
+        "off_epa": 0.05,
+        "def_epa": -0.02,
+        "win_prob": 56.2,
+        "news": []
+      },
+      "betting": {
+        "home_spread": 11.5,
+        "over_under": 39.4,
+        "home_ml": 483,
+        "away_ml": -673,
+        "books_sampled": 9,
+        "vig_free_home_pct": 16.5,
+        "model_edge_pct": 27.3
+      },
+      "weather": {
+        "summary": "42\u00b0F \u2022 Wind 2 mph \u2022 Precip 0%",
+        "temp_f": 42,
+        "wind_mph": 2,
+        "precip_prob": 0,
+        "impact_score": 0.0,
+        "note": "Clean outdoor conditions; minimal meteorological drag."
+      },
+      "prediction": {
+        "winner": "SEA",
+        "winner_name": "Seattle Seahawks",
+        "winner_color": "#002244",
+        "confidence_pct": 56.2,
+        "projected_home_margin": -1.8
+      }
+    },
+    {
+      "game_id": "401873126",
+      "kickoff_est": "Sat, Dec 19 \u2022 08:20 PM EST",
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "venue": "Highmark Stadium",
+      "status": "PRE-GAME PROJECTION",
+      "is_completed": false,
+      "is_live": false,
+      "home": {
+        "abbr": "BUF",
+        "name": "Buffalo Bills",
+        "record": "11-2",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/buf.png",
+        "primary_color": "#00338D",
+        "secondary_color": "#C60C30",
+        "elo": 1737,
+        "off_epa": 0.16,
+        "def_epa": -0.05,
+        "win_prob": 65.7,
+        "news": []
+      },
+      "away": {
+        "abbr": "CHI",
+        "name": "Chicago Bears",
+        "record": "11-2",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/chi.png",
+        "primary_color": "#0B162A",
+        "secondary_color": "#C83803",
+        "elo": 1550,
+        "off_epa": 0.01,
+        "def_epa": -0.04,
+        "win_prob": 34.3,
+        "news": [
+          "Governor signs legislation aimed to create path for Bears to stay in Illinois"
+        ]
+      },
+      "betting": {
+        "home_spread": -2.5,
+        "over_under": 56.6,
+        "home_ml": -148,
+        "away_ml": 125,
+        "books_sampled": 9,
+        "vig_free_home_pct": 57.3,
+        "model_edge_pct": 8.4
+      },
+      "weather": {
+        "summary": "30\u00b0F \u2022 Wind 4 mph \u2022 Precip 6%",
+        "temp_f": 30,
+        "wind_mph": 4,
+        "precip_prob": 6,
+        "impact_score": 0.0,
+        "note": "Clean outdoor conditions; minimal meteorological drag."
+      },
+      "prediction": {
+        "winner": "BUF",
+        "winner_name": "Buffalo Bills",
+        "winner_color": "#00338D",
+        "confidence_pct": 65.7,
+        "projected_home_margin": 4.5
+      }
+    },
+    {
+      "game_id": "401873133",
+      "kickoff_est": "Sun, Dec 20 \u2022 01:00 PM EST",
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "venue": "Lambeau Field",
+      "status": "PRE-GAME PROJECTION",
+      "is_completed": false,
+      "is_live": false,
+      "home": {
+        "abbr": "GB",
+        "name": "Green Bay Packers",
+        "record": "7-6",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/gb.png",
+        "primary_color": "#203731",
+        "secondary_color": "#FFB612",
+        "elo": 1633,
+        "off_epa": 0.1,
+        "def_epa": -0.04,
+        "win_prob": 74.0,
+        "news": [
+          "Seven things Solak thinks for NFL Week 15: Takes on Packers, Aaron Glenn, Chiefs"
+        ]
+      },
+      "away": {
+        "abbr": "MIA",
+        "name": "Miami Dolphins",
+        "record": "1-12",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/mia.png",
+        "primary_color": "#008E97",
+        "secondary_color": "#FC4C02",
+        "elo": 1447,
+        "off_epa": 0.05,
+        "def_epa": 0.0,
+        "win_prob": 26.0,
+        "news": [
+          "2027 NFL draft order projections for Round 1, chances for top pick after Week 14"
+        ]
+      },
+      "betting": {
+        "home_spread": -13.4,
+        "over_under": 42.6,
+        "home_ml": -976,
+        "away_ml": 635,
+        "books_sampled": 9,
+        "vig_free_home_pct": 87.0,
+        "model_edge_pct": -13.0
+      },
+      "weather": {
+        "summary": "40\u00b0F \u2022 Wind 18 mph \u2022 Precip 8%",
+        "temp_f": 40,
+        "wind_mph": 18,
+        "precip_prob": 8,
+        "impact_score": -0.016,
+        "note": "High crosswinds (18 mph) compress aDOT & FG accuracy"
+      },
+      "prediction": {
+        "winner": "GB",
+        "winner_name": "Green Bay Packers",
+        "winner_color": "#203731",
+        "confidence_pct": 74.0,
+        "projected_home_margin": 6.8
+      }
+    },
+    {
+      "game_id": "401873131",
+      "kickoff_est": "Sun, Dec 20 \u2022 01:00 PM EST",
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "venue": "Nissan Stadium",
+      "status": "PRE-GAME PROJECTION",
+      "is_completed": false,
+      "is_live": false,
+      "home": {
+        "abbr": "TEN",
+        "name": "Tennessee Titans",
+        "record": "2-11",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ten.png",
+        "primary_color": "#0C2340",
+        "secondary_color": "#4B92DB",
+        "elo": 1402,
+        "off_epa": -0.07,
+        "def_epa": 0.03,
+        "win_prob": 43.0,
+        "news": [
+          "2027 NFL draft order projections for Round 1, chances for top pick after Week 14"
+        ]
+      },
+      "away": {
+        "abbr": "IND",
+        "name": "Indianapolis Colts",
+        "record": "4-9",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ind.png",
+        "primary_color": "#002C5F",
+        "secondary_color": "#A2AAAD",
+        "elo": 1474,
+        "off_epa": 0.02,
+        "def_epa": 0.01,
+        "win_prob": 57.0,
+        "news": []
+      },
+      "betting": {
+        "home_spread": -0.3,
+        "over_under": 47.9,
+        "home_ml": -111,
+        "away_ml": -108,
+        "books_sampled": 9,
+        "vig_free_home_pct": 50.3,
+        "model_edge_pct": -7.4
+      },
+      "weather": {
+        "summary": "50\u00b0F \u2022 Wind 5 mph \u2022 Precip 0%",
+        "temp_f": 50,
+        "wind_mph": 5,
+        "precip_prob": 0,
+        "impact_score": 0.0,
+        "note": "Clean outdoor conditions; minimal meteorological drag."
+      },
+      "prediction": {
+        "winner": "IND",
+        "winner_name": "Indianapolis Colts",
+        "winner_color": "#002C5F",
+        "confidence_pct": 57.0,
+        "projected_home_margin": -2.0
+      }
+    },
+    {
+      "game_id": "401873130",
+      "kickoff_est": "Sun, Dec 20 \u2022 01:00 PM EST",
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "venue": "MetLife Stadium",
+      "status": "PRE-GAME PROJECTION",
+      "is_completed": false,
+      "is_live": false,
+      "home": {
+        "abbr": "NYG",
+        "name": "New York Giants",
+        "record": "7-5-1",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/nyg.png",
+        "primary_color": "#0B2265",
+        "secondary_color": "#A71930",
+        "elo": 1459,
+        "off_epa": -0.09,
+        "def_epa": 0.04,
+        "win_prob": 46.9,
+        "news": []
+      },
+      "away": {
+        "abbr": "CLE",
+        "name": "Cleveland Browns",
+        "record": "8-5",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cle.png",
+        "primary_color": "#311D00",
+        "secondary_color": "#FF3C00",
+        "elo": 1483,
+        "off_epa": -0.05,
+        "def_epa": -0.06,
+        "win_prob": 53.1,
+        "news": []
+      },
+      "betting": {
+        "home_spread": -2.9,
+        "over_under": 40.1,
+        "home_ml": -155,
+        "away_ml": 131,
+        "books_sampled": 9,
+        "vig_free_home_pct": 58.4,
+        "model_edge_pct": -11.5
+      },
+      "weather": {
+        "summary": "41\u00b0F \u2022 Wind 5 mph \u2022 Precip 1%",
+        "temp_f": 41,
+        "wind_mph": 5,
+        "precip_prob": 1,
+        "impact_score": 0.0,
+        "note": "Clean outdoor conditions; minimal meteorological drag."
+      },
+      "prediction": {
+        "winner": "CLE",
+        "winner_name": "Cleveland Browns",
+        "winner_color": "#311D00",
+        "confidence_pct": 53.1,
+        "projected_home_margin": -0.9
+      }
+    },
+    {
+      "game_id": "401873128",
+      "kickoff_est": "Sun, Dec 20 \u2022 01:00 PM EST",
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "venue": "Acrisure Stadium",
+      "status": "PRE-GAME PROJECTION",
+      "is_completed": false,
+      "is_live": false,
+      "home": {
+        "abbr": "PIT",
+        "name": "Pittsburgh Steelers",
+        "record": "8-5",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/pit.png",
+        "primary_color": "#FFB612",
+        "secondary_color": "#101820",
+        "elo": 1630,
+        "off_epa": 0.03,
+        "def_epa": -0.09,
+        "win_prob": 47.0,
+        "news": [
+          "Why Stephen A. hopes Steelers miss playoffs",
+          "Trevor Lawrence reports concussion symptoms after win over Steelers"
+        ]
+      },
+      "away": {
+        "abbr": "BAL",
+        "name": "Baltimore Ravens",
+        "record": "4-9",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/bal.png",
+        "primary_color": "#241773",
+        "secondary_color": "#9E7C0C",
+        "elo": 1594,
+        "off_epa": 0.14,
+        "def_epa": -0.07,
+        "win_prob": 53.0,
+        "news": [
+          "Ravens not ruling QB Lamar Jackson out despite long playoff odds"
+        ]
+      },
+      "betting": {
+        "home_spread": -2.5,
+        "over_under": 38.8,
+        "home_ml": -143,
+        "away_ml": 120,
+        "books_sampled": 9,
+        "vig_free_home_pct": 56.4,
+        "model_edge_pct": -9.4
+      },
+      "weather": {
+        "summary": "42\u00b0F \u2022 Wind 9 mph \u2022 Precip 4%",
+        "temp_f": 42,
+        "wind_mph": 9,
+        "precip_prob": 4,
+        "impact_score": 0.0,
+        "note": "Clean outdoor conditions; minimal meteorological drag."
+      },
+      "prediction": {
+        "winner": "BAL",
+        "winner_name": "Baltimore Ravens",
+        "winner_color": "#241773",
+        "confidence_pct": 53.0,
+        "projected_home_margin": -0.9
+      }
+    },
+    {
+      "game_id": "401873134",
+      "kickoff_est": "Sun, Dec 20 \u2022 01:00 PM EST",
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "venue": "Raymond James Stadium",
+      "status": "PRE-GAME PROJECTION",
+      "is_completed": false,
+      "is_live": false,
+      "home": {
+        "abbr": "TB",
+        "name": "Tampa Bay Buccaneers",
+        "record": "5-8",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/tb.png",
+        "primary_color": "#D50A0A",
+        "secondary_color": "#34302B",
+        "elo": 1569,
+        "off_epa": 0.08,
+        "def_epa": 0.01,
+        "win_prob": 69.7,
+        "news": []
+      },
+      "away": {
+        "abbr": "NO",
+        "name": "New Orleans Saints",
+        "record": "3-10",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/no.png",
+        "primary_color": "#D3BC8D",
+        "secondary_color": "#101820",
+        "elo": 1412,
+        "off_epa": -0.03,
+        "def_epa": 0.02,
+        "win_prob": 30.3,
+        "news": []
+      },
+      "betting": {
+        "home_spread": -6.5,
+        "over_under": 43.0,
+        "home_ml": -308,
+        "away_ml": 249,
+        "books_sampled": 9,
+        "vig_free_home_pct": 72.5,
+        "model_edge_pct": -2.8
+      },
+      "weather": {
+        "summary": "56\u00b0F \u2022 Wind 6 mph \u2022 Precip 1%",
+        "temp_f": 56,
+        "wind_mph": 6,
+        "precip_prob": 1,
+        "impact_score": 0.0,
+        "note": "Clean outdoor conditions; minimal meteorological drag."
+      },
+      "prediction": {
+        "winner": "TB",
+        "winner_name": "Tampa Bay Buccaneers",
+        "winner_color": "#D50A0A",
+        "confidence_pct": 69.7,
+        "projected_home_margin": 5.6
+      }
+    },
+    {
+      "game_id": "401873127",
+      "kickoff_est": "Sun, Dec 20 \u2022 01:00 PM EST",
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "venue": "Northwest Stadium",
+      "status": "PRE-GAME PROJECTION",
+      "is_completed": false,
+      "is_live": false,
+      "home": {
+        "abbr": "WAS",
+        "name": "Washington Commanders",
+        "record": "6-6-1",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/wsh.png",
+        "primary_color": "#5A1414",
+        "secondary_color": "#FFB612",
+        "elo": 1597,
+        "off_epa": 0.1,
+        "def_epa": 0.02,
+        "win_prob": 66.0,
+        "news": []
+      },
+      "away": {
+        "abbr": "ATL",
+        "name": "Atlanta Falcons",
+        "record": "3-10",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/atl.png",
+        "primary_color": "#A71930",
+        "secondary_color": "#000000",
+        "elo": 1447,
+        "off_epa": 0.02,
+        "def_epa": 0.01,
+        "win_prob": 34.0,
+        "news": []
+      },
+      "betting": {
+        "home_spread": -5.5,
+        "over_under": 41.6,
+        "home_ml": -254,
+        "away_ml": 208,
+        "books_sampled": 9,
+        "vig_free_home_pct": 68.8,
+        "model_edge_pct": -2.9
+      },
+      "weather": {
+        "summary": "45\u00b0F \u2022 Wind 7 mph \u2022 Precip 1%",
+        "temp_f": 45,
+        "wind_mph": 7,
+        "precip_prob": 1,
+        "impact_score": 0.0,
+        "note": "Clean outdoor conditions; minimal meteorological drag."
+      },
+      "prediction": {
+        "winner": "WAS",
+        "winner_name": "Washington Commanders",
+        "winner_color": "#5A1414",
+        "confidence_pct": 66.0,
+        "projected_home_margin": 4.6
+      }
+    },
+    {
+      "game_id": "401873129",
+      "kickoff_est": "Sun, Dec 20 \u2022 01:00 PM EST",
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "venue": "Bank of America Stadium",
+      "status": "PRE-GAME PROJECTION",
+      "is_completed": false,
+      "is_live": false,
+      "home": {
+        "abbr": "CAR",
+        "name": "Carolina Panthers",
+        "record": "7-6",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/car.png",
+        "primary_color": "#0085CA",
+        "secondary_color": "#101820",
+        "elo": 1463,
+        "off_epa": -0.07,
+        "def_epa": 0.06,
+        "win_prob": 31.1,
+        "news": []
+      },
+      "away": {
+        "abbr": "CIN",
+        "name": "Cincinnati Bengals",
+        "record": "9-4",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cin.png",
+        "primary_color": "#FB4F14",
+        "secondary_color": "#000000",
+        "elo": 1596,
+        "off_epa": 0.11,
+        "def_epa": 0.02,
+        "win_prob": 68.9,
+        "news": [
+          "He's not WR1, but Bengals star Tee Higgins is a vital X factor"
+        ]
+      },
+      "betting": {
+        "home_spread": 3.5,
+        "over_under": 55.8,
+        "home_ml": 165,
+        "away_ml": -197,
+        "books_sampled": 9,
+        "vig_free_home_pct": 36.2,
+        "model_edge_pct": -5.1
+      },
+      "weather": {
+        "summary": "52\u00b0F \u2022 Wind 5 mph \u2022 Precip 2%",
+        "temp_f": 52,
+        "wind_mph": 5,
+        "precip_prob": 2,
+        "impact_score": 0.0,
+        "note": "Clean outdoor conditions; minimal meteorological drag."
+      },
+      "prediction": {
+        "winner": "CIN",
+        "winner_name": "Cincinnati Bengals",
+        "winner_color": "#FB4F14",
+        "confidence_pct": 68.9,
+        "projected_home_margin": -5.4
+      }
+    },
+    {
+      "game_id": "401873132",
+      "kickoff_est": "Sun, Dec 20 \u2022 01:00 PM EST",
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "venue": "Reliant Stadium",
+      "status": "PRE-GAME PROJECTION",
+      "is_completed": false,
+      "is_live": false,
+      "home": {
+        "abbr": "HOU",
+        "name": "Houston Texans",
+        "record": "5-8",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/hou.png",
+        "primary_color": "#03202F",
+        "secondary_color": "#A71930",
+        "elo": 1574,
+        "off_epa": 0.05,
+        "def_epa": -0.05,
+        "win_prob": 67.0,
+        "news": []
+      },
+      "away": {
+        "abbr": "JAX",
+        "name": "Jacksonville Jaguars",
+        "record": "9-4",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/jax.png",
+        "primary_color": "#006778",
+        "secondary_color": "#D7A22A",
+        "elo": 1491,
+        "off_epa": -0.02,
+        "def_epa": 0.04,
+        "win_prob": 33.0,
+        "news": [
+          "Fantasy football buzz: Lawrence helps Meyers shine, but the QB may miss Week 15",
+          "Dobbins says Jaguars debut shows he was 'done dirty' by Broncos"
+        ]
+      },
+      "betting": {
+        "home_spread": -3.5,
+        "over_under": 42.6,
+        "home_ml": -184,
+        "away_ml": 155,
+        "books_sampled": 9,
+        "vig_free_home_pct": 62.3,
+        "model_edge_pct": 4.7
+      },
+      "weather": {
+        "summary": "Climate Controlled (Retractable)",
+        "temp_f": 72,
+        "wind_mph": 0,
+        "precip_prob": 0,
+        "impact_score": 0.0,
+        "note": "Zero wind or precipitation drag; optimal passing conditions."
+      },
+      "prediction": {
+        "winner": "HOU",
+        "winner_name": "Houston Texans",
+        "winner_color": "#03202F",
+        "confidence_pct": 67.0,
+        "projected_home_margin": 4.8
+      }
+    },
+    {
+      "game_id": "401873135",
+      "kickoff_est": "Sun, Dec 20 \u2022 04:05 PM EST",
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "venue": "State Farm Stadium",
+      "status": "PRE-GAME PROJECTION",
+      "is_completed": false,
+      "is_live": false,
+      "home": {
+        "abbr": "ARI",
+        "name": "Arizona Cardinals",
+        "record": "4-9",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ari.png",
+        "primary_color": "#97233F",
+        "secondary_color": "#000000",
+        "elo": 1486,
+        "off_epa": -0.01,
+        "def_epa": 0.03,
+        "win_prob": 46.0,
+        "news": []
+      },
+      "away": {
+        "abbr": "NYJ",
+        "name": "New York Jets",
+        "record": "4-9",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/nyj.png",
+        "primary_color": "#125740",
+        "secondary_color": "#000000",
+        "elo": 1419,
+        "off_epa": -0.04,
+        "def_epa": -0.03,
+        "win_prob": 54.0,
+        "news": []
+      },
+      "betting": {
+        "home_spread": 3.4,
+        "over_under": 43.5,
+        "home_ml": 155,
+        "away_ml": -184,
+        "books_sampled": 9,
+        "vig_free_home_pct": 37.8,
+        "model_edge_pct": 8.2
+      },
+      "weather": {
+        "summary": "Climate Controlled (Retractable)",
+        "temp_f": 72,
+        "wind_mph": 0,
+        "precip_prob": 0,
+        "impact_score": 0.0,
+        "note": "Zero wind or precipitation drag; optimal passing conditions."
+      },
+      "prediction": {
+        "winner": "NYJ",
+        "winner_name": "New York Jets",
+        "winner_color": "#125740",
+        "confidence_pct": 54.0,
+        "projected_home_margin": -1.2
+      }
+    },
+    {
+      "game_id": "401873137",
+      "kickoff_est": "Sun, Dec 20 \u2022 04:25 PM EST",
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "venue": "Allegiant Stadium",
+      "status": "PRE-GAME PROJECTION",
+      "is_completed": false,
+      "is_live": false,
+      "home": {
+        "abbr": "LV",
+        "name": "Las Vegas Raiders",
+        "record": "5-8",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lv.png",
+        "primary_color": "#000000",
+        "secondary_color": "#A5ACAF",
+        "elo": 1444,
+        "off_epa": -0.08,
+        "def_epa": 0.03,
+        "win_prob": 27.9,
+        "news": []
+      },
+      "away": {
+        "abbr": "DEN",
+        "name": "Denver Broncos",
+        "record": "10-3",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/den.png",
+        "primary_color": "#FB4F14",
+        "secondary_color": "#002244",
+        "elo": 1578,
+        "off_epa": 0.03,
+        "def_epa": -0.08,
+        "win_prob": 72.1,
+        "news": [
+          "Dopp: Pat Bryant is legitimately the Broncos' WR1",
+          "Dobbins says Jaguars debut shows he was 'done dirty' by Broncos"
+        ]
+      },
+      "betting": {
+        "home_spread": 6.4,
+        "over_under": 44.8,
+        "home_ml": 233,
+        "away_ml": -288,
+        "books_sampled": 9,
+        "vig_free_home_pct": 28.8,
+        "model_edge_pct": -0.8
+      },
+      "weather": {
+        "summary": "Climate Controlled (Dome)",
+        "temp_f": 72,
+        "wind_mph": 0,
+        "precip_prob": 0,
+        "impact_score": 0.0,
+        "note": "Zero wind or precipitation drag; optimal passing conditions."
+      },
+      "prediction": {
+        "winner": "DEN",
+        "winner_name": "Denver Broncos",
+        "winner_color": "#FB4F14",
+        "confidence_pct": 72.1,
+        "projected_home_margin": -6.3
+      }
+    },
+    {
+      "game_id": "401873136",
+      "kickoff_est": "Sun, Dec 20 \u2022 04:25 PM EST",
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "venue": "SoFi Stadium",
+      "status": "PRE-GAME PROJECTION",
+      "is_completed": false,
+      "is_live": false,
+      "home": {
+        "abbr": "LAR",
+        "name": "Los Angeles Rams",
+        "record": "7-6",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lar.png",
+        "primary_color": "#003594",
+        "secondary_color": "#FFA300",
+        "elo": 1593,
+        "off_epa": 0.07,
+        "def_epa": 0.0,
+        "win_prob": 60.7,
+        "news": [
+          "NFL Week 14 arrivals: Jalen Ramsey arrives to Steelers-Jaguars in style",
+          "Rams RT Warren McClendon Jr. out for season with ruptured triceps"
+        ]
+      },
+      "away": {
+        "abbr": "DAL",
+        "name": "Dallas Cowboys",
+        "record": "5-8",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/dal.png",
+        "primary_color": "#003594",
+        "secondary_color": "#869397",
+        "elo": 1492,
+        "off_epa": 0.03,
+        "def_epa": 0.01,
+        "win_prob": 39.3,
+        "news": [
+          "Is Quinnen Williams having a DPOY season for Cowboys?"
+        ]
+      },
+      "betting": {
+        "home_spread": -3.5,
+        "over_under": 51.5,
+        "home_ml": -199,
+        "away_ml": 167,
+        "books_sampled": 9,
+        "vig_free_home_pct": 63.9,
+        "model_edge_pct": -3.2
+      },
+      "weather": {
+        "summary": "Climate Controlled (Dome)",
+        "temp_f": 72,
+        "wind_mph": 0,
+        "precip_prob": 0,
+        "impact_score": 0.0,
+        "note": "Zero wind or precipitation drag; optimal passing conditions."
+      },
+      "prediction": {
+        "winner": "LAR",
+        "winner_name": "Los Angeles Rams",
+        "winner_color": "#003594",
+        "confidence_pct": 60.7,
+        "projected_home_margin": 3.1
+      }
+    },
+    {
+      "game_id": "401873138",
+      "kickoff_est": "Sun, Dec 20 \u2022 08:20 PM EST",
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "venue": "U.S. Bank Stadium",
+      "status": "PRE-GAME PROJECTION",
+      "is_completed": false,
+      "is_live": false,
+      "home": {
+        "abbr": "MIN",
+        "name": "Minnesota Vikings",
+        "record": "10-3",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/min.png",
+        "primary_color": "#4F2683",
+        "secondary_color": "#FFC62F",
+        "elo": 1675,
+        "off_epa": 0.08,
+        "def_epa": -0.09,
+        "win_prob": 52.8,
+        "news": [
+          "Vikings LB Blake Cashman acknowledges frustration with contract situation"
+        ]
+      },
+      "away": {
+        "abbr": "DET",
+        "name": "Detroit Lions",
+        "record": "10-3",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/det.png",
+        "primary_color": "#0076B6",
+        "secondary_color": "#B0B7BC",
+        "elo": 1688,
+        "off_epa": 0.17,
+        "def_epa": -0.06,
+        "win_prob": 47.2,
+        "news": []
+      },
+      "betting": {
+        "home_spread": -3.5,
+        "over_under": 45.6,
+        "home_ml": -198,
+        "away_ml": 166,
+        "books_sampled": 9,
+        "vig_free_home_pct": 63.8,
+        "model_edge_pct": -11.0
+      },
+      "weather": {
+        "summary": "Climate Controlled (Dome)",
+        "temp_f": 72,
+        "wind_mph": 0,
+        "precip_prob": 0,
+        "impact_score": 0.0,
+        "note": "Zero wind or precipitation drag; optimal passing conditions."
+      },
+      "prediction": {
+        "winner": "MIN",
+        "winner_name": "Minnesota Vikings",
+        "winner_color": "#4F2683",
+        "confidence_pct": 52.8,
+        "projected_home_margin": 0.8
+      }
+    },
+    {
+      "game_id": "401873139",
+      "kickoff_est": "Mon, Dec 21 \u2022 08:15 PM EST",
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "venue": "Arrowhead Stadium",
+      "status": "PRE-GAME PROJECTION",
+      "is_completed": false,
+      "is_live": false,
+      "home": {
+        "abbr": "KC",
+        "name": "Kansas City Chiefs",
+        "record": "9-4",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/kc.png",
+        "primary_color": "#E31837",
+        "secondary_color": "#FFB81C",
+        "elo": 1723,
+        "off_epa": 0.13,
+        "def_epa": -0.08,
+        "win_prob": 81.0,
+        "news": [
+          "Seven things Solak thinks for NFL Week 15: Takes on Packers, Aaron Glenn, Chiefs"
+        ]
+      },
+      "away": {
+        "abbr": "NE",
+        "name": "New England Patriots",
+        "record": "7-6",
+        "score": 0,
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ne.png",
+        "primary_color": "#002244",
+        "secondary_color": "#C60C30",
+        "elo": 1436,
+        "off_epa": -0.06,
+        "def_epa": 0.02,
+        "win_prob": 19.0,
+        "news": []
+      },
+      "betting": {
+        "home_spread": -10.7,
+        "over_under": 38.8,
+        "home_ml": -604,
+        "away_ml": 442,
+        "books_sampled": 9,
+        "vig_free_home_pct": 82.3,
+        "model_edge_pct": -1.4
+      },
+      "weather": {
+        "summary": "55\u00b0F \u2022 Wind 19 mph \u2022 Precip 0%",
+        "temp_f": 55,
+        "wind_mph": 19,
+        "precip_prob": 0,
+        "impact_score": -0.02,
+        "note": "High crosswinds (19 mph) compress aDOT & FG accuracy"
+      },
+      "prediction": {
+        "winner": "KC",
+        "winner_name": "Kansas City Chiefs",
+        "winner_color": "#E31837",
+        "confidence_pct": 81.0,
+        "projected_home_margin": 8.8
+      }
+    }
+  ]
+}

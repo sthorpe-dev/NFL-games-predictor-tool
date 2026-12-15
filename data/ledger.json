@@ -1,4 +1,203 @@
 {
-  "summary": {},
-  "picks": {}
+  "summary": {
+    "launch_date_est": "2026-12-15",
+    "correct_predictions": 0,
+    "total_graded": 0,
+    "accuracy_pct": 0.0,
+    "last_graded_est": "2026-12-15 01:26 PM EST"
+  },
+  "picks": {
+    "401873124": {
+      "game_id": "401873124",
+      "season": 2026,
+      "season_type": 2,
+      "week": 15,
+      "matchup": "SF @ LAC",
+      "predicted_winner": "SF",
+      "win_prob_pct": 70.5,
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "graded": false,
+      "correct": null
+    },
+    "401873125": {
+      "game_id": "401873125",
+      "season": 2026,
+      "season_type": 2,
+      "week": 15,
+      "matchup": "SEA @ PHI",
+      "predicted_winner": "SEA",
+      "win_prob_pct": 56.2,
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "graded": false,
+      "correct": null
+    },
+    "401873126": {
+      "game_id": "401873126",
+      "season": 2026,
+      "season_type": 2,
+      "week": 15,
+      "matchup": "CHI @ BUF",
+      "predicted_winner": "BUF",
+      "win_prob_pct": 65.7,
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "graded": false,
+      "correct": null
+    },
+    "401873133": {
+      "game_id": "401873133",
+      "season": 2026,
+      "season_type": 2,
+      "week": 15,
+      "matchup": "MIA @ GB",
+      "predicted_winner": "GB",
+      "win_prob_pct": 74.0,
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "graded": false,
+      "correct": null
+    },
+    "401873131": {
+      "game_id": "401873131",
+      "season": 2026,
+      "season_type": 2,
+      "week": 15,
+      "matchup": "IND @ TEN",
+      "predicted_winner": "IND",
+      "win_prob_pct": 57.0,
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "graded": false,
+      "correct": null
+    },
+    "401873130": {
+      "game_id": "401873130",
+      "season": 2026,
+      "season_type": 2,
+      "week": 15,
+      "matchup": "CLE @ NYG",
+      "predicted_winner": "CLE",
+      "win_prob_pct": 53.1,
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "graded": false,
+      "correct": null
+    },
+    "401873128": {
+      "game_id": "401873128",
+      "season": 2026,
+      "season_type": 2,
+      "week": 15,
+      "matchup": "BAL @ PIT",
+      "predicted_winner": "BAL",
+      "win_prob_pct": 53.0,
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "graded": false,
+      "correct": null
+    },
+    "401873134": {
+      "game_id": "401873134",
+      "season": 2026,
+      "season_type": 2,
+      "week": 15,
+      "matchup": "NO @ TB",
+      "predicted_winner": "TB",
+      "win_prob_pct": 69.7,
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "graded": false,
+      "correct": null
+    },
+    "401873127": {
+      "game_id": "401873127",
+      "season": 2026,
+      "season_type": 2,
+      "week": 15,
+      "matchup": "ATL @ WAS",
+      "predicted_winner": "WAS",
+      "win_prob_pct": 66.0,
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "graded": false,
+      "correct": null
+    },
+    "401873129": {
+      "game_id": "401873129",
+      "season": 2026,
+      "season_type": 2,
+      "week": 15,
+      "matchup": "CIN @ CAR",
+      "predicted_winner": "CIN",
+      "win_prob_pct": 68.9,
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "graded": false,
+      "correct": null
+    },
+    "401873132": {
+      "game_id": "401873132",
+      "season": 2026,
+      "season_type": 2,
+      "week": 15,
+      "matchup": "JAX @ HOU",
+      "predicted_winner": "HOU",
+      "win_prob_pct": 67.0,
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "graded": false,
+      "correct": null
+    },
+    "401873135": {
+      "game_id": "401873135",
+      "season": 2026,
+      "season_type": 2,
+      "week": 15,
+      "matchup": "NYJ @ ARI",
+      "predicted_winner": "NYJ",
+      "win_prob_pct": 54.0,
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "graded": false,
+      "correct": null
+    },
+    "401873137": {
+      "game_id": "401873137",
+      "season": 2026,
+      "season_type": 2,
+      "week": 15,
+      "matchup": "DEN @ LV",
+      "predicted_winner": "DEN",
+      "win_prob_pct": 72.1,
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "graded": false,
+      "correct": null
+    },
+    "401873136": {
+      "game_id": "401873136",
+      "season": 2026,
+      "season_type": 2,
+      "week": 15,
+      "matchup": "DAL @ LAR",
+      "predicted_winner": "LAR",
+      "win_prob_pct": 60.7,
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "graded": false,
+      "correct": null
+    },
+    "401873138": {
+      "game_id": "401873138",
+      "season": 2026,
+      "season_type": 2,
+      "week": 15,
+      "matchup": "DET @ MIN",
+      "predicted_winner": "MIN",
+      "win_prob_pct": 52.8,
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "graded": false,
+      "correct": null
+    },
+    "401873139": {
+      "game_id": "401873139",
+      "season": 2026,
+      "season_type": 2,
+      "week": 15,
+      "matchup": "NE @ KC",
+      "predicted_winner": "KC",
+      "win_prob_pct": 81.0,
+      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "graded": false,
+      "correct": null
+    }
+  }
 }
