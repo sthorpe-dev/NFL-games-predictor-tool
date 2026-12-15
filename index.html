@@ -90,4 +90,532 @@
           </div>
         </div>
         <div class="space-y-2">
-          <div class="w-full bg-slate-800 h-2 rounded-full overflow
+          <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+            <div id="accuracy-bar" class="bg-gradient-to-r from-emerald-400 to-cyan-400 h-full transition-all duration-700" style="width: 0%"></div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-emerald-300/90 font-semibold">
+            <span id="last-graded-label" class="text-slate-400 font-normal">Immutable Ledger</span>
+            <span class="group-hover:translate-x-0.5 transition">Audit Past Picks →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: Active Week Matchup Cards Grid -->
+    <section id="view-slate" class="space-y-4">
+      <div id="games-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- VIEW 2: Historical Graded Picks Audit Ledger -->
+    <section id="view-ledger" class="hidden space-y-5">
+      <!-- Summary KPI Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="glass rounded-xl p-4">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Graded Hits</div>
+          <div id="kpi-hits" class="mono text-2xl font-extrabold text-emerald-400 mt-1">0</div>
+        </div>
+        <div class="glass rounded-xl p-4">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Graded Misses</div>
+          <div id="kpi-misses" class="mono text-2xl font-extrabold text-rose-400 mt-1">0</div>
+        </div>
+        <div class="glass rounded-xl p-4">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">High-Conf (≥65%) Win %</div>
+          <div id="kpi-high-conf" class="mono text-2xl font-extrabold text-cyan-300 mt-1">--%</div>
+        </div>
+        <div class="glass rounded-xl p-4">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Pending Pre-Game Locks</div>
+          <div id="kpi-pending" class="mono text-2xl font-extrabold text-amber-300 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Ledger Filter Bar -->
+      <div class="glass rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1">Outcome:</span>
+          <button onclick="setLedgerStatusFilter('graded')" id="lstatus-graded"
+                  class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition">
+            Graded Only
+          </button>
+          <button onclick="setLedgerStatusFilter('hits')" id="lstatus-hits"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 transition">
+            ✓ Hits
+          </button>
+          <button onclick="setLedgerStatusFilter('misses')" id="lstatus-misses"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 transition">
+            ✕ Misses
+          </button>
+          <button onclick="setLedgerStatusFilter('all')" id="lstatus-all"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 transition">
+            All (Incl. Upcoming Locks)
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label for="week-select" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Week:</label>
+          <select id="week-select" onchange="renderLedgerTable()"
+                  class="bg-slate-900 border border-slate-700 text-slate-200 text-xs font-semibold rounded-lg px-3 py-1.5 focus:outline-none focus:border-emerald-400">
+            <option value="ALL">All Weeks</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Responsive Audit Ledger Table -->
+      <div class="glass rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400 bg-slate-900/60">
+                <th class="py-3.5 px-4">Week</th>
+                <th class="py-3.5 px-4">Matchup</th>
+                <th class="py-3.5 px-4">Pre-Game Locked Pick</th>
+                <th class="py-3.5 px-4 text-right">Win Prob</th>
+                <th class="py-3.5 px-4">Final Score</th>
+                <th class="py-3.5 px-4">Locked Timestamp (EST)</th>
+                <th class="py-3.5 px-4 text-right">Audit Result</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-tbody" class="divide-y divide-slate-800/70 text-xs sm:text-sm">
+              <!-- Populated dynamically from data/ledger.json -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    let ALL_GAMES = [];
+    let LEDGER_PICKS = {};
+    let LEDGER_SUMMARY = {};
+    let CURRENT_LEDGER_STATUS = 'graded';
+
+    function updateEstClock() {
+      const now = new Date();
+      const estString = now.toLocaleTimeString('en-US', {
+        timeZone: 'America/New_York',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        timeZoneName: 'short'
+      });
+      document.getElementById('live-est-clock').textContent = estString;
+    }
+    setInterval(updateEstClock, 1000);
+    updateEstClock();
+
+    function getTeamLogo(abbr) {
+      if (!abbr) return '';
+      return `https://a.espncdn.com/i/teamlogos/nfl/500/${abbr.toLowerCase()}.png`;
+    }
+
+    function switchTab(tab) {
+      const slateView = document.getElementById('view-slate');
+      const ledgerView = document.getElementById('view-ledger');
+      const btnSlate = document.getElementById('tab-btn-slate');
+      const btnLedger = document.getElementById('tab-btn-ledger');
+      const filterControls = document.getElementById('filter-controls');
+
+      if (tab === 'ledger') {
+        slateView.classList.add('hidden');
+        ledgerView.classList.remove('hidden');
+        filterControls.classList.add('hidden');
+        btnLedger.className = 'flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-emerald-500 text-slate-950 shadow flex items-center justify-center gap-1.5';
+        btnSlate.className = 'flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white';
+        renderLedgerTable();
+      } else {
+        ledgerView.classList.add('hidden');
+        slateView.classList.remove('hidden');
+        filterControls.classList.remove('hidden');
+        btnSlate.className = 'flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-emerald-500 text-slate-950 shadow';
+        btnLedger.className = 'flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white flex items-center justify-center gap-1.5';
+      }
+    }
+
+    function formatSpread(val, abbr) {
+      if (val === null || val === undefined) return 'PK';
+      return val > 0 ? `${abbr} +${val}` : (val < 0 ? `${abbr} ${val}` : 'PK');
+    }
+
+    function formatML(val) {
+      if (val === null || val === undefined) return 'N/A';
+      return val > 0 ? `+${val}` : `${val}`;
+    }
+
+    function toggleDrawer(id) {
+      const el = document.getElementById(`drawer-${id}`);
+      const btn = document.getElementById(`btn-${id}`);
+      if (el.classList.contains('hidden')) {
+        el.classList.remove('hidden');
+        btn.textContent = 'Hide Deep Analytics ↑';
+      } else {
+        el.classList.add('hidden');
+        btn.textContent = 'Deep Quant Analytics & News ↓';
+      }
+    }
+
+    function filterGames(mode) {
+      const btnAll = document.getElementById('filter-all');
+      const btnEdge = document.getElementById('filter-edge');
+      if (mode === 'edge') {
+        btnEdge.className = 'px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-bold transition';
+        btnAll.className = 'px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 font-semibold hover:bg-slate-800 transition';
+        renderGames(ALL_GAMES.filter(g => Math.abs(g.betting.model_edge_pct) >= 3.0));
+      } else {
+        btnAll.className = 'px-2.5 py-1 rounded-lg bg-slate-800 text-white font-semibold hover:bg-slate-700 transition';
+        btnEdge.className = 'px-2.5 py-1 rounded-lg bg-slate-900 text-emerald-400 border border-emerald-500/30 font-semibold hover:bg-emerald-500/10 transition';
+        renderGames(ALL_GAMES);
+      }
+    }
+
+    function setLedgerStatusFilter(status) {
+      CURRENT_LEDGER_STATUS = status;
+      ['graded', 'hits', 'misses', 'all'].forEach(key => {
+        const btn = document.getElementById(`lstatus-${key}`);
+        if (key === status) {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 transition';
+        }
+      });
+      renderLedgerTable();
+    }
+
+    function populateLedgerControlsAndKPIs() {
+      const entries = Object.values(LEDGER_PICKS);
+      const gradedEntries = entries.filter(p => p.graded && p.correct !== null);
+      const hits = gradedEntries.filter(p => p.correct === true).length;
+      const misses = gradedEntries.filter(p => p.correct === false).length;
+      const pending = entries.filter(p => !p.graded).length;
+
+      // Default to 'all' if launch week has 0 completed/graded games yet so table isn't empty on Day 1
+      if (gradedEntries.length === 0 && entries.length > 0) {
+        CURRENT_LEDGER_STATUS = 'all';
+        ['graded', 'hits', 'misses', 'all'].forEach(key => {
+          const btn = document.getElementById(`lstatus-${key}`);
+          btn.className = key === 'all'
+            ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition'
+            : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 transition';
+        });
+      }
+
+      const highConf = gradedEntries.filter(p => (p.win_prob_pct || 0) >= 65.0);
+      const highConfHits = highConf.filter(p => p.correct === true).length;
+      const highConfPct = highConf.length > 0 ? `${((highConfHits / highConf.length) * 100).toFixed(1)}%` : 'N/A';
+
+      document.getElementById('kpi-hits').textContent = hits;
+      document.getElementById('kpi-misses').textContent = misses;
+      document.getElementById('kpi-high-conf').textContent = highConfPct;
+      document.getElementById('kpi-pending').textContent = pending;
+      document.getElementById('ledger-count-pill').textContent = gradedEntries.length > 0 ? gradedEntries.length : entries.length;
+
+      // Populate Week Dropdown sorted newest week first
+      const weekSet = new Map();
+      entries.forEach(p => {
+        const stypeLabel = p.season_type === 3 ? 'Playoffs' : 'Reg';
+        const key = `${p.season}-${p.season_type}-${p.week}`;
+        const label = `${p.season} • Week ${p.week} (${stypeLabel})`;
+        weekSet.set(key, { key, label, season: p.season || 0, stype: p.season_type || 2, week: p.week || 0 });
+      });
+
+      const sortedWeeks = Array.from(weekSet.values()).sort((a, b) =>
+        (b.season - a.season) || (b.stype - a.stype) || (b.week - a.week)
+      );
+
+      const selectEl = document.getElementById('week-select');
+      selectEl.innerHTML = `<option value="ALL">All Weeks (${entries.length})</option>` +
+        sortedWeeks.map(w => `<option value="${w.key}">${w.label}</option>`).join('');
+    }
+
+    function renderLedgerTable() {
+      const tbody = document.getElementById('ledger-tbody');
+      const selectedWeek = document.getElementById('week-select').value;
+
+      let rows = Object.values(LEDGER_PICKS).filter(p => {
+        if (selectedWeek !== 'ALL') {
+          const key = `${p.season}-${p.season_type}-${p.week}`;
+          if (key !== selectedWeek) return false;
+        }
+        if (CURRENT_LEDGER_STATUS === 'graded') return p.graded === true;
+        if (CURRENT_LEDGER_STATUS === 'hits') return p.graded === true && p.correct === true;
+        if (CURRENT_LEDGER_STATUS === 'misses') return p.graded === true && p.correct === false;
+        return true; // 'all'
+      });
+
+      // Sort newest week first, then graded status
+      rows.sort((a, b) =>
+        ((b.season || 0) - (a.season || 0)) ||
+        ((b.season_type || 2) - (a.season_type || 2)) ||
+        ((b.week || 0) - (a.week || 0)) ||
+        ((b.win_prob_pct || 0) - (a.win_prob_pct || 0))
+      );
+
+      if (!rows.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-10 px-4 text-center text-slate-400">
+              No ledger entries match this filter yet. Graded picks appear automatically every Monday & Tuesday morning EST after games conclude.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(p => {
+        const parts = (p.matchup || '').split('@').map(s => s.trim());
+        const awayAbbr = parts[0] || '';
+        const homeAbbr = parts[1] || '';
+        const pickAbbr = p.predicted_winner || '';
+
+        let badgeHtml = `<span class="px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30 mono text-[11px] font-bold">LOCKED • PENDING</span>`;
+        if (p.graded) {
+          if (p.correct === true) {
+            badgeHtml = `<span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 mono text-[11px] font-bold">✓ HIT</span>`;
+          } else if (p.correct === false) {
+            badgeHtml = `<span class="px-2.5 py-1 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/40 mono text-[11px] font-bold">✕ MISS</span>`;
+          } else {
+            badgeHtml = `<span class="px-2.5 py-1 rounded-md bg-slate-700/60 text-slate-300 mono text-[11px] font-bold">PUSH / TIE</span>`;
+          }
+        }
+
+        const stypePrefix = p.season_type === 3 ? 'POST ' : 'WK ';
+
+        return `
+          <tr class="hover:bg-slate-900/50 transition">
+            <td class="py-3.5 px-4 mono text-xs text-slate-300 whitespace-nowrap">
+              ${p.season || ''} ${stypePrefix}${p.week || ''}
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <div class="flex items-center gap-2 font-semibold text-white">
+                ${awayAbbr ? `<img src="${getTeamLogo(awayAbbr)}" class="w-5 h-5 object-contain" alt="${awayAbbr}" />` : ''}
+                <span>${awayAbbr}</span>
+                <span class="text-slate-500 text-xs">@</span>
+                ${homeAbbr ? `<img src="${getTeamLogo(homeAbbr)}" class="w-5 h-5 object-contain" alt="${homeAbbr}" />` : ''}
+                <span>${homeAbbr}</span>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800">
+                ${pickAbbr ? `<img src="${getTeamLogo(pickAbbr)}" class="w-4 h-4 object-contain" alt="${pickAbbr}" />` : ''}
+                <span class="font-extrabold text-emerald-300">${pickAbbr}</span>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 text-right mono font-bold text-white whitespace-nowrap">
+              ${p.win_prob_pct ? `${p.win_prob_pct.toFixed(1)}%` : '--'}
+            </td>
+            <td class="py-3.5 px-4 mono text-xs text-slate-300 whitespace-nowrap">
+              ${p.final_score ? `<strong class="text-white">${p.final_score}</strong>` : '<span class="text-slate-500">Awaiting Final</span>'}
+            </td>
+            <td class="py-3.5 px-4 mono text-[11px] text-slate-400 whitespace-nowrap">
+              ${p.locked_at_est || '--'}
+            </td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              ${badgeHtml}
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    function renderGames(games) {
+      const container = document.getElementById('games-grid');
+      if (!games.length) {
+        container.innerHTML = `<div class="glass rounded-2xl p-8 text-center text-slate-400 col-span-full">No matchups match the current filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = games.map(g => {
+        const awayWin = g.prediction.winner === g.away.abbr;
+        const homeWin = g.prediction.winner === g.home.abbr;
+        const ledgerEntry = LEDGER_PICKS[g.game_id];
+
+        let gradeBadge = '';
+        if (ledgerEntry && ledgerEntry.graded && ledgerEntry.correct !== null) {
+          gradeBadge = ledgerEntry.correct
+            ? `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold">✓ HIT</span>`
+            : `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[11px] font-bold">✕ MISS</span>`;
+        }
+
+        const edgeVal = g.betting.model_edge_pct;
+        const edgeText = Math.abs(edgeVal) >= 1.5
+          ? `${edgeVal > 0 ? g.home.abbr : g.away.abbr} +${Math.abs(edgeVal).toFixed(1)}% vs Vig-Free Market`
+          : 'Aligned w/ Sharp Consensus';
+
+        const allNews = [
+          ...g.away.news.map(n => `<li class="text-xs text-slate-300"><strong style="color:${g.away.primary_color}" class="brightness-150">[${g.away.abbr}]</strong> ${n}</li>`),
+          ...g.home.news.map(n => `<li class="text-xs text-slate-300"><strong style="color:${g.home.primary_color}" class="brightness-150">[${g.home.abbr}]</strong> ${n}</li>`)
+        ];
+
+        return `
+        <article class="glass rounded-2xl overflow-hidden shadow-xl transition hover:border-slate-700"
+                 style="background-image: linear-gradient(115deg, ${g.away.primary_color}22 0%, rgba(15,23,42,0.94) 46%, rgba(15,23,42,0.94) 54%, ${g.home.primary_color}22 100%);">
+          <!-- Top Team Color Win-Prob Split Bar -->
+          <div class="h-1.5 w-full flex">
+            <div class="h-full transition-all" style="width:${g.away.win_prob}%; background:${g.away.primary_color}"></div>
+            <div class="h-full transition-all" style="width:${g.home.win_prob}%; background:${g.home.primary_color}"></div>
+          </div>
+
+          <div class="p-5">
+            <!-- Meta Row -->
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 mb-4">
+              <span class="mono font-medium">${g.kickoff_est}</span>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-300 font-semibold">${g.status}</span>
+                ${gradeBadge}
+              </div>
+            </div>
+
+            <!-- Teams Head-to-Head -->
+            <div class="grid grid-cols-7 items-center gap-2">
+              <!-- Away Team -->
+              <div class="col-span-3 flex flex-col items-center text-center p-2.5 rounded-xl ${awayWin ? 'ring-2 ring-emerald-400/70 bg-slate-900/60' : 'opacity-85'}">
+                <img src="${g.away.logo}" alt="${g.away.name}" class="w-14 h-14 sm:w-16 sm:h-16 object-contain drop-shadow-md" />
+                <div class="mt-2 font-extrabold text-sm sm:text-base text-white leading-tight">${g.away.name}</div>
+                <div class="text-[11px] text-slate-400 mono">${g.away.record} ${g.is_completed ? `• <strong class="text-white">Final: ${g.away.score}</strong>` : ''}</div>
+                <div class="mt-1.5 mono text-lg font-extrabold" style="color:${awayWin ? '#34D399' : '#94A3B8'}">${g.away.win_prob}%</div>
+              </div>
+
+              <!-- VS Divider -->
+              <div class="col-span-1 flex flex-col items-center justify-center text-center">
+                <span class="text-[11px] font-bold text-slate-500 uppercase">AT</span>
+                <span class="mono text-[11px] text-slate-300 mt-1 font-semibold">${formatSpread(g.betting.home_spread, g.home.abbr)}</span>
+                <span class="mono text-[10px] text-slate-400">O/U ${g.betting.over_under}</span>
+              </div>
+
+              <!-- Home Team -->
+              <div class="col-span-3 flex flex-col items-center text-center p-2.5 rounded-xl ${homeWin ? 'ring-2 ring-emerald-400/70 bg-slate-900/60' : 'opacity-85'}">
+                <img src="${g.home.logo}" alt="${g.home.name}" class="w-14 h-14 sm:w-16 sm:h-16 object-contain drop-shadow-md" />
+                <div class="mt-2 font-extrabold text-sm sm:text-base text-white leading-tight">${g.home.name}</div>
+                <div class="text-[11px] text-slate-400 mono">${g.home.record} ${g.is_completed ? `• <strong class="text-white">Final: ${g.home.score}</strong>` : ''}</div>
+                <div class="mt-1.5 mono text-lg font-extrabold" style="color:${homeWin ? '#34D399' : '#94A3B8'}">${g.home.win_prob}%</div>
+              </div>
+            </div>
+
+            <!-- Predicted Winner Callout Banner -->
+            <div class="mt-4 p-3 rounded-xl bg-slate-900/85 border border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full" style="background:${g.prediction.winner_color}"></span>
+                <div>
+                  <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Pre-Game Locked Winner</div>
+                  <div class="text-sm font-extrabold text-white">${g.prediction.winner_name} <span class="text-emerald-400 mono">(${g.prediction.confidence_pct}%)</span></div>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Market Value Signal</div>
+                <div class="mono text-xs font-semibold text-cyan-300">${edgeText}</div>
+              </div>
+            </div>
+
+            <!-- Quick Weather & Venue Strip -->
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 px-1">
+              <span>🏟️ ${g.venue}</span>
+              <span>🌤️ ${g.weather.summary}</span>
+            </div>
+
+            <!-- Expandable Deep Quant Drawer Toggle -->
+            <button id="btn-${g.game_id}" onclick="toggleDrawer('${g.game_id}')"
+                    class="mt-3 w-full py-2 rounded-lg bg-slate-800/70 hover:bg-slate-800 text-xs font-semibold text-slate-300 transition">
+              Deep Quant Analytics & News ↓
+            </button>
+
+            <!-- Deep Analytics Drawer -->
+            <div id="drawer-${g.game_id}" class="hidden mt-3 pt-3 border-t border-slate-800/90 space-y-3">
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs text-left">
+                  <thead class="text-[10px] uppercase text-slate-400 border-b border-slate-800">
+                    <tr>
+                      <th class="py-1.5">Pre-Game Metric</th>
+                      <th class="py-1.5 text-right">${g.away.abbr} (Away)</th>
+                      <th class="py-1.5 text-right">${g.home.abbr} (Home)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800/60 mono">
+                    <tr>
+                      <td class="py-1.5 font-sans text-slate-300">Dynamic Power Elo</td>
+                      <td class="py-1.5 text-right">${g.away.elo}</td>
+                      <td class="py-1.5 text-right">${g.home.elo}</td>
+                    </tr>
+                    <tr>
+                      <td class="py-1.5 font-sans text-slate-300">Offensive EPA / Play</td>
+                      <td class="py-1.5 text-right ${g.away.off_epa >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${g.away.off_epa > 0 ? '+' : ''}${g.away.off_epa.toFixed(2)}</td>
+                      <td class="py-1.5 text-right ${g.home.off_epa >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${g.home.off_epa > 0 ? '+' : ''}${g.home.off_epa.toFixed(2)}</td>
+                    </tr>
+                    <tr>
+                      <td class="py-1.5 font-sans text-slate-300">Defensive EPA Allowed (Lower = Better)</td>
+                      <td class="py-1.5 text-right ${g.away.def_epa <= 0 ? 'text-emerald-400' : 'text-rose-400'}">${g.away.def_epa > 0 ? '+' : ''}${g.away.def_epa.toFixed(2)}</td>
+                      <td class="py-1.5 text-right ${g.home.def_epa <= 0 ? 'text-emerald-400' : 'text-rose-400'}">${g.home.def_epa > 0 ? '+' : ''}${g.home.def_epa.toFixed(2)}</td>
+                    </tr>
+                    <tr>
+                      <td class="py-1.5 font-sans text-slate-300">Consensus Moneyline ${g.betting.books_sampled ? `(${g.betting.books_sampled} Books)` : ''}</td>
+                      <td class="py-1.5 text-right">${formatML(g.betting.away_ml)}</td>
+                      <td class="py-1.5 text-right">${formatML(g.betting.home_ml)}</td>
+                    </tr>
+                    <tr>
+                      <td class="py-1.5 font-sans text-slate-300">Vig-Free Sportsbook Implied %</td>
+                      <td class="py-1.5 text-right">${(100 - g.betting.vig_free_home_pct).toFixed(1)}%</td>
+                      <td class="py-1.5 text-right">${g.betting.vig_free_home_pct.toFixed(1)}%</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="p-2.5 rounded-lg bg-slate-950/70 text-[11px] text-slate-300 flex flex-wrap justify-between gap-2">
+                <span><strong class="text-cyan-400">Meteorology:</strong> ${g.weather.note}</span>
+                ${g.locked_at_est ? `<span class="mono text-[10px] text-slate-400">Snapshot: ${g.locked_at_est}</span>` : ''}
+              </div>
+
+              <div class="p-2.5 rounded-lg bg-slate-950/70 space-y-1">
+                <div class="text-[10px] uppercase tracking-wider font-bold text-amber-400">Latest Injury & Roster Impact News</div>
+                <ul class="space-y-1 list-disc list-inside">
+                  ${allNews.length ? allNews.join('') : '<li class="text-xs text-slate-400">No high-severity starter absences flagged in latest wire scan.</li>'}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    async function bootApp() {
+      try {
+        const [weekRes, ledgerRes] = await Promise.all([
+          fetch('./data/current_week.json?t=' + Date.now()),
+          fetch('./data/ledger.json?t=' + Date.now())
+        ]);
+        if (!weekRes.ok) throw new Error('Initial JSON pending first Action run');
+
+        const weekData = await weekRes.json();
+        const ledgerData = ledgerRes.ok ? await ledgerRes.json() : { summary: {}, picks: {} };
+
+        ALL_GAMES = weekData.games || [];
+        LEDGER_PICKS = ledgerData.picks || {};
+        LEDGER_SUMMARY = ledgerData.summary || {};
+
+        document.getElementById('week-badge').textContent = `${weekData.season} NFL • WEEK ${weekData.week}`;
+        document.getElementById('last-updated').textContent = `Last Pre-Game Sync: ${weekData.updated_at_est}`;
+
+        const pct = LEDGER_SUMMARY.accuracy_pct ?? 0;
+        const corr = LEDGER_SUMMARY.correct_predictions ?? 0;
+        const tot = LEDGER_SUMMARY.total_graded ?? 0;
+
+        document.getElementById('accuracy-pct').textContent = tot > 0 ? `${pct.toFixed(1)}%` : 'LIVE';
+        document.getElementById('record-fraction').textContent = `${corr} / ${tot}`;
+        document.getElementById('accuracy-bar').style.width = `${tot > 0 ? pct : 100}%`;
+        if (LEDGER_SUMMARY.launch_date_est) {
+          document.getElementById('launch-date').textContent = `Since ${LEDGER_SUMMARY.launch_date_est}`;
+        }
+        if (LEDGER_SUMMARY.last_graded_est) {
+          document.getElementById('last-graded-label').textContent = `Graded: ${LEDGER_SUMMARY.last_graded_est}`;
+        }
+
+        populateLedgerControlsAndKPIs();
+        renderGames(ALL_GAMES);
+      } catch (err) {
+        document.getElementById('last-updated').textContent = 'Awaiting initial GitHub Action run — trigger "Run workflow" in your Actions tab.';
+      }
+    }
+
+    bootApp();
+  </script>
+</body>
+</html>
