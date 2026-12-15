@@ -48,11 +48,14 @@ NFL_TEAMS = {
     "WAS": {"name": "Washington Commanders", "primary": "#5A1414", "secondary": "#FFB612", "lat": 38.9076, "lon": -76.8645, "roof": "Open", "base_elo": 1555, "off_epa": 0.10, "def_epa": 0.02}
 }
 
+
 def resolve_team_abbr(raw_name):
-    """Robustly maps any API team string ('LA Rams', 'Los Angeles Rams', 'NY Jets') to 3-letter NFL key."""
+    """Maps any API team string ('LA Rams', 'Los Angeles Rams', 'NY Jets', 'WSH') to 3-letter NFL key."""
     if not raw_name:
         return None
     clean = raw_name.strip().lower()
+    if clean == "wsh":
+        return "WAS"
     for abbr, meta in NFL_TEAMS.items():
         full = meta["name"].lower()
         mascot = full.split()[-1]
@@ -60,21 +63,28 @@ def resolve_team_abbr(raw_name):
             return abbr
     return None
 
+
 def load_json(filepath, default):
     if os.path.exists(filepath):
-        with open(filepath, "r", encoding="utf-8") as f:
-            return json.load(f)
+        try:
+            with open(filepath, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            return default
     return default
+
 
 def save_json(filepath, payload):
     os.makedirs(os.path.dirname(filepath), exist_ok=True)
     with open(filepath, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
 
+
 def american_to_prob(odds):
     if odds is None or odds == 0:
         return 0.5
     return (-odds) / ((-odds) + 100.0) if odds < 0 else 100.0 / (odds + 100.0)
+
 
 def prob_to_american(prob):
     """Converts an implied probability (0-1) into standard American Moneyline odds."""
@@ -84,6 +94,7 @@ def prob_to_american(prob):
     if p > 0.5:
         return -round((p / (1.0 - p)) * 100)
     return round(((1.0 - p) / p) * 100)
+
 
 def fetch_odds_map():
     """Fetches pre-game NFL Moneyline, Spread, and Over/Under from The Odds API v4."""
@@ -106,7 +117,7 @@ def fetch_odds_map():
         events = resp.json()
         odds_lookup = {}
         for ev in events:
-            # Skip games that have already kicked off so we never ingest live in-play odds
+            # Strict Pre-Game Rule: Skip games that have already kicked off
             commence_str = ev.get("commence_time")
             if commence_str:
                 commence_dt = datetime.datetime.fromisoformat(commence_str.replace("Z", "+00:00")).astimezone(EST)
@@ -160,22 +171,30 @@ def fetch_odds_map():
         print(f"Odds API Fetch Error: {e}")
         return {}
 
+
 def fetch_stadium_weather(team_abbr, kickoff_iso):
     meta = NFL_TEAMS[team_abbr]
     if meta["roof"] in ("Dome", "Retractable"):
         return {
             "summary": f"Climate Controlled ({meta['roof']})",
-            "temp_f": 72, "wind_mph": 0, "precip_prob": 0, "impact_score": 0.0,
+            "temp_f": 72,
+            "wind_mph": 0,
+            "precip_prob": 0,
+            "impact_score": 0.0,
             "note": "Zero wind or precipitation drag; optimal passing conditions."
         }
     try:
         dt = datetime.datetime.fromisoformat(kickoff_iso.replace("Z", "+00:00"))
         date_str = dt.strftime("%Y-%m-%d")
         params = {
-            "latitude": meta["lat"], "longitude": meta["lon"],
+            "latitude": meta["lat"],
+            "longitude": meta["lon"],
             "hourly": "temperature_2m,precipitation_probability,wind_speed_10m",
-            "temperature_unit": "fahrenheit", "wind_speed_unit": "mph",
-            "start_date": date_str, "end_date": date_str, "timezone": "UTC"
+            "temperature_unit": "fahrenheit",
+            "wind_speed_unit": "mph",
+            "start_date": date_str,
+            "end_date": date_str,
+            "timezone": "UTC"
         }
         r = requests.get("https://api.open-meteo.com/v1/forecast", params=params, timeout=10).json()
         hourly = r.get("hourly", {})
@@ -199,16 +218,22 @@ def fetch_stadium_weather(team_abbr, kickoff_iso):
 
         return {
             "summary": f"{temp}°F • Wind {wind} mph • Precip {precip}%",
-            "temp_f": temp, "wind_mph": wind, "precip_prob": precip,
+            "temp_f": temp,
+            "wind_mph": wind,
+            "precip_prob": precip,
             "impact_score": round(impact, 4),
             "note": "; ".join(notes) if notes else "Clean outdoor conditions; minimal meteorological drag."
         }
     except Exception:
         return {
-            "summary": "Outdoor Venue (Standard Forecast)",
-            "temp_f": 52, "wind_mph": 6, "precip_prob": 10, "impact_score": 0.0,
+            "summary": "Outdoor Venue (Forecast Pending)",
+            "temp_f": 50,
+            "wind_mph": 6,
+            "precip_prob": 10,
+            "impact_score": 0.0,
             "note": "Standard seasonal outdoor conditions."
         }
+
 
 def fetch_nfl_news():
     try:
@@ -219,6 +244,7 @@ def fetch_nfl_news():
         ]
     except Exception:
         return []
+
 
 def score_team_news(team_abbr, articles):
     team_name = NFL_TEAMS[team_abbr]["name"]
@@ -233,10 +259,13 @@ def score_team_news(team_abbr, articles):
         if mascot in blob or city in blob:
             matched.append(art["headline"])
             for w in neg_terms:
-                if w in blob: delta -= 0.008
+                if w in blob:
+                    delta -= 0.008
             for w in pos_terms:
-                if w in blob: delta += 0.006
+                if w in blob:
+                    delta += 0.006
     return matched[:2], max(-0.045, min(0.035, delta))
+
 
 def parse_record(rec_str):
     try:
@@ -247,7 +276,9 @@ def parse_record(rec_str):
     except Exception:
         return 0.5
 
+
 def grade_completed_games(ledger):
+    """Grades any ungraded pre-game picks in ledger.json against ESPN final scores."""
     picks = ledger.get("picks", {})
     checked_weeks = set((p["season"], p["season_type"], p["week"]) for p in picks.values() if not p.get("graded"))
 
@@ -286,20 +317,56 @@ def grade_completed_games(ledger):
     }
     return ledger
 
+
 def fetch_active_scoreboard(existing_state):
-    base_resp = requests.get("https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard", timeout=15).json()
+    """
+    Tuesday Morning EST Rollover Logic:
+    - Monday (weekday 0): Keep the active week on screen so Sunday results & MNF stay visible.
+    - Tuesday+ (weekday >= 1): Roll over to the upcoming NFL week immediately.
+      Because ESPN's default /scoreboard endpoint waits until Wednesday ~3 AM EST to flip,
+      if it returns a 100% completed slate on Tuesday, we explicitly request (api_week + 1).
+    """
+    base_resp = requests.get(
+        "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",
+        timeout=15
+    ).json()
     api_week = base_resp.get("week", {}).get("number", 1)
     api_stype = base_resp.get("season", {}).get("type", 2)
     api_year = base_resp.get("season", {}).get("year", NOW_EST.year)
 
-    weekday_est = NOW_EST.weekday()  # Mon=0, Tue=1, Wed=2
+    weekday_est = NOW_EST.weekday()  # Mon=0, Tue=1, Wed=2, Thu=3, Fri=4, Sat=5, Sun=6
     prev_week = existing_state.get("week")
     prev_stype = existing_state.get("season_type")
 
-    if weekday_est in (0, 1) and prev_week and (prev_week != api_week):
+    # On Mondays Only: Hold current week if the external API ever flips early
+    if weekday_est == 0 and prev_week and (prev_week != api_week):
         locked_url = f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={api_year}&seasontype={prev_stype}&week={prev_week}"
         return requests.get(locked_url, timeout=15).json()
+
+    # On Tuesday Morning+: Force advance to next week if ESPN default slate is already 100% completed
+    events = base_resp.get("events", [])
+    all_completed = len(events) > 0 and all(
+        ev.get("competitions", [{}])[0].get("status", {}).get("type", {}).get("completed", False)
+        for ev in events
+    )
+
+    if weekday_est >= 1 and all_completed:
+        next_week = api_week + 1
+        next_stype = api_stype
+
+        # Handle Regular Season (18 weeks) -> Postseason (seasontype 3, week 1) transition
+        if api_stype == 2 and next_week > 18:
+            next_stype = 3
+            next_week = 1
+
+        next_url = f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={api_year}&seasontype={next_stype}&week={next_week}"
+        next_resp = requests.get(next_url, timeout=15).json()
+        if next_resp.get("events"):
+            print(f"Tuesday+ Rollover Triggered: Advancing from completed Week {api_week} to upcoming Week {next_week}.")
+            return next_resp
+
     return base_resp
+
 
 def run_pipeline():
     existing_state = load_json(CURRENT_WEEK_FILE, {})
@@ -308,7 +375,9 @@ def run_pipeline():
     ledger = load_json(LEDGER_FILE, {
         "summary": {
             "launch_date_est": NOW_EST.strftime("%Y-%m-%d"),
-            "correct_predictions": 0, "total_graded": 0, "accuracy_pct": 0.0,
+            "correct_predictions": 0,
+            "total_graded": 0,
+            "accuracy_pct": 0.0,
             "last_graded_est": NOW_EST.strftime("%Y-%m-%d %I:%M %p %Z")
         },
         "picks": {}
@@ -345,7 +414,7 @@ def run_pipeline():
         h_rec = home_c.get("records", [{}])[0].get("summary", "0-0")
         a_rec = away_c.get("records", [{}])[0].get("summary", "0-0")
 
-        # STRICT PRE-GAME LOCK: If game has kicked off and we already froze a pre-game card, NEVER overwrite its analytics/odds!
+        # STRICT PRE-GAME LOCK: Once a game kicks off, NEVER recalculate its pre-game odds, weather, or win %
         if has_kicked_off and gid in existing_games_by_id:
             frozen_card = existing_games_by_id[gid]
             frozen_card["is_completed"] = is_completed
@@ -366,7 +435,7 @@ def run_pipeline():
         epa_diff = (h_meta["off_epa"] - h_meta["def_epa"]) - (a_meta["off_epa"] - a_meta["def_epa"])
         epa_home_prob = 1.0 / (1.0 + math.exp(-epa_diff * 5.2))
 
-        # 2. Pre-Game Sportsbook Odds (The Odds API -> ESPN Odds -> Elo-Derived Closing Line Fallback)
+        # 2. Pre-Game Sportsbook Odds (The Odds API v4 -> ESPN Embedded Line -> Elo Fallback)
         match_key = f"{a_abbr}@{h_abbr}"
         odds_info = odds_map.get(match_key, {})
         espn_odds = comp.get("odds", [{}])[0] if comp.get("odds") else {}
@@ -376,11 +445,10 @@ def run_pipeline():
             try:
                 parts = espn_odds["details"].split()
                 val = float(parts[-1])
-                spread = val if parts[0] == h_abbr else -val
+                spread = val if resolve_team_abbr(parts[0]) == h_abbr else -val
             except Exception:
                 spread = None
         if spread is None:
-            # Fallback if launched mid-week after games already completed
             spread = round(-(h_dyn_elo - a_dyn_elo) / 25.0, 1)
 
         over_under = odds_info.get("over_under") or espn_odds.get("overUnder") or 44.5
@@ -391,12 +459,13 @@ def run_pipeline():
         home_ml = odds_info.get("home_ml") or prob_to_american(min(0.96, market_home_prob * 1.022))
         away_ml = odds_info.get("away_ml") or prob_to_american(min(0.96, (1.0 - market_home_prob) * 1.022))
 
-        # 3. Pre-Game Weather & News
+        # 3. Pre-Game Stadium Weather & Injury/News Wire
         weather = fetch_stadium_weather(h_abbr, kickoff_iso)
         h_headlines, h_news_delta = score_team_news(h_abbr, news_articles)
         a_headlines, a_news_delta = score_team_news(a_abbr, news_articles)
         weather_home_shift = weather["impact_score"] * (0.4 if h_meta["def_epa"] < a_meta["def_epa"] else -0.4)
 
+        # 4. Master Pre-Game Ensemble Probability
         raw_ensemble_home = (
             0.42 * market_home_prob +
             0.33 * epa_home_prob +
@@ -411,50 +480,69 @@ def run_pipeline():
         confidence = round(max(final_home_prob, final_away_prob) * 100, 1)
         proj_margin = round((final_home_prob - 0.5) * 28.5, 1)
 
-        # Update pre-game pick in ledger ONLY while game has NOT kicked off
+        # Record/Update Pre-Game Pick in Ledger ONLY Prior to Kickoff
         if not has_kicked_off:
             ledger["picks"][gid] = {
-                "game_id": gid, "season": season_year, "season_type": season_type, "week": week_num,
+                "game_id": gid,
+                "season": season_year,
+                "season_type": season_type,
+                "week": week_num,
                 "matchup": f"{a_abbr} @ {h_abbr}",
                 "predicted_winner": predicted_winner,
                 "win_prob_pct": confidence,
                 "locked_at_est": NOW_EST.strftime("%Y-%m-%d %I:%M %p %Z"),
-                "graded": False, "correct": None
+                "graded": False,
+                "correct": None
             }
         elif gid in ledger["picks"]:
             predicted_winner = ledger["picks"][gid]["predicted_winner"]
             confidence = ledger["picks"][gid]["win_prob_pct"]
 
+        locked_ts = ledger["picks"].get(gid, {}).get("locked_at_est", NOW_EST.strftime("%Y-%m-%d %I:%M %p %Z"))
         status_label = "FINAL (PRE-GAME LOCKED)" if is_completed else ("LOCKED AT KICKOFF" if has_kicked_off else "PRE-GAME PROJECTION")
 
         games_output.append({
             "game_id": gid,
             "kickoff_est": dt_est.strftime("%a, %b %d • %I:%M %p EST"),
+            "locked_at_est": locked_ts,
             "venue": comp.get("venue", {}).get("fullName", "NFL Stadium"),
             "status": status_label,
             "is_completed": is_completed,
             "is_live": is_in_progress,
             "home": {
-                "abbr": h_abbr, "name": h_meta["name"], "record": h_rec,
+                "abbr": h_abbr,
+                "name": h_meta["name"],
+                "record": h_rec,
                 "score": int(home_c.get("score", 0)),
                 "logo": home_c["team"].get("logo", f"https://a.espncdn.com/i/teamlogos/nfl/500/{h_abbr.lower()}.png"),
-                "primary_color": h_meta["primary"], "secondary_color": h_meta["secondary"],
-                "elo": round(h_dyn_elo), "off_epa": h_meta["off_epa"], "def_epa": h_meta["def_epa"],
-                "win_prob": round(final_home_prob * 100, 1), "news": h_headlines
+                "primary_color": h_meta["primary"],
+                "secondary_color": h_meta["secondary"],
+                "elo": round(h_dyn_elo),
+                "off_epa": h_meta["off_epa"],
+                "def_epa": h_meta["def_epa"],
+                "win_prob": round(final_home_prob * 100, 1),
+                "news": h_headlines
             },
             "away": {
-                "abbr": a_abbr, "name": a_meta["name"], "record": a_rec,
+                "abbr": a_abbr,
+                "name": a_meta["name"],
+                "record": a_rec,
                 "score": int(away_c.get("score", 0)),
                 "logo": away_c["team"].get("logo", f"https://a.espncdn.com/i/teamlogos/nfl/500/{a_abbr.lower()}.png"),
-                "primary_color": a_meta["primary"], "secondary_color": a_meta["secondary"],
-                "elo": round(a_dyn_elo), "off_epa": a_meta["off_epa"], "def_epa": a_meta["def_epa"],
-                "win_prob": round(final_away_prob * 100, 1), "news": a_headlines
+                "primary_color": a_meta["primary"],
+                "secondary_color": a_meta["secondary"],
+                "elo": round(a_dyn_elo),
+                "off_epa": a_meta["off_epa"],
+                "def_epa": a_meta["def_epa"],
+                "win_prob": round(final_away_prob * 100, 1),
+                "news": a_headlines
             },
             "betting": {
                 "home_spread": spread,
                 "over_under": over_under,
                 "home_ml": home_ml,
                 "away_ml": away_ml,
+                "books_sampled": odds_info.get("books_sampled", 0),
                 "vig_free_home_pct": round(market_home_prob * 100, 1),
                 "model_edge_pct": round((final_home_prob - market_home_prob) * 100, 1)
             },
@@ -472,12 +560,15 @@ def run_pipeline():
     save_json(LEDGER_FILE, ledger)
 
     save_json(CURRENT_WEEK_FILE, {
-        "season": season_year, "season_type": season_type, "week": week_num,
+        "season": season_year,
+        "season_type": season_type,
+        "week": week_num,
         "updated_at_est": NOW_EST.strftime("%A, %b %d, %Y at %I:%M %p %Z"),
-        "schedule_cadence": "Pre-Game Only (Locks at Kickoff) • Rollover Wed 8AM EST",
+        "schedule_cadence": "Pre-Game Only (Locks at Kickoff) • Rollover Tue 8:30AM EST",
         "games": games_output
     })
-    print(f"Pipeline complete: Week {week_num} ({len(games_output)} matchups).")
+    print(f"Pipeline complete: {season_year} NFL Week {week_num} ({len(games_output)} matchups).")
+
 
 if __name__ == "__main__":
     run_pipeline()
