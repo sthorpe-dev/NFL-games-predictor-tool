@@ -1,4 +1,10 @@
 {
-  "summary": {},
+  "summary": {
+    "launch_date_est": "2026-12-15",
+    "correct_predictions": 0,
+    "total_graded": 0,
+    "accuracy_pct": 0.0,
+    "last_graded_est": "2026-12-15 01:06 PM EST"
+  },
   "picks": {}
 }
