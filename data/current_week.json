@@ -2,14 +2,14 @@
   "season": 2026,
   "season_type": 2,
   "week": 14,
-  "updated_at_est": "Tuesday, Dec 15, 2026 at 01:06 PM EST",
-  "schedule_cadence": "Refreshes Wed 8AM EST \u2022 Updates Fri, Sat Eve, Sun AM, Mon AM, Tue AM",
+  "updated_at_est": "Tuesday, Dec 15, 2026 at 01:14 PM EST",
+  "schedule_cadence": "Pre-Game Only (Locks at Kickoff) \u2022 Rollover Wed 8AM EST",
   "games": [
     {
       "game_id": "401873109",
       "kickoff_est": "Thu, Dec 10 \u2022 08:15 PM EST",
       "venue": "Gillette Stadium",
-      "status": "Final",
+      "status": "FINAL (PRE-GAME LOCKED)",
       "is_completed": true,
       "is_live": false,
       "home": {
@@ -70,7 +70,7 @@
       "game_id": "401873119",
       "kickoff_est": "Sun, Dec 13 \u2022 01:00 PM EST",
       "venue": "Paycor Stadium",
-      "status": "Final",
+      "status": "FINAL (PRE-GAME LOCKED)",
       "is_completed": true,
       "is_live": false,
       "home": {
@@ -133,7 +133,7 @@
       "game_id": "401873110",
       "kickoff_est": "Sun, Dec 13 \u2022 01:00 PM EST",
       "venue": "Huntington Bank Field",
-      "status": "Final",
+      "status": "FINAL (PRE-GAME LOCKED)",
       "is_completed": true,
       "is_live": false,
       "home": {
@@ -192,7 +192,7 @@
       "game_id": "401873117",
       "kickoff_est": "Sun, Dec 13 \u2022 01:00 PM EST",
       "venue": "Ford Field",
-      "status": "Final",
+      "status": "FINAL (PRE-GAME LOCKED)",
       "is_completed": true,
       "is_live": false,
       "home": {
@@ -253,7 +253,7 @@
       "game_id": "401873111",
       "kickoff_est": "Sun, Dec 13 \u2022 01:00 PM EST",
       "venue": "Hard Rock Stadium",
-      "status": "Final",
+      "status": "FINAL (PRE-GAME LOCKED)",
       "is_completed": true,
       "is_live": false,
       "home": {
@@ -316,7 +316,7 @@
       "game_id": "401873112",
       "kickoff_est": "Sun, Dec 13 \u2022 01:00 PM EST",
       "venue": "MetLife Stadium",
-      "status": "Final",
+      "status": "FINAL (PRE-GAME LOCKED)",
       "is_completed": true,
       "is_live": false,
       "home": {
@@ -378,7 +378,7 @@
       "game_id": "401873114",
       "kickoff_est": "Sun, Dec 13 \u2022 01:00 PM EST",
       "venue": "Lincoln Financial Field",
-      "status": "Final",
+      "status": "FINAL (PRE-GAME LOCKED)",
       "is_completed": true,
       "is_live": false,
       "home": {
@@ -439,7 +439,7 @@
       "game_id": "401873113",
       "kickoff_est": "Sun, Dec 13 \u2022 01:00 PM EST",
       "venue": "Northwest Stadium",
-      "status": "Final/OT",
+      "status": "FINAL (PRE-GAME LOCKED)",
       "is_completed": true,
       "is_live": false,
       "home": {
@@ -498,7 +498,7 @@
       "game_id": "401873115",
       "kickoff_est": "Sun, Dec 13 \u2022 01:00 PM EST",
       "venue": "Bank of America Stadium",
-      "status": "Final",
+      "status": "FINAL (PRE-GAME LOCKED)",
       "is_completed": true,
       "is_live": false,
       "home": {
@@ -557,7 +557,7 @@
       "game_id": "401873116",
       "kickoff_est": "Sun, Dec 13 \u2022 01:00 PM EST",
       "venue": "M&T Bank Stadium",
-      "status": "Final",
+      "status": "FINAL (PRE-GAME LOCKED)",
       "is_completed": true,
       "is_live": false,
       "home": {
@@ -618,7 +618,7 @@
       "game_id": "401873118",
       "kickoff_est": "Sun, Dec 13 \u2022 04:05 PM EST",
       "venue": "Allegiant Stadium",
-      "status": "Final",
+      "status": "FINAL (PRE-GAME LOCKED)",
       "is_completed": true,
       "is_live": false,
       "home": {
@@ -679,7 +679,7 @@
       "game_id": "401873120",
       "kickoff_est": "Sun, Dec 13 \u2022 04:25 PM EST",
       "venue": "Levi's Stadium",
-      "status": "Final",
+      "status": "FINAL (PRE-GAME LOCKED)",
       "is_completed": true,
       "is_live": false,
       "home": {
@@ -741,7 +741,7 @@
       "game_id": "401873121",
       "kickoff_est": "Sun, Dec 13 \u2022 04:25 PM EST",
       "venue": "Lumen Field",
-      "status": "Final",
+      "status": "FINAL (PRE-GAME LOCKED)",
       "is_completed": true,
       "is_live": false,
       "home": {
@@ -800,7 +800,7 @@
       "game_id": "401873122",
       "kickoff_est": "Sun, Dec 13 \u2022 08:20 PM EST",
       "venue": "Lambeau Field",
-      "status": "Final",
+      "status": "FINAL (PRE-GAME LOCKED)",
       "is_completed": true,
       "is_live": false,
       "home": {
@@ -861,7 +861,7 @@
       "game_id": "401873123",
       "kickoff_est": "Mon, Dec 14 \u2022 08:15 PM EST",
       "venue": "EverBank Stadium",
-      "status": "Final",
+      "status": "FINAL (PRE-GAME LOCKED)",
       "is_completed": true,
       "is_live": false,
       "home": {
