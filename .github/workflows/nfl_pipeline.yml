@@ -2,19 +2,17 @@ name: NFL Quant Analytics & Schedule Engine
 
 on:
   schedule:
-    # Wednesday 8:00 AM EST (13:00 UTC) - Weekly Slate Refresh
-    - cron: '0 13 * * 3'
-    # Friday 10:00 AM EST (15:00 UTC) - Injury & Practice Report Update
+    # Tuesday 8:30 AM EST (13:30 UTC) - Grade MNF & Rollover to New NFL Week Slate
+    - cron: '30 13 * * 2'
+    # Friday 10:00 AM EST (15:00 UTC) - TNF Grade + Friday Injury & Odds Update
     - cron: '0 15 * * 5'
     # Saturday 8:00 PM EST (01:00 UTC Sunday) - Sharp Line & Weather Update
     - cron: '0 1 * * 0'
     # Sunday 9:30 AM EST (14:30 UTC) - Pre-Kickoff Gameday Lock
     - cron: '30 14 * * 0'
-    # Monday 8:30 AM EST (13:30 UTC) - Grade Sunday Slate & MNF Update
+    # Monday 8:30 AM EST (13:30 UTC) - Grade Sunday Slate & Final MNF Pre-Game Update
     - cron: '30 13 * * 1'
-    # Tuesday 8:30 AM EST (13:30 UTC) - Grade MNF & Finalize Weekly Ledger
-    - cron: '30 13 * * 2'
-  workflow_dispatch: # Allows 1-click manual trigger in GitHub UI anytime
+  workflow_dispatch:
 
 permissions:
   contents: write
