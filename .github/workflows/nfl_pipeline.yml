@@ -1,0 +1,47 @@
+name: NFL Quant Analytics & Schedule Engine
+
+on:
+  schedule:
+    # Wednesday 8:00 AM EST (13:00 UTC) - Weekly Slate Refresh
+    - cron: '0 13 * * 3'
+    # Friday 10:00 AM EST (15:00 UTC) - Injury & Practice Report Update
+    - cron: '0 15 * * 5'
+    # Saturday 8:00 PM EST (01:00 UTC Sunday) - Sharp Line & Weather Update
+    - cron: '0 1 * * 0'
+    # Sunday 9:30 AM EST (14:30 UTC) - Pre-Kickoff Gameday Lock
+    - cron: '30 14 * * 0'
+    # Monday 8:30 AM EST (13:30 UTC) - Grade Sunday Slate & MNF Update
+    - cron: '30 13 * * 1'
+    # Tuesday 8:30 AM EST (13:30 UTC) - Grade MNF & Finalize Weekly Ledger
+    - cron: '30 13 * * 2'
+  workflow_dispatch: # Allows 1-click manual trigger in GitHub UI anytime
+
+permissions:
+  contents: write
+
+jobs:
+  run-nfl-model:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: pip install requests numpy pandas pytz
+
+      - name: Execute NFL Prediction & Grading Pipeline
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python scripts/update_engine.py
+
+      - name: Commit & Push Updated JSON to GitHub Pages
+        run: |
+          git config --global user.name "NFL-Quant-Bot"
+          git config --global user.email "actions@github.com"
+          git add data/
+          git diff --staged --quiet || (git commit -m "Automated NFL Model Update ($(TZ='America/New_York' date +'%Y-%m-%d %H:%M %Z'))" && git push)
