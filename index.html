@@ -11,6 +11,14 @@
     body { font-family: 'Inter', sans-serif; background-color: #070B14; color: #F8FAFC; }
     .mono { font-family: 'JetBrains Mono', monospace; }
     .glass { background: rgba(15, 23, 42, 0.82); backdrop-filter: blur(14px); border: 1px solid rgba(148, 163, 184, 0.14); }
+    .hit-infill {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.30) 0%, rgba(6, 78, 59, 0.52) 55%, rgba(15, 23, 42, 0.88) 100%);
+      box-shadow: 0 0 24px -4px rgba(16, 185, 129, 0.35), inset 0 1px 0 0 rgba(52, 211, 153, 0.35);
+    }
+    .miss-infill {
+      background: linear-gradient(145deg, rgba(244, 63, 94, 0.30) 0%, rgba(136, 19, 55, 0.52) 55%, rgba(15, 23, 42, 0.88) 100%);
+      box-shadow: 0 0 24px -4px rgba(244, 63, 94, 0.35), inset 0 1px 0 0 rgba(251, 113, 133, 0.35);
+    }
   </style>
 </head>
 <body class="min-h-screen pb-16 antialiased selection:bg-emerald-500 selection:text-slate-950">
@@ -62,6 +70,7 @@
           </div>
           <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Pre-Game Matchup Winner & Edge Engine</h2>
           <p id="last-updated" class="text-xs text-slate-400 mt-1">Syncing latest model run...</p>
+          <p id="calibration-banner" class="mono text-[11px] text-cyan-300/90 mt-1 hidden"></p>
         </div>
         <div class="mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
           <span>Cadence: <strong class="text-slate-200">Tue AM Rollover • Fri • Sat Eve • Sun AM • Mon AM (Locks at Kickoff)</strong></span>
@@ -121,7 +130,7 @@
           <div id="kpi-misses" class="mono text-2xl font-extrabold text-rose-400 mt-1">0</div>
         </div>
         <div class="glass rounded-xl p-4">
-          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">High-Conf (≥65%) Win %</div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">High-Conf (65%+) Win %</div>
           <div id="kpi-high-conf" class="mono text-2xl font-extrabold text-cyan-300 mt-1">--%</div>
         </div>
         <div class="glass rounded-xl p-4">
@@ -290,7 +299,6 @@
       const misses = gradedEntries.filter(p => p.correct === false).length;
       const pending = entries.filter(p => !p.graded).length;
 
-      // Default to 'all' if launch week has 0 completed/graded games yet so table isn't empty on Day 1
       if (gradedEntries.length === 0 && entries.length > 0) {
         CURRENT_LEDGER_STATUS = 'all';
         ['graded', 'hits', 'misses', 'all'].forEach(key => {
@@ -311,7 +319,6 @@
       document.getElementById('kpi-pending').textContent = pending;
       document.getElementById('ledger-count-pill').textContent = gradedEntries.length > 0 ? gradedEntries.length : entries.length;
 
-      // Populate Week Dropdown sorted newest week first
       const weekSet = new Map();
       entries.forEach(p => {
         const stypeLabel = p.season_type === 3 ? 'Playoffs' : 'Reg';
@@ -341,10 +348,9 @@
         if (CURRENT_LEDGER_STATUS === 'graded') return p.graded === true;
         if (CURRENT_LEDGER_STATUS === 'hits') return p.graded === true && p.correct === true;
         if (CURRENT_LEDGER_STATUS === 'misses') return p.graded === true && p.correct === false;
-        return true; // 'all'
+        return true;
       });
 
-      // Sort newest week first, then graded status
       rows.sort((a, b) =>
         ((b.season || 0) - (a.season || 0)) ||
         ((b.season_type || 2) - (a.season_type || 2)) ||
@@ -356,7 +362,7 @@
         tbody.innerHTML = `
           <tr>
             <td colspan="7" class="py-10 px-4 text-center text-slate-400">
-              No ledger entries match this filter yet. Graded picks appear automatically every Monday & Tuesday morning EST after games conclude.
+              No ledger entries match this filter yet. Graded picks appear automatically every Friday, Monday & Tuesday morning EST after games conclude.
             </td>
           </tr>`;
         return;
@@ -417,6 +423,56 @@
       }).join('');
     }
 
+    function getPlacardStyling(teamAbbr, isPredictedWinner, isCompleted, actualWinner, modelGotItRight) {
+      // Pre-game or in-progress: standard subtle ring on the predicted winner
+      if (!isCompleted || !actualWinner) {
+        return {
+          boxClass: isPredictedWinner
+            ? 'ring-2 ring-emerald-400/70 bg-slate-900/60'
+            : 'opacity-85 bg-slate-900/25',
+          probColor: isPredictedWinner ? '#34D399' : '#94A3B8',
+          outcomePill: ''
+        };
+      }
+
+      // Completed overtime tie
+      if (actualWinner === 'TIE') {
+        return {
+          boxClass: 'ring-1 ring-slate-600 bg-slate-900/60',
+          probColor: '#CBD5E1',
+          outcomePill: `<span class="mt-1.5 px-2 py-0.5 rounded-full bg-slate-700/70 text-slate-200 text-[10px] font-bold tracking-wide">FINAL TIE</span>`
+        };
+      }
+
+      const isActualWinner = actualWinner === teamAbbr;
+
+      // Completed game: Highlight the ACTUAL winning team placard with cool green (model hit) or cool red (model miss)
+      if (isActualWinner && modelGotItRight) {
+        return {
+          boxClass: 'hit-infill ring-2 ring-emerald-400',
+          probColor: '#6EE7B7',
+          outcomePill: `<span class="mt-1.5 px-2.5 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/50 text-emerald-200 text-[10px] font-extrabold tracking-wider uppercase">✓ Model Hit</span>`
+        };
+      }
+
+      if (isActualWinner && !modelGotItRight) {
+        return {
+          boxClass: 'miss-infill ring-2 ring-rose-400',
+          probColor: '#FDA4AF',
+          outcomePill: `<span class="mt-1.5 px-2.5 py-0.5 rounded-full bg-rose-400/20 border border-rose-300/50 text-rose-200 text-[10px] font-extrabold tracking-wider uppercase">✕ Upset Winner</span>`
+        };
+      }
+
+      // Losing team in a completed game
+      return {
+        boxClass: 'opacity-55 bg-slate-950/45 border border-slate-800/70',
+        probColor: '#64748B',
+        outcomePill: isPredictedWinner
+          ? `<span class="mt-1.5 px-2 py-0.5 rounded-full bg-slate-800/90 text-rose-300/90 text-[10px] font-semibold">Missed Pick</span>`
+          : ''
+      };
+    }
+
     function renderGames(games) {
       const container = document.getElementById('games-grid');
       if (!games.length) {
@@ -425,16 +481,34 @@
       }
 
       container.innerHTML = games.map(g => {
-        const awayWin = g.prediction.winner === g.away.abbr;
-        const homeWin = g.prediction.winner === g.home.abbr;
+        const awayPredicted = g.prediction.winner === g.away.abbr;
+        const homePredicted = g.prediction.winner === g.home.abbr;
         const ledgerEntry = LEDGER_PICKS[g.game_id];
 
+        // Determine actual winner from completed score or graded ledger entry
+        let actualWinner = null;
+        if (g.is_completed) {
+          if (g.away.score > g.home.score) actualWinner = g.away.abbr;
+          else if (g.home.score > g.away.score) actualWinner = g.home.abbr;
+          else actualWinner = 'TIE';
+        } else if (ledgerEntry && ledgerEntry.graded && ledgerEntry.actual_winner) {
+          actualWinner = ledgerEntry.actual_winner;
+        }
+
+        const isFinished = Boolean(g.is_completed || (ledgerEntry && ledgerEntry.graded));
+        const modelGotItRight = isFinished && actualWinner && actualWinner !== 'TIE'
+          ? (actualWinner === g.prediction.winner)
+          : null;
+
         let gradeBadge = '';
-        if (ledgerEntry && ledgerEntry.graded && ledgerEntry.correct !== null) {
-          gradeBadge = ledgerEntry.correct
+        if (isFinished && modelGotItRight !== null) {
+          gradeBadge = modelGotItRight
             ? `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold">✓ HIT</span>`
             : `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[11px] font-bold">✕ MISS</span>`;
         }
+
+        const awayStyle = getPlacardStyling(g.away.abbr, awayPredicted, isFinished, actualWinner, modelGotItRight);
+        const homeStyle = getPlacardStyling(g.home.abbr, homePredicted, isFinished, actualWinner, modelGotItRight);
 
         const edgeVal = g.betting.model_edge_pct;
         const edgeText = Math.abs(edgeVal) >= 1.5
@@ -466,13 +540,18 @@
             </div>
 
             <!-- Teams Head-to-Head -->
-            <div class="grid grid-cols-7 items-center gap-2">
-              <!-- Away Team -->
-              <div class="col-span-3 flex flex-col items-center text-center p-2.5 rounded-xl ${awayWin ? 'ring-2 ring-emerald-400/70 bg-slate-900/60' : 'opacity-85'}">
-                <img src="${g.away.logo}" alt="${g.away.name}" class="w-14 h-14 sm:w-16 sm:h-16 object-contain drop-shadow-md" />
-                <div class="mt-2 font-extrabold text-sm sm:text-base text-white leading-tight">${g.away.name}</div>
-                <div class="text-[11px] text-slate-400 mono">${g.away.record} ${g.is_completed ? `• <strong class="text-white">Final: ${g.away.score}</strong>` : ''}</div>
-                <div class="mt-1.5 mono text-lg font-extrabold" style="color:${awayWin ? '#34D399' : '#94A3B8'}">${g.away.win_prob}%</div>
+            <div class="grid grid-cols-7 items-stretch gap-2">
+              <!-- Away Team Placard -->
+              <div class="col-span-3 flex flex-col items-center justify-between text-center p-3 rounded-xl transition-all duration-500 ${awayStyle.boxClass}">
+                <div class="flex flex-col items-center">
+                  <img src="${g.away.logo}" alt="${g.away.name}" class="w-14 h-14 sm:w-16 sm:h-16 object-contain drop-shadow-md" />
+                  <div class="mt-2 font-extrabold text-sm sm:text-base text-white leading-tight">${g.away.name}</div>
+                  <div class="text-[11px] text-slate-300/90 mono mt-0.5">${g.away.record} ${g.is_completed ? `• <strong class="text-white">Final: ${g.away.score}</strong>` : ''}</div>
+                </div>
+                <div class="flex flex-col items-center mt-1.5">
+                  <div class="mono text-lg font-extrabold" style="color:${awayStyle.probColor}">${g.away.win_prob}%</div>
+                  ${awayStyle.outcomePill}
+                </div>
               </div>
 
               <!-- VS Divider -->
@@ -482,12 +561,17 @@
                 <span class="mono text-[10px] text-slate-400">O/U ${g.betting.over_under}</span>
               </div>
 
-              <!-- Home Team -->
-              <div class="col-span-3 flex flex-col items-center text-center p-2.5 rounded-xl ${homeWin ? 'ring-2 ring-emerald-400/70 bg-slate-900/60' : 'opacity-85'}">
-                <img src="${g.home.logo}" alt="${g.home.name}" class="w-14 h-14 sm:w-16 sm:h-16 object-contain drop-shadow-md" />
-                <div class="mt-2 font-extrabold text-sm sm:text-base text-white leading-tight">${g.home.name}</div>
-                <div class="text-[11px] text-slate-400 mono">${g.home.record} ${g.is_completed ? `• <strong class="text-white">Final: ${g.home.score}</strong>` : ''}</div>
-                <div class="mt-1.5 mono text-lg font-extrabold" style="color:${homeWin ? '#34D399' : '#94A3B8'}">${g.home.win_prob}%</div>
+              <!-- Home Team Placard -->
+              <div class="col-span-3 flex flex-col items-center justify-between text-center p-3 rounded-xl transition-all duration-500 ${homeStyle.boxClass}">
+                <div class="flex flex-col items-center">
+                  <img src="${g.home.logo}" alt="${g.home.name}" class="w-14 h-14 sm:w-16 sm:h-16 object-contain drop-shadow-md" />
+                  <div class="mt-2 font-extrabold text-sm sm:text-base text-white leading-tight">${g.home.name}</div>
+                  <div class="text-[11px] text-slate-300/90 mono mt-0.5">${g.home.record} ${g.is_completed ? `• <strong class="text-white">Final: ${g.home.score}</strong>` : ''}</div>
+                </div>
+                <div class="flex flex-col items-center mt-1.5">
+                  <div class="mono text-lg font-extrabold" style="color:${homeStyle.probColor}">${g.home.win_prob}%</div>
+                  ${homeStyle.outcomePill}
+                </div>
               </div>
             </div>
 
@@ -565,7 +649,7 @@
               </div>
 
               <div class="p-2.5 rounded-lg bg-slate-950/70 space-y-1">
-                <div class="text-[10px] uppercase tracking-wider font-bold text-amber-400">Latest Injury & Roster Impact News</div>
+                <div class="text-[10px] uppercase tracking-wider font-bold text-amber-400">Official Injury & Matchup Impact Wire</div>
                 <ul class="space-y-1 list-disc list-inside">
                   ${allNews.length ? allNews.join('') : '<li class="text-xs text-slate-400">No high-severity starter absences flagged in latest wire scan.</li>'}
                 </ul>
@@ -593,6 +677,12 @@
 
         document.getElementById('week-badge').textContent = `${weekData.season} NFL • WEEK ${weekData.week}`;
         document.getElementById('last-updated').textContent = `Last Pre-Game Sync: ${weekData.updated_at_est}`;
+
+        if (weekData.model_calibration) {
+          const calEl = document.getElementById('calibration-banner');
+          calEl.textContent = weekData.model_calibration;
+          calEl.classList.remove('hidden');
+        }
 
         const pct = LEDGER_SUMMARY.accuracy_pct ?? 0;
         const corr = LEDGER_SUMMARY.correct_predictions ?? 0;
