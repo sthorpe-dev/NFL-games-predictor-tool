@@ -2,13 +2,13 @@
   "season": 2026,
   "season_type": 2,
   "week": 15,
-  "updated_at_est": "Wednesday, Dec 16, 2026 at 08:29 AM EST",
+  "updated_at_est": "Wednesday, Dec 16, 2026 at 08:36 AM EST",
   "schedule_cadence": "Pre-Game Only (Locks at Kickoff) \u2022 Rollover Tue 8:30AM EST",
   "games": [
     {
       "game_id": "401873124",
       "kickoff_est": "Thu, Dec 17 \u2022 08:15 PM EST",
-      "locked_at_est": "2026-12-16 08:29 AM EST",
+      "locked_at_est": "2026-12-16 08:36 AM EST",
       "venue": "SoFi Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -79,7 +79,7 @@
     {
       "game_id": "401873125",
       "kickoff_est": "Sat, Dec 19 \u2022 05:00 PM EST",
-      "locked_at_est": "2026-12-16 08:29 AM EST",
+      "locked_at_est": "2026-12-16 08:36 AM EST",
       "venue": "Lincoln Financial Field",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -150,7 +150,7 @@
     {
       "game_id": "401873126",
       "kickoff_est": "Sat, Dec 19 \u2022 08:20 PM EST",
-      "locked_at_est": "2026-12-16 08:29 AM EST",
+      "locked_at_est": "2026-12-16 08:36 AM EST",
       "venue": "Highmark Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -221,7 +221,7 @@
     {
       "game_id": "401873133",
       "kickoff_est": "Sun, Dec 20 \u2022 01:00 PM EST",
-      "locked_at_est": "2026-12-16 08:29 AM EST",
+      "locked_at_est": "2026-12-16 08:36 AM EST",
       "venue": "Lambeau Field",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -292,7 +292,7 @@
     {
       "game_id": "401873131",
       "kickoff_est": "Sun, Dec 20 \u2022 01:00 PM EST",
-      "locked_at_est": "2026-12-16 08:29 AM EST",
+      "locked_at_est": "2026-12-16 08:36 AM EST",
       "venue": "Nissan Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -363,7 +363,7 @@
     {
       "game_id": "401873130",
       "kickoff_est": "Sun, Dec 20 \u2022 01:00 PM EST",
-      "locked_at_est": "2026-12-16 08:29 AM EST",
+      "locked_at_est": "2026-12-16 08:36 AM EST",
       "venue": "MetLife Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -434,7 +434,7 @@
     {
       "game_id": "401873128",
       "kickoff_est": "Sun, Dec 20 \u2022 01:00 PM EST",
-      "locked_at_est": "2026-12-16 08:29 AM EST",
+      "locked_at_est": "2026-12-16 08:36 AM EST",
       "venue": "Acrisure Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -483,7 +483,7 @@
         "home_ml": -143,
         "away_ml": 120,
         "books_sampled": 9,
-        "vig_free_home_pct": 56.4,
+        "vig_free_home_pct": 56.5,
         "model_edge_pct": -2.3
       },
       "weather": {
@@ -505,7 +505,7 @@
     {
       "game_id": "401873134",
       "kickoff_est": "Sun, Dec 20 \u2022 01:00 PM EST",
-      "locked_at_est": "2026-12-16 08:29 AM EST",
+      "locked_at_est": "2026-12-16 08:36 AM EST",
       "venue": "Raymond James Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -576,7 +576,7 @@
     {
       "game_id": "401873127",
       "kickoff_est": "Sun, Dec 20 \u2022 01:00 PM EST",
-      "locked_at_est": "2026-12-16 08:29 AM EST",
+      "locked_at_est": "2026-12-16 08:36 AM EST",
       "venue": "Northwest Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -621,7 +621,7 @@
       },
       "betting": {
         "home_spread": -5.5,
-        "over_under": 41.6,
+        "over_under": 41.5,
         "home_ml": -257,
         "away_ml": 211,
         "books_sampled": 9,
@@ -647,7 +647,7 @@
     {
       "game_id": "401873129",
       "kickoff_est": "Sun, Dec 20 \u2022 01:00 PM EST",
-      "locked_at_est": "2026-12-16 08:29 AM EST",
+      "locked_at_est": "2026-12-16 08:36 AM EST",
       "venue": "Bank of America Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -696,7 +696,7 @@
         "home_ml": 164,
         "away_ml": -196,
         "books_sampled": 9,
-        "vig_free_home_pct": 36.4,
+        "vig_free_home_pct": 36.3,
         "model_edge_pct": -3.8
       },
       "weather": {
@@ -718,7 +718,7 @@
     {
       "game_id": "401873132",
       "kickoff_est": "Sun, Dec 20 \u2022 01:00 PM EST",
-      "locked_at_est": "2026-12-16 08:29 AM EST",
+      "locked_at_est": "2026-12-16 08:36 AM EST",
       "venue": "Reliant Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -789,7 +789,7 @@
     {
       "game_id": "401873135",
       "kickoff_est": "Sun, Dec 20 \u2022 04:05 PM EST",
-      "locked_at_est": "2026-12-16 08:29 AM EST",
+      "locked_at_est": "2026-12-16 08:36 AM EST",
       "venue": "State Farm Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -860,7 +860,7 @@
     {
       "game_id": "401873137",
       "kickoff_est": "Sun, Dec 20 \u2022 04:25 PM EST",
-      "locked_at_est": "2026-12-16 08:29 AM EST",
+      "locked_at_est": "2026-12-16 08:36 AM EST",
       "venue": "Allegiant Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -931,7 +931,7 @@
     {
       "game_id": "401873136",
       "kickoff_est": "Sun, Dec 20 \u2022 04:25 PM EST",
-      "locked_at_est": "2026-12-16 08:29 AM EST",
+      "locked_at_est": "2026-12-16 08:36 AM EST",
       "venue": "SoFi Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -1002,7 +1002,7 @@
     {
       "game_id": "401873138",
       "kickoff_est": "Sun, Dec 20 \u2022 08:20 PM EST",
-      "locked_at_est": "2026-12-16 08:29 AM EST",
+      "locked_at_est": "2026-12-16 08:36 AM EST",
       "venue": "U.S. Bank Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -1073,7 +1073,7 @@
     {
       "game_id": "401873139",
       "kickoff_est": "Mon, Dec 21 \u2022 08:15 PM EST",
-      "locked_at_est": "2026-12-16 08:29 AM EST",
+      "locked_at_est": "2026-12-16 08:36 AM EST",
       "venue": "Arrowhead Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
