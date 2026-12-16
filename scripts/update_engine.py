@@ -235,36 +235,80 @@ def fetch_stadium_weather(team_abbr, kickoff_iso):
         }
 
 
-def fetch_nfl_news():
+POSITION_IMPACT_WEIGHTS = {
+    "QB": 0.055,
+    "OT": 0.016, "LT": 0.018, "RT": 0.014,
+    "DE": 0.015, "EDGE": 0.015, "LB": 0.010,
+    "CB": 0.015, "S": 0.011,
+    "WR": 0.014, "TE": 0.010, "RB": 0.010,
+    "C": 0.012, "G": 0.009, "DT": 0.011
+}
+
+STATUS_MULTIPLIERS = {
+    "Out": -1.0,
+    "Injured Reserve": -1.0,
+    "Suspension": -1.0,
+    "Doubtful": -0.75,
+    "Questionable": -0.25
+}
+
+
+def fetch_matchup_impact(game_id, home_abbr, away_abbr):
+    """Pulls structured official NFL injury reports & game-specific news for this exact matchup."""
+    url = f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={game_id}"
+    result = {
+        home_abbr: {"items": [], "delta": 0.0},
+        away_abbr: {"items": [], "delta": 0.0}
+    }
     try:
-        r = requests.get("https://site.api.espn.com/apis/site/v2/sports/football/nfl/news?limit=50", timeout=10)
-        return [
-            {"headline": a.get("headline", ""), "description": a.get("description", "")}
-            for a in r.json().get("articles", [])
-        ]
-    except Exception:
-        return []
+        data = requests.get(url, timeout=12).json()
 
+        # 1. Official Team Injury Designations (Position-Weighted)
+        for team_block in data.get("injuries", []):
+            t_name = team_block.get("team", {}).get("displayName", "")
+            t_abbr = resolve_team_abbr(t_name) or team_block.get("team", {}).get("abbreviation")
+            if t_abbr not in result:
+                continue
 
-def score_team_news(team_abbr, articles):
-    team_name = NFL_TEAMS[team_abbr]["name"]
-    mascot = team_name.split()[-1].lower()
-    city = " ".join(team_name.split()[:-1]).lower()
-    neg_terms = ["out", "injured reserve", "concussion", "doubtful", "questionable", "surgery", "suspended", "hamstring", "ankle", "knee"]
-    pos_terms = ["activated", "cleared", "returns", "full participant", "healthy"]
+            for inj in team_block.get("injuries", []):
+                status = inj.get("status", "")
+                mult = STATUS_MULTIPLIERS.get(status, 0.0)
+                if mult == 0.0:
+                    continue
 
-    matched, delta = [], 0.0
-    for art in articles:
-        blob = f"{art['headline']} {art['description']}".lower()
-        if mascot in blob or city in blob:
-            matched.append(art["headline"])
-            for w in neg_terms:
-                if w in blob:
-                    delta -= 0.008
-            for w in pos_terms:
-                if w in blob:
-                    delta += 0.006
-    return matched[:2], max(-0.045, min(0.035, delta))
+                athlete = inj.get("athlete", {})
+                player_name = athlete.get("displayName", "Player")
+                pos = athlete.get("position", {}).get("abbreviation", "ATH")
+                detail = inj.get("type", {}).get("description", "Injury")
+
+                weight = POSITION_IMPACT_WEIGHTS.get(pos, 0.006)
+                impact = weight * mult
+                result[t_abbr]["delta"] += impact
+
+                result[t_abbr]["items"].append((
+                    abs(impact),
+                    f"{player_name} ({pos}) — {status} ({detail})"
+                ))
+
+        # 2. Matchup-Specific Wire Headlines
+        impact_words = ("injury", "injured", "out", "questionable", "doubtful", "start", "backup", "weather", "activated", "return", "concussion")
+        for art in data.get("news", {}).get("articles", [])[:6]:
+            headline = art.get("headline", "")
+            if any(w in headline.lower() for w in impact_words):
+                for abbr in (home_abbr, away_abbr):
+                    mascot = NFL_TEAMS[abbr]["name"].split()[-1].lower()
+                    if mascot in headline.lower():
+                        result[abbr]["items"].append((0.005, f"Wire: {headline}"))
+
+        for abbr in (home_abbr, away_abbr):
+            sorted_notes = [text for _, text in sorted(result[abbr]["items"], key=lambda x: x[0], reverse=True)]
+            result[abbr]["items"] = sorted_notes[:4]
+            result[abbr]["delta"] = max(-0.085, min(0.085, result[abbr]["delta"]))
+
+    except Exception as e:
+        print(f"Matchup summary fetch notice for game {game_id}: {e}")
+
+    return result
 
 
 def parse_record(rec_str):
@@ -385,7 +429,6 @@ def run_pipeline():
 
     scoreboard = fetch_active_scoreboard(existing_state)
     odds_map = fetch_odds_map()
-    news_articles = fetch_nfl_news()
 
     season_year = scoreboard.get("season", {}).get("year", NOW_EST.year)
     season_type = scoreboard.get("season", {}).get("type", 2)
@@ -461,8 +504,9 @@ def run_pipeline():
 
         # 3. Pre-Game Stadium Weather & Injury/News Wire
         weather = fetch_stadium_weather(h_abbr, kickoff_iso)
-        h_headlines, h_news_delta = score_team_news(h_abbr, news_articles)
-        a_headlines, a_news_delta = score_team_news(a_abbr, news_articles)
+        impact_data = fetch_matchup_impact(gid, h_abbr, a_abbr)
+        h_headlines, h_news_delta = impact_data[h_abbr]["items"], impact_data[h_abbr]["delta"]
+        a_headlines, a_news_delta = impact_data[a_abbr]["items"], impact_data[a_abbr]["delta"]
         weather_home_shift = weather["impact_score"] * (0.4 if h_meta["def_epa"] < a_meta["def_epa"] else -0.4)
 
         # 4. Master Pre-Game Ensemble Probability
