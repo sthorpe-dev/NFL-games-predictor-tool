@@ -4,7 +4,7 @@
     "correct_predictions": 0,
     "total_graded": 0,
     "accuracy_pct": 0.0,
-    "last_graded_est": "2026-12-15 01:26 PM EST"
+    "last_graded_est": "2026-12-16 08:29 AM EST"
   },
   "picks": {
     "401873124": {
@@ -14,8 +14,8 @@
       "week": 15,
       "matchup": "SF @ LAC",
       "predicted_winner": "SF",
-      "win_prob_pct": 70.5,
-      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "win_prob_pct": 70.6,
+      "locked_at_est": "2026-12-16 08:29 AM EST",
       "graded": false,
       "correct": null
     },
@@ -26,8 +26,8 @@
       "week": 15,
       "matchup": "SEA @ PHI",
       "predicted_winner": "SEA",
-      "win_prob_pct": 56.2,
-      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "win_prob_pct": 55.3,
+      "locked_at_est": "2026-12-16 08:29 AM EST",
       "graded": false,
       "correct": null
     },
@@ -38,8 +38,8 @@
       "week": 15,
       "matchup": "CHI @ BUF",
       "predicted_winner": "BUF",
-      "win_prob_pct": 65.7,
-      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "win_prob_pct": 64.9,
+      "locked_at_est": "2026-12-16 08:29 AM EST",
       "graded": false,
       "correct": null
     },
@@ -50,8 +50,8 @@
       "week": 15,
       "matchup": "MIA @ GB",
       "predicted_winner": "GB",
-      "win_prob_pct": 74.0,
-      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "win_prob_pct": 76.0,
+      "locked_at_est": "2026-12-16 08:29 AM EST",
       "graded": false,
       "correct": null
     },
@@ -62,8 +62,8 @@
       "week": 15,
       "matchup": "IND @ TEN",
       "predicted_winner": "IND",
-      "win_prob_pct": 57.0,
-      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "win_prob_pct": 56.0,
+      "locked_at_est": "2026-12-16 08:29 AM EST",
       "graded": false,
       "correct": null
     },
@@ -74,8 +74,8 @@
       "week": 15,
       "matchup": "CLE @ NYG",
       "predicted_winner": "CLE",
-      "win_prob_pct": 53.1,
-      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "win_prob_pct": 53.3,
+      "locked_at_est": "2026-12-16 08:29 AM EST",
       "graded": false,
       "correct": null
     },
@@ -85,9 +85,9 @@
       "season_type": 2,
       "week": 15,
       "matchup": "BAL @ PIT",
-      "predicted_winner": "BAL",
-      "win_prob_pct": 53.0,
-      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "predicted_winner": "PIT",
+      "win_prob_pct": 54.2,
+      "locked_at_est": "2026-12-16 08:29 AM EST",
       "graded": false,
       "correct": null
     },
@@ -98,8 +98,8 @@
       "week": 15,
       "matchup": "NO @ TB",
       "predicted_winner": "TB",
-      "win_prob_pct": 69.7,
-      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "win_prob_pct": 75.1,
+      "locked_at_est": "2026-12-16 08:29 AM EST",
       "graded": false,
       "correct": null
     },
@@ -110,8 +110,8 @@
       "week": 15,
       "matchup": "ATL @ WAS",
       "predicted_winner": "WAS",
-      "win_prob_pct": 66.0,
-      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "win_prob_pct": 69.1,
+      "locked_at_est": "2026-12-16 08:29 AM EST",
       "graded": false,
       "correct": null
     },
@@ -122,8 +122,8 @@
       "week": 15,
       "matchup": "CIN @ CAR",
       "predicted_winner": "CIN",
-      "win_prob_pct": 68.9,
-      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "win_prob_pct": 67.4,
+      "locked_at_est": "2026-12-16 08:29 AM EST",
       "graded": false,
       "correct": null
     },
@@ -134,8 +134,8 @@
       "week": 15,
       "matchup": "JAX @ HOU",
       "predicted_winner": "HOU",
-      "win_prob_pct": 67.0,
-      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "win_prob_pct": 66.5,
+      "locked_at_est": "2026-12-16 08:29 AM EST",
       "graded": false,
       "correct": null
     },
@@ -146,8 +146,8 @@
       "week": 15,
       "matchup": "NYJ @ ARI",
       "predicted_winner": "NYJ",
-      "win_prob_pct": 54.0,
-      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "win_prob_pct": 51.3,
+      "locked_at_est": "2026-12-16 08:29 AM EST",
       "graded": false,
       "correct": null
     },
@@ -158,8 +158,8 @@
       "week": 15,
       "matchup": "DEN @ LV",
       "predicted_winner": "DEN",
-      "win_prob_pct": 72.1,
-      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "win_prob_pct": 70.0,
+      "locked_at_est": "2026-12-16 08:29 AM EST",
       "graded": false,
       "correct": null
     },
@@ -170,8 +170,8 @@
       "week": 15,
       "matchup": "DAL @ LAR",
       "predicted_winner": "LAR",
-      "win_prob_pct": 60.7,
-      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "win_prob_pct": 57.0,
+      "locked_at_est": "2026-12-16 08:29 AM EST",
       "graded": false,
       "correct": null
     },
@@ -182,8 +182,8 @@
       "week": 15,
       "matchup": "DET @ MIN",
       "predicted_winner": "MIN",
-      "win_prob_pct": 52.8,
-      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "win_prob_pct": 52.7,
+      "locked_at_est": "2026-12-16 08:29 AM EST",
       "graded": false,
       "correct": null
     },
@@ -194,8 +194,8 @@
       "week": 15,
       "matchup": "NE @ KC",
       "predicted_winner": "KC",
-      "win_prob_pct": 81.0,
-      "locked_at_est": "2026-12-15 01:26 PM EST",
+      "win_prob_pct": 81.5,
+      "locked_at_est": "2026-12-16 08:29 AM EST",
       "graded": false,
       "correct": null
     }
