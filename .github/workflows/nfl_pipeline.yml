@@ -4,7 +4,9 @@ on:
   schedule:
     # Tuesday 8:30 AM EST (13:30 UTC) - Grade MNF & Rollover to New NFL Week Slate
     - cron: '30 13 * * 2'
-    # Friday 10:00 AM EST (15:00 UTC) - TNF Grade + Friday Injury & Odds Update
+    # Thursday 6:30 PM EST (23:30 UTC) - Pre-TNF Lock (Final TNF Injuries, Weather & Closing Lines)
+    - cron: '30 23 * * 4'
+    # Friday 10:00 AM EST (15:00 UTC) - Grade TNF + Friday Injury & Pre-Game Odds Update
     - cron: '0 15 * * 5'
     # Saturday 8:00 PM EST (01:00 UTC Sunday) - Sharp Line & Weather Update
     - cron: '0 1 * * 0'
@@ -12,7 +14,7 @@ on:
     - cron: '30 14 * * 0'
     # Monday 8:30 AM EST (13:30 UTC) - Grade Sunday Slate & Final MNF Pre-Game Update
     - cron: '30 13 * * 1'
-  workflow_dispatch:
+  workflow_dispatch: # Allows 1-click manual trigger in GitHub UI anytime
 
 permissions:
   contents: write
