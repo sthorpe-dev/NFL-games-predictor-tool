@@ -2,7 +2,7 @@
   "season": 2026,
   "season_type": 2,
   "week": 15,
-  "updated_at_est": "Wednesday, Dec 16, 2026 at 08:50 AM EST",
+  "updated_at_est": "Wednesday, Dec 16, 2026 at 08:55 AM EST",
   "schedule_cadence": "Pre-Game Only (Locks at Kickoff) \u2022 Rollover Tue 8:30AM EST",
   "model_calibration": "Live K=20 Team Elo learning active (0/16 graded games collected for global weight optimization).",
   "active_weights": {
@@ -15,7 +15,7 @@
     {
       "game_id": "401873124",
       "kickoff_est": "Thu, Dec 17 \u2022 08:15 PM EST",
-      "locked_at_est": "2026-12-16 08:50 AM EST",
+      "locked_at_est": "2026-12-16 08:55 AM EST",
       "venue": "SoFi Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -31,7 +31,7 @@
         "elo": 1547,
         "off_epa": 0.06,
         "def_epa": -0.06,
-        "win_prob": 29.5,
+        "win_prob": 29.6,
         "news": [
           "Rashawn Slater (OT) \u2014 Injured Reserve (Ankle)",
           "Derwin James Jr. (S) \u2014 Injured Reserve (Hamstring)",
@@ -50,7 +50,7 @@
         "elo": 1663,
         "off_epa": 0.12,
         "def_epa": -0.05,
-        "win_prob": 70.5,
+        "win_prob": 70.4,
         "news": [
           "De'Zhaun Stribling (WR) \u2014 Injured Reserve (Ankle)",
           "Mac Jones (QB) \u2014 Questionable (Ankle)",
@@ -61,7 +61,7 @@
       "betting": {
         "home_spread": 10.7,
         "over_under": 50.6,
-        "home_ml": 492,
+        "home_ml": 491,
         "away_ml": -688,
         "books_sampled": 9,
         "vig_free_home_pct": 16.2,
@@ -79,16 +79,16 @@
         "winner": "SF",
         "winner_name": "San Francisco 49ers",
         "winner_color": "#AA0000",
-        "confidence_pct": 70.5,
+        "confidence_pct": 70.4,
         "opening_confidence_pct": 70.6,
-        "prob_delta_pct": -0.1,
+        "prob_delta_pct": -0.2,
         "projected_home_margin": -5.8
       }
     },
     {
       "game_id": "401873125",
       "kickoff_est": "Sat, Dec 19 \u2022 05:00 PM EST",
-      "locked_at_est": "2026-12-16 08:50 AM EST",
+      "locked_at_est": "2026-12-16 08:55 AM EST",
       "venue": "Lincoln Financial Field",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -161,7 +161,7 @@
     {
       "game_id": "401873126",
       "kickoff_est": "Sat, Dec 19 \u2022 08:20 PM EST",
-      "locked_at_est": "2026-12-16 08:50 AM EST",
+      "locked_at_est": "2026-12-16 08:55 AM EST",
       "venue": "Highmark Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -234,7 +234,7 @@
     {
       "game_id": "401873133",
       "kickoff_est": "Sun, Dec 20 \u2022 01:00 PM EST",
-      "locked_at_est": "2026-12-16 08:50 AM EST",
+      "locked_at_est": "2026-12-16 08:55 AM EST",
       "venue": "Lambeau Field",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -307,7 +307,7 @@
     {
       "game_id": "401873131",
       "kickoff_est": "Sun, Dec 20 \u2022 01:00 PM EST",
-      "locked_at_est": "2026-12-16 08:50 AM EST",
+      "locked_at_est": "2026-12-16 08:55 AM EST",
       "venue": "Nissan Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -352,12 +352,12 @@
       },
       "betting": {
         "home_spread": -0.3,
-        "over_under": 48.1,
+        "over_under": 47.9,
         "home_ml": -111,
         "away_ml": -108,
         "books_sampled": 9,
-        "vig_free_home_pct": 50.3,
-        "model_edge_pct": -6.3
+        "vig_free_home_pct": 50.4,
+        "model_edge_pct": -6.4
       },
       "weather": {
         "summary": "51\u00b0F \u2022 Wind 6 mph \u2022 Precip 0%",
@@ -380,7 +380,7 @@
     {
       "game_id": "401873130",
       "kickoff_est": "Sun, Dec 20 \u2022 01:00 PM EST",
-      "locked_at_est": "2026-12-16 08:50 AM EST",
+      "locked_at_est": "2026-12-16 08:55 AM EST",
       "venue": "MetLife Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -453,7 +453,7 @@
     {
       "game_id": "401873128",
       "kickoff_est": "Sun, Dec 20 \u2022 01:00 PM EST",
-      "locked_at_est": "2026-12-16 08:50 AM EST",
+      "locked_at_est": "2026-12-16 08:55 AM EST",
       "venue": "Acrisure Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -526,7 +526,7 @@
     {
       "game_id": "401873134",
       "kickoff_est": "Sun, Dec 20 \u2022 01:00 PM EST",
-      "locked_at_est": "2026-12-16 08:50 AM EST",
+      "locked_at_est": "2026-12-16 08:55 AM EST",
       "venue": "Raymond James Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -599,7 +599,7 @@
     {
       "game_id": "401873127",
       "kickoff_est": "Sun, Dec 20 \u2022 01:00 PM EST",
-      "locked_at_est": "2026-12-16 08:50 AM EST",
+      "locked_at_est": "2026-12-16 08:55 AM EST",
       "venue": "Northwest Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -672,7 +672,7 @@
     {
       "game_id": "401873129",
       "kickoff_est": "Sun, Dec 20 \u2022 01:00 PM EST",
-      "locked_at_est": "2026-12-16 08:50 AM EST",
+      "locked_at_est": "2026-12-16 08:55 AM EST",
       "venue": "Bank of America Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -716,13 +716,13 @@
         ]
       },
       "betting": {
-        "home_spread": 3.5,
+        "home_spread": 3.6,
         "over_under": 55.8,
-        "home_ml": 164,
+        "home_ml": 165,
         "away_ml": -196,
         "books_sampled": 9,
         "vig_free_home_pct": 36.3,
-        "model_edge_pct": -3.8
+        "model_edge_pct": -3.7
       },
       "weather": {
         "summary": "50\u00b0F \u2022 Wind 5 mph \u2022 Precip 1%",
@@ -745,7 +745,7 @@
     {
       "game_id": "401873132",
       "kickoff_est": "Sun, Dec 20 \u2022 01:00 PM EST",
-      "locked_at_est": "2026-12-16 08:50 AM EST",
+      "locked_at_est": "2026-12-16 08:55 AM EST",
       "venue": "Reliant Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -818,7 +818,7 @@
     {
       "game_id": "401873135",
       "kickoff_est": "Sun, Dec 20 \u2022 04:05 PM EST",
-      "locked_at_est": "2026-12-16 08:50 AM EST",
+      "locked_at_est": "2026-12-16 08:55 AM EST",
       "venue": "State Farm Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -834,7 +834,7 @@
         "elo": 1486,
         "off_epa": -0.01,
         "def_epa": 0.03,
-        "win_prob": 48.7,
+        "win_prob": 48.5,
         "news": [
           "Max Melton (CB) \u2014 Questionable (Foot)",
           "Cody Simon (LB) \u2014 Questionable (Shoulder)",
@@ -853,7 +853,7 @@
         "elo": 1419,
         "off_epa": -0.04,
         "def_epa": -0.03,
-        "win_prob": 51.3,
+        "win_prob": 51.5,
         "news": [
           "Max Mitchell (OT) \u2014 Injured Reserve (Concussion)",
           "Braiden McGregor (DE) \u2014 Injured Reserve (Pectoral)",
@@ -862,13 +862,13 @@
         ]
       },
       "betting": {
-        "home_spread": 4.4,
+        "home_spread": 4.6,
         "over_under": 43.5,
-        "home_ml": 181,
-        "away_ml": -218,
+        "home_ml": 185,
+        "away_ml": -224,
         "books_sampled": 9,
-        "vig_free_home_pct": 34.2,
-        "model_edge_pct": 14.5
+        "vig_free_home_pct": 33.7,
+        "model_edge_pct": 14.8
       },
       "weather": {
         "summary": "Climate Controlled (Retractable)",
@@ -882,16 +882,16 @@
         "winner": "NYJ",
         "winner_name": "New York Jets",
         "winner_color": "#125740",
-        "confidence_pct": 51.3,
+        "confidence_pct": 51.5,
         "opening_confidence_pct": 51.3,
-        "prob_delta_pct": 0.0,
+        "prob_delta_pct": 0.2,
         "projected_home_margin": -0.4
       }
     },
     {
       "game_id": "401873137",
       "kickoff_est": "Sun, Dec 20 \u2022 04:25 PM EST",
-      "locked_at_est": "2026-12-16 08:50 AM EST",
+      "locked_at_est": "2026-12-16 08:55 AM EST",
       "venue": "Allegiant Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -937,8 +937,8 @@
       "betting": {
         "home_spread": 6.5,
         "over_under": 44.8,
-        "home_ml": 229,
-        "away_ml": -283,
+        "home_ml": 230,
+        "away_ml": -284,
         "books_sampled": 9,
         "vig_free_home_pct": 29.1,
         "model_edge_pct": 0.9
@@ -964,7 +964,7 @@
     {
       "game_id": "401873136",
       "kickoff_est": "Sun, Dec 20 \u2022 04:25 PM EST",
-      "locked_at_est": "2026-12-16 08:50 AM EST",
+      "locked_at_est": "2026-12-16 08:55 AM EST",
       "venue": "SoFi Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -1011,10 +1011,10 @@
         "home_spread": -3.4,
         "over_under": 51.5,
         "home_ml": -188,
-        "away_ml": 159,
+        "away_ml": 158,
         "books_sampled": 9,
-        "vig_free_home_pct": 62.8,
-        "model_edge_pct": -5.8
+        "vig_free_home_pct": 62.7,
+        "model_edge_pct": -5.7
       },
       "weather": {
         "summary": "Climate Controlled (Dome)",
@@ -1037,7 +1037,7 @@
     {
       "game_id": "401873138",
       "kickoff_est": "Sun, Dec 20 \u2022 08:20 PM EST",
-      "locked_at_est": "2026-12-16 08:50 AM EST",
+      "locked_at_est": "2026-12-16 08:55 AM EST",
       "venue": "U.S. Bank Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -1110,7 +1110,7 @@
     {
       "game_id": "401873139",
       "kickoff_est": "Mon, Dec 21 \u2022 08:15 PM EST",
-      "locked_at_est": "2026-12-16 08:50 AM EST",
+      "locked_at_est": "2026-12-16 08:55 AM EST",
       "venue": "Arrowhead Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
