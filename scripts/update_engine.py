@@ -1,4 +1,6 @@
 import os
+import re
+import copy
 import json
 import math
 import datetime
@@ -11,7 +13,49 @@ NOW_EST = datetime.datetime.now(EST)
 DATA_DIR = "data"
 CURRENT_WEEK_FILE = os.path.join(DATA_DIR, "current_week.json")
 LEDGER_FILE = os.path.join(DATA_DIR, "ledger.json")
+MODEL_STATE_FILE = os.path.join(DATA_DIR, "model_weights.json")
 ODDS_API_KEY = os.environ.get("ODDS_API_KEY", "").strip()
+
+DEFAULT_MODEL_STATE = {
+    "weights": {"market": 0.42, "epa": 0.33, "elo": 0.25},
+    "modifiers": {"news_scale": 1.0, "weather_scale": 1.0},
+    "team_elo_offsets": {},
+    "graded_games_seen": [],
+    "brier_score": None,
+    "calibration_notes": "Baseline priors active (awaiting 16+ graded games for global weight tuning)."
+}
+
+POSITION_IMPACT_WEIGHTS = {
+    "QB": 0.055,
+    "OT": 0.016, "LT": 0.018, "RT": 0.014,
+    "DE": 0.015, "EDGE": 0.015, "LB": 0.010,
+    "CB": 0.015, "S": 0.011,
+    "WR": 0.014, "TE": 0.010, "RB": 0.010,
+    "C": 0.012, "G": 0.009, "DT": 0.011
+}
+
+STATUS_MULTIPLIERS = {
+    "Out": -1.0,
+    "Injured Reserve": -1.0,
+    "Suspension": -1.0,
+    "Doubtful": -0.75,
+    "Questionable": -0.25
+}
+
+KNOWN_INJURY_TERMS = (
+    "acl", "mcl", "achilles", "ankle", "knee", "hamstring", "concussion",
+    "shoulder", "groin", "calf", "quad", "quadriceps", "foot", "toe", "hip",
+    "back", "neck", "ribs", "rib", "pectoral", "biceps", "triceps", "wrist",
+    "hand", "thumb", "finger", "elbow", "forearm", "oblique", "abdomen",
+    "illness", "shin", "thigh", "fibula", "tibia", "collarbone", "personal",
+    "rest", "not injury related"
+)
+
+STATUS_REPEAT_WORDS = {
+    "out", "questionable", "doubtful", "probable", "injured reserve",
+    "ir", "active", "inactive", "day-to-day", "suspension", "suspended",
+    "injury", "undisclosed"
+}
 
 NFL_TEAMS = {
     "ARI": {"name": "Arizona Cardinals", "primary": "#97233F", "secondary": "#000000", "lat": 33.5276, "lon": -112.2626, "roof": "Retractable", "base_elo": 1475, "off_epa": -0.01, "def_epa": 0.03},
@@ -68,10 +112,15 @@ def load_json(filepath, default):
     if os.path.exists(filepath):
         try:
             with open(filepath, "r", encoding="utf-8") as f:
-                return json.load(f)
+                data = json.load(f)
+                if isinstance(default, dict) and isinstance(data, dict):
+                    merged = copy.deepcopy(default)
+                    merged.update(data)
+                    return merged
+                return data
         except Exception:
-            return default
-    return default
+            return copy.deepcopy(default)
+    return copy.deepcopy(default)
 
 
 def save_json(filepath, payload):
@@ -96,6 +145,57 @@ def prob_to_american(prob):
     return round(((1.0 - p) / p) * 100)
 
 
+def extract_injury_detail(inj, status):
+    """
+    Extracts the specific anatomical injury (e.g., 'Knee', 'Hamstring', 'Concussion')
+    from ESPN's structured details or reporter blurb, preventing 'Out (Out)' repeats.
+    Returns an empty string if no specific injury is disclosed.
+    """
+    status_clean = (status or "").strip().lower()
+
+    # 1. Check structured details object first (e.g., details.type or details.location)
+    details_obj = inj.get("details") or {}
+    if isinstance(details_obj, dict):
+        for key in ("type", "detail", "location"):
+            raw_val = (details_obj.get(key) or "").strip()
+            if raw_val and raw_val.lower() not in STATUS_REPEAT_WORDS and raw_val.lower() != status_clean:
+                return "ACL" if raw_val.upper() == "ACL" else ("MCL" if raw_val.upper() == "MCL" else raw_val.title())
+
+    # 2. Check parenthetical body part in shortComment: e.g. "Morgan (shoulder) is listed as out..."
+    short_comment = inj.get("shortComment") or ""
+    long_comment = inj.get("longComment") or ""
+    paren_match = re.search(r"\(([a-zA-Z\s/\-]+)\)", short_comment)
+    if paren_match:
+        candidate = paren_match.group(1).strip()
+        cand_lower = candidate.lower()
+        if (
+            cand_lower not in STATUS_REPEAT_WORDS
+            and cand_lower != status_clean
+            and len(candidate) <= 22
+            and candidate.upper() not in NFL_TEAMS
+        ):
+            if cand_lower in ("acl", "mcl", "nir"):
+                return cand_lower.upper()
+            return "/".join(part.strip().title() for part in candidate.split("/"))
+
+    # 3. Scan shortComment & longComment for known anatomical injury keywords
+    combined_blurb = f"{short_comment} {long_comment}".lower()
+    for term in KNOWN_INJURY_TERMS:
+        if re.search(rf"\b{re.escape(term)}\b", combined_blurb):
+            if term in ("acl", "mcl"):
+                return term.upper()
+            if term == "not injury related":
+                return "NIR / Rest"
+            return term.title()
+
+    # 4. Last check on inj.type.description ONLY if it isn't repeating the status word
+    type_desc = (inj.get("type", {}).get("description") or "").strip()
+    if type_desc and type_desc.lower() not in STATUS_REPEAT_WORDS and type_desc.lower() != status_clean:
+        return type_desc.title()
+
+    return ""
+
+
 def fetch_odds_map():
     """Fetches pre-game NFL Moneyline, Spread, and Over/Under from The Odds API v4."""
     if not ODDS_API_KEY:
@@ -117,7 +217,6 @@ def fetch_odds_map():
         events = resp.json()
         odds_lookup = {}
         for ev in events:
-            # Strict Pre-Game Rule: Skip games that have already kicked off
             commence_str = ev.get("commence_time")
             if commence_str:
                 commence_dt = datetime.datetime.fromisoformat(commence_str.replace("Z", "+00:00")).astimezone(EST)
@@ -235,24 +334,6 @@ def fetch_stadium_weather(team_abbr, kickoff_iso):
         }
 
 
-POSITION_IMPACT_WEIGHTS = {
-    "QB": 0.055,
-    "OT": 0.016, "LT": 0.018, "RT": 0.014,
-    "DE": 0.015, "EDGE": 0.015, "LB": 0.010,
-    "CB": 0.015, "S": 0.011,
-    "WR": 0.014, "TE": 0.010, "RB": 0.010,
-    "C": 0.012, "G": 0.009, "DT": 0.011
-}
-
-STATUS_MULTIPLIERS = {
-    "Out": -1.0,
-    "Injured Reserve": -1.0,
-    "Suspension": -1.0,
-    "Doubtful": -0.75,
-    "Questionable": -0.25
-}
-
-
 def fetch_matchup_impact(game_id, home_abbr, away_abbr):
     """Pulls structured official NFL injury reports & game-specific news for this exact matchup."""
     url = f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={game_id}"
@@ -263,7 +344,7 @@ def fetch_matchup_impact(game_id, home_abbr, away_abbr):
     try:
         data = requests.get(url, timeout=12).json()
 
-        # 1. Official Team Injury Designations (Position-Weighted)
+        # 1. Official Team Injury Designations (Position-Weighted + Clean Body-Part Detail)
         for team_block in data.get("injuries", []):
             t_name = team_block.get("team", {}).get("displayName", "")
             t_abbr = resolve_team_abbr(t_name) or team_block.get("team", {}).get("abbreviation")
@@ -271,7 +352,7 @@ def fetch_matchup_impact(game_id, home_abbr, away_abbr):
                 continue
 
             for inj in team_block.get("injuries", []):
-                status = inj.get("status", "")
+                status = (inj.get("status") or "").strip()
                 mult = STATUS_MULTIPLIERS.get(status, 0.0)
                 if mult == 0.0:
                     continue
@@ -279,19 +360,23 @@ def fetch_matchup_impact(game_id, home_abbr, away_abbr):
                 athlete = inj.get("athlete", {})
                 player_name = athlete.get("displayName", "Player")
                 pos = athlete.get("position", {}).get("abbreviation", "ATH")
-                detail = inj.get("type", {}).get("description", "Injury")
+                specific_injury = extract_injury_detail(inj, status)
 
                 weight = POSITION_IMPACT_WEIGHTS.get(pos, 0.006)
                 impact = weight * mult
                 result[t_abbr]["delta"] += impact
 
-                result[t_abbr]["items"].append((
-                    abs(impact),
-                    f"{player_name} ({pos}) — {status} ({detail})"
-                ))
+                label = f"{player_name} ({pos}) — {status}"
+                if specific_injury:
+                    label += f" ({specific_injury})"
+
+                result[t_abbr]["items"].append((abs(impact), label))
 
         # 2. Matchup-Specific Wire Headlines
-        impact_words = ("injury", "injured", "out", "questionable", "doubtful", "start", "backup", "weather", "activated", "return", "concussion")
+        impact_words = (
+            "injury", "injured", "out", "questionable", "doubtful",
+            "start", "backup", "weather", "activated", "return", "concussion"
+        )
         for art in data.get("news", {}).get("articles", [])[:6]:
             headline = art.get("headline", "")
             if any(w in headline.lower() for w in impact_words):
@@ -362,13 +447,111 @@ def grade_completed_games(ledger):
     return ledger
 
 
+def calibrate_model_parameters(ledger, model_state):
+    """
+    Self-Critiquing & Self-Calibrating Loop:
+    1. Updates live Team Elo offsets (K=20) after every newly graded game.
+    2. Audits sub-model Brier Score accuracy and tunes Market/EPA/Elo weights once >= 16 games are graded.
+    3. Dampens or amplifies News/Weather modifiers based on whether they reduced squared error vs base ensemble.
+    """
+    picks = ledger.get("picks", {})
+    seen = set(str(x) for x in model_state.get("graded_games_seen", []))
+    elo_offsets = model_state.setdefault("team_elo_offsets", {})
+
+    graded = [
+        p for p in picks.values()
+        if p.get("graded") and p.get("correct") is not None and "components" in p
+    ]
+
+    for p in graded:
+        gid = str(p["game_id"])
+        if gid in seen:
+            continue
+        comp = p["components"]
+        h_abbr, a_abbr = comp["home_abbr"], comp["away_abbr"]
+        actual_home = 1.0 if p.get("actual_winner") == h_abbr else 0.0
+        expected_home = comp["elo_home_prob"]
+
+        elo_shift = round(20.0 * (actual_home - expected_home), 2)
+        elo_offsets[h_abbr] = round(elo_offsets.get(h_abbr, 0.0) + elo_shift, 2)
+        elo_offsets[a_abbr] = round(elo_offsets.get(a_abbr, 0.0) - elo_shift, 2)
+        seen.add(gid)
+
+    model_state["graded_games_seen"] = sorted(list(seen))
+
+    if len(graded) < 16:
+        if graded:
+            brier = sum(
+                (p["components"]["final_home_prob"] - (1.0 if p["actual_winner"] == p["components"]["home_abbr"] else 0.0)) ** 2
+                for p in graded
+            ) / len(graded)
+            model_state["brier_score"] = round(brier, 4)
+        model_state["calibration_notes"] = (
+            f"Live K=20 Team Elo learning active ({len(graded)}/16 graded games collected for global weight optimization)."
+        )
+        print(model_state["calibration_notes"])
+        return model_state
+
+    brier_mkt, brier_epa, brier_elo, brier_final = 0.0, 0.0, 0.0, 0.0
+    modifier_gain = 0.0
+
+    for p in graded:
+        c = p["components"]
+        y = 1.0 if p["actual_winner"] == c["home_abbr"] else 0.0
+        brier_mkt += (c["market_home_prob"] - y) ** 2
+        brier_epa += (c["epa_home_prob"] - y) ** 2
+        brier_elo += (c["elo_home_prob"] - y) ** 2
+        brier_final += (c["final_home_prob"] - y) ** 2
+
+        base_only = (
+            0.42 * c["market_home_prob"] +
+            0.33 * c["epa_home_prob"] +
+            0.25 * c["elo_home_prob"]
+        )
+        modifier_gain += ((base_only - y) ** 2) - ((c["final_home_prob"] - y) ** 2)
+
+    n = len(graded)
+    brier_mkt /= n
+    brier_epa /= n
+    brier_elo /= n
+    brier_final /= n
+
+    inv_m = 1.0 / max(0.05, brier_mkt)
+    inv_e = 1.0 / max(0.05, brier_epa)
+    inv_l = 1.0 / max(0.05, brier_elo)
+    inv_sum = inv_m + inv_e + inv_l
+
+    old_w = model_state["weights"]
+    lr = 0.15
+    raw_w = {
+        "market": max(0.25, min(0.60, (1 - lr) * old_w["market"] + lr * (inv_m / inv_sum))),
+        "epa":    max(0.18, min(0.48, (1 - lr) * old_w["epa"]    + lr * (inv_e / inv_sum))),
+        "elo":    max(0.12, min(0.40, (1 - lr) * old_w["elo"]    + lr * (inv_l / inv_sum)))
+    }
+    w_total = sum(raw_w.values())
+    model_state["weights"] = {k: round(v / w_total, 4) for k, v in raw_w.items()}
+
+    avg_mod_gain = modifier_gain / n
+    scale_step = 0.05 if avg_mod_gain > 0.0005 else (-0.05 if avg_mod_gain < -0.0005 else 0.0)
+    for mod_key in ("news_scale", "weather_scale"):
+        cur = model_state["modifiers"].get(mod_key, 1.0)
+        model_state["modifiers"][mod_key] = round(max(0.40, min(1.50, cur + scale_step)), 2)
+
+    model_state["brier_score"] = round(brier_final, 4)
+    w = model_state["weights"]
+    model_state["calibration_notes"] = (
+        f"Self-calibrated on {n} games (Brier {brier_final:.4f}) • "
+        f"Learned Weights: Market {w['market']*100:.1f}% / EPA {w['epa']*100:.1f}% / Elo {w['elo']*100:.1f}%"
+    )
+    print(model_state["calibration_notes"])
+    return model_state
+
+
 def fetch_active_scoreboard(existing_state):
     """
     Tuesday Morning EST Rollover Logic:
     - Monday (weekday 0): Keep the active week on screen so Sunday results & MNF stay visible.
     - Tuesday+ (weekday >= 1): Roll over to the upcoming NFL week immediately.
-      Because ESPN's default /scoreboard endpoint waits until Wednesday ~3 AM EST to flip,
-      if it returns a 100% completed slate on Tuesday, we explicitly request (api_week + 1).
     """
     base_resp = requests.get(
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",
@@ -382,12 +565,10 @@ def fetch_active_scoreboard(existing_state):
     prev_week = existing_state.get("week")
     prev_stype = existing_state.get("season_type")
 
-    # On Mondays Only: Hold current week if the external API ever flips early
     if weekday_est == 0 and prev_week and (prev_week != api_week):
         locked_url = f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={api_year}&seasontype={prev_stype}&week={prev_week}"
         return requests.get(locked_url, timeout=15).json()
 
-    # On Tuesday Morning+: Force advance to next week if ESPN default slate is already 100% completed
     events = base_resp.get("events", [])
     all_completed = len(events) > 0 and all(
         ev.get("competitions", [{}])[0].get("status", {}).get("type", {}).get("completed", False)
@@ -397,8 +578,6 @@ def fetch_active_scoreboard(existing_state):
     if weekday_est >= 1 and all_completed:
         next_week = api_week + 1
         next_stype = api_stype
-
-        # Handle Regular Season (18 weeks) -> Postseason (seasontype 3, week 1) transition
         if api_stype == 2 and next_week > 18:
             next_stype = 3
             next_week = 1
@@ -426,6 +605,17 @@ def run_pipeline():
         },
         "picks": {}
     })
+    model_state = load_json(MODEL_STATE_FILE, DEFAULT_MODEL_STATE)
+
+    ledger = grade_completed_games(ledger)
+    model_state = calibrate_model_parameters(ledger, model_state)
+
+    w_mkt = model_state["weights"]["market"]
+    w_epa = model_state["weights"]["epa"]
+    w_elo = model_state["weights"]["elo"]
+    news_scale = model_state["modifiers"].get("news_scale", 1.0)
+    wx_scale = model_state["modifiers"].get("weather_scale", 1.0)
+    elo_offsets = model_state.get("team_elo_offsets", {})
 
     scoreboard = fetch_active_scoreboard(existing_state)
     odds_map = fetch_odds_map()
@@ -457,7 +647,7 @@ def run_pipeline():
         h_rec = home_c.get("records", [{}])[0].get("summary", "0-0")
         a_rec = away_c.get("records", [{}])[0].get("summary", "0-0")
 
-        # STRICT PRE-GAME LOCK: Once a game kicks off, NEVER recalculate its pre-game odds, weather, or win %
+        # STRICT PRE-GAME LOCK: Once a game kicks off, preserve its exact pre-kickoff snapshot forever
         if has_kicked_off and gid in existing_games_by_id:
             frozen_card = existing_games_by_id[gid]
             frozen_card["is_completed"] = is_completed
@@ -470,15 +660,15 @@ def run_pipeline():
             games_output.append(frozen_card)
             continue
 
-        # 1. Pre-Game Elo & EPA Calculations
-        h_dyn_elo = h_meta["base_elo"] + (parse_record(h_rec) - 0.5) * 160 + 42
-        a_dyn_elo = a_meta["base_elo"] + (parse_record(a_rec) - 0.5) * 160
+        # 1. Pre-Game Elo & EPA
+        h_dyn_elo = h_meta["base_elo"] + elo_offsets.get(h_abbr, 0.0) + (parse_record(h_rec) - 0.5) * 160 + 42
+        a_dyn_elo = a_meta["base_elo"] + elo_offsets.get(a_abbr, 0.0) + (parse_record(a_rec) - 0.5) * 160
         elo_home_prob = 1.0 / (1.0 + 10 ** ((a_dyn_elo - h_dyn_elo) / 400.0))
 
         epa_diff = (h_meta["off_epa"] - h_meta["def_epa"]) - (a_meta["off_epa"] - a_meta["def_epa"])
         epa_home_prob = 1.0 / (1.0 + math.exp(-epa_diff * 5.2))
 
-        # 2. Pre-Game Sportsbook Odds (The Odds API v4 -> ESPN Embedded Line -> Elo Fallback)
+        # 2. Pre-Game Sportsbook Odds
         match_key = f"{a_abbr}@{h_abbr}"
         odds_info = odds_map.get(match_key, {})
         espn_odds = comp.get("odds", [{}])[0] if comp.get("odds") else {}
@@ -502,19 +692,21 @@ def run_pipeline():
         home_ml = odds_info.get("home_ml") or prob_to_american(min(0.96, market_home_prob * 1.022))
         away_ml = odds_info.get("away_ml") or prob_to_american(min(0.96, (1.0 - market_home_prob) * 1.022))
 
-        # 3. Pre-Game Stadium Weather & Injury/News Wire
+        # 3. Pre-Game Stadium Weather & Specific Anatomical Matchup Injuries
         weather = fetch_stadium_weather(h_abbr, kickoff_iso)
         impact_data = fetch_matchup_impact(gid, h_abbr, a_abbr)
         h_headlines, h_news_delta = impact_data[h_abbr]["items"], impact_data[h_abbr]["delta"]
         a_headlines, a_news_delta = impact_data[a_abbr]["items"], impact_data[a_abbr]["delta"]
-        weather_home_shift = weather["impact_score"] * (0.4 if h_meta["def_epa"] < a_meta["def_epa"] else -0.4)
 
-        # 4. Master Pre-Game Ensemble Probability
+        weather_home_shift = weather["impact_score"] * (0.4 if h_meta["def_epa"] < a_meta["def_epa"] else -0.4) * wx_scale
+        news_home_shift = (h_news_delta - a_news_delta) * news_scale
+
+        # 4. Self-Calibrating Ensemble Synthesis
         raw_ensemble_home = (
-            0.42 * market_home_prob +
-            0.33 * epa_home_prob +
-            0.25 * elo_home_prob +
-            (h_news_delta - a_news_delta) +
+            w_mkt * market_home_prob +
+            w_epa * epa_home_prob +
+            w_elo * elo_home_prob +
+            news_home_shift +
             weather_home_shift
         )
         final_home_prob = round(max(0.05, min(0.95, raw_ensemble_home)), 4)
@@ -524,7 +716,19 @@ def run_pipeline():
         confidence = round(max(final_home_prob, final_away_prob) * 100, 1)
         proj_margin = round((final_home_prob - 0.5) * 28.5, 1)
 
-        # Record/Update Pre-Game Pick in Ledger ONLY Prior to Kickoff
+        # 5. Track Week-Opening Baseline Probability to Measure Intra-Week Movement
+        prev_pick = ledger["picks"].get(gid, {})
+        opening_home_prob = prev_pick.get("opening_home_prob")
+        if opening_home_prob is None:
+            # Backfill from earlier this week's current_week.json if upgrading mid-week
+            if gid in existing_games_by_id:
+                opening_home_prob = round(existing_games_by_id[gid]["home"]["win_prob"] / 100.0, 4)
+            else:
+                opening_home_prob = final_home_prob
+
+        opening_locked_at = prev_pick.get("opening_locked_at_est", NOW_EST.strftime("%a %I:%M %p"))
+
+        # Record Pre-Game Pick & Sub-Model Components in Ledger ONLY Prior to Kickoff
         if not has_kicked_off:
             ledger["picks"][gid] = {
                 "game_id": gid,
@@ -534,13 +738,30 @@ def run_pipeline():
                 "matchup": f"{a_abbr} @ {h_abbr}",
                 "predicted_winner": predicted_winner,
                 "win_prob_pct": confidence,
+                "opening_home_prob": opening_home_prob,
+                "opening_locked_at_est": opening_locked_at,
                 "locked_at_est": NOW_EST.strftime("%Y-%m-%d %I:%M %p %Z"),
                 "graded": False,
-                "correct": None
+                "correct": None,
+                "components": {
+                    "home_abbr": h_abbr,
+                    "away_abbr": a_abbr,
+                    "market_home_prob": round(market_home_prob, 4),
+                    "epa_home_prob": round(epa_home_prob, 4),
+                    "elo_home_prob": round(elo_home_prob, 4),
+                    "final_home_prob": final_home_prob
+                }
             }
         elif gid in ledger["picks"]:
             predicted_winner = ledger["picks"][gid]["predicted_winner"]
             confidence = ledger["picks"][gid]["win_prob_pct"]
+
+        # Compute Win-% Delta for the Predicted Winner vs Start of the Week
+        if predicted_winner == h_abbr:
+            winner_open_pct = round(opening_home_prob * 100, 1)
+        else:
+            winner_open_pct = round((1.0 - opening_home_prob) * 100, 1)
+        winner_prob_delta = round(confidence - winner_open_pct, 1)
 
         locked_ts = ledger["picks"].get(gid, {}).get("locked_at_est", NOW_EST.strftime("%Y-%m-%d %I:%M %p %Z"))
         status_label = "FINAL (PRE-GAME LOCKED)" if is_completed else ("LOCKED AT KICKOFF" if has_kicked_off else "PRE-GAME PROJECTION")
@@ -596,19 +817,23 @@ def run_pipeline():
                 "winner_name": h_meta["name"] if predicted_winner == h_abbr else a_meta["name"],
                 "winner_color": h_meta["primary"] if predicted_winner == h_abbr else a_meta["primary"],
                 "confidence_pct": confidence,
+                "opening_confidence_pct": winner_open_pct,
+                "prob_delta_pct": winner_prob_delta,
                 "projected_home_margin": proj_margin
             }
         })
 
-    ledger = grade_completed_games(ledger)
     save_json(LEDGER_FILE, ledger)
-
+    save_json(MODEL_STATE_FILE, model_state)
     save_json(CURRENT_WEEK_FILE, {
         "season": season_year,
         "season_type": season_type,
         "week": week_num,
         "updated_at_est": NOW_EST.strftime("%A, %b %d, %Y at %I:%M %p %Z"),
         "schedule_cadence": "Pre-Game Only (Locks at Kickoff) • Rollover Tue 8:30AM EST",
+        "model_calibration": model_state["calibration_notes"],
+        "active_weights": model_state["weights"],
+        "brier_score": model_state["brier_score"],
         "games": games_output
     })
     print(f"Pipeline complete: {season_year} NFL Week {week_num} ({len(games_output)} matchups).")
