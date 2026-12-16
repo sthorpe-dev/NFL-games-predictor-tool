@@ -1,0 +1,15 @@
+{
+  "weights": {
+    "market": 0.42,
+    "epa": 0.33,
+    "elo": 0.25
+  },
+  "modifiers": {
+    "news_scale": 1.0,
+    "weather_scale": 1.0
+  },
+  "team_elo_offsets": {},
+  "graded_games_seen": [],
+  "brier_score": null,
+  "calibration_notes": "Live K=20 Team Elo learning active (0/16 graded games collected for global weight optimization)."
+}
