@@ -8,8 +8,13 @@
     "news_scale": 1.0,
     "weather_scale": 1.0
   },
-  "team_elo_offsets": {},
-  "graded_games_seen": [],
-  "brier_score": null,
-  "calibration_notes": "Live K=20 Team Elo learning active (0/16 graded games collected for global weight optimization)."
+  "team_elo_offsets": {
+    "LAC": -6.78,
+    "SF": 6.78
+  },
+  "graded_games_seen": [
+    "401873124"
+  ],
+  "brier_score": 0.0869,
+  "calibration_notes": "Live K=20 Team Elo learning active (1/16 graded games collected for global weight optimization)."
 }
