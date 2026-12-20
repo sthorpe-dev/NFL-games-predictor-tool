@@ -10,11 +10,14 @@
   },
   "team_elo_offsets": {
     "LAC": -6.78,
-    "SF": 6.78
+    "SF": 6.78,
+    "PHI": -12.34,
+    "SEA": 12.34
   },
   "graded_games_seen": [
-    "401873124"
+    "401873124",
+    "401873125"
   ],
-  "brier_score": 0.0869,
-  "calibration_notes": "Live K=20 Team Elo learning active (1/16 graded games collected for global weight optimization)."
+  "brier_score": 0.1351,
+  "calibration_notes": "Live K=20 Team Elo learning active (2/16 graded games collected for global weight optimization)."
 }
