@@ -12,12 +12,15 @@
     "LAC": -6.78,
     "SF": 6.78,
     "PHI": -12.34,
-    "SEA": 12.34
+    "SEA": 12.34,
+    "BUF": 5.08,
+    "CHI": -5.08
   },
   "graded_games_seen": [
     "401873124",
-    "401873125"
+    "401873125",
+    "401873126"
   ],
-  "brier_score": 0.1351,
-  "calibration_notes": "Live K=20 Team Elo learning active (2/16 graded games collected for global weight optimization)."
+  "brier_score": 0.1236,
+  "calibration_notes": "Live K=20 Team Elo learning active (3/16 graded games collected for global weight optimization)."
 }
