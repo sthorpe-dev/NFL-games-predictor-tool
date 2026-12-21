@@ -1,10 +1,10 @@
 {
   "summary": {
     "launch_date_est": "2026-12-15",
-    "correct_predictions": 3,
-    "total_graded": 3,
-    "accuracy_pct": 100.0,
-    "last_graded_est": "2026-12-20 10:12 AM EST"
+    "correct_predictions": 7,
+    "total_graded": 14,
+    "accuracy_pct": 50.0,
+    "last_graded_est": "2026-12-21 09:22 AM EST"
   },
   "picks": {
     "401873124": {
@@ -90,8 +90,8 @@
       "opening_home_prob": 0.76,
       "opening_locked_at_est": "Wed 08:50 AM",
       "locked_at_est": "2026-12-20 10:12 AM EST",
-      "graded": false,
-      "correct": null,
+      "graded": true,
+      "correct": true,
       "components": {
         "home_abbr": "GB",
         "away_abbr": "MIA",
@@ -99,7 +99,9 @@
         "epa_home_prob": 0.6149,
         "elo_home_prob": 0.7446,
         "final_home_prob": 0.7487
-      }
+      },
+      "actual_winner": "GB",
+      "final_score": "MIA 7 - GB 28"
     },
     "401873131": {
       "game_id": "401873131",
@@ -112,8 +114,8 @@
       "opening_home_prob": 0.44,
       "opening_locked_at_est": "Wed 08:50 AM",
       "locked_at_est": "2026-12-20 10:12 AM EST",
-      "graded": false,
-      "correct": null,
+      "graded": true,
+      "correct": false,
       "components": {
         "home_abbr": "TEN",
         "away_abbr": "IND",
@@ -121,7 +123,9 @@
         "epa_home_prob": 0.3608,
         "elo_home_prob": 0.397,
         "final_home_prob": 0.4636
-      }
+      },
+      "actual_winner": "TEN",
+      "final_score": "IND 14 - TEN 20"
     },
     "401873130": {
       "game_id": "401873130",
@@ -134,8 +138,8 @@
       "opening_home_prob": 0.467,
       "opening_locked_at_est": "Wed 08:50 AM",
       "locked_at_est": "2026-12-20 10:12 AM EST",
-      "graded": false,
-      "correct": null,
+      "graded": true,
+      "correct": false,
       "components": {
         "home_abbr": "NYG",
         "away_abbr": "CLE",
@@ -143,7 +147,9 @@
         "epa_home_prob": 0.3256,
         "elo_home_prob": 0.4653,
         "final_home_prob": 0.4801
-      }
+      },
+      "actual_winner": "NYG",
+      "final_score": "CLE 13 - NYG 21"
     },
     "401873128": {
       "game_id": "401873128",
@@ -156,7 +162,7 @@
       "opening_home_prob": 0.542,
       "opening_locked_at_est": "Wed 08:50 AM",
       "locked_at_est": "2026-12-20 10:12 AM EST",
-      "graded": false,
+      "graded": true,
       "correct": null,
       "components": {
         "home_abbr": "PIT",
@@ -165,7 +171,9 @@
         "epa_home_prob": 0.3851,
         "elo_home_prob": 0.552,
         "final_home_prob": 0.5016
-      }
+      },
+      "actual_winner": "TIE",
+      "final_score": "BAL 13 - PIT 13"
     },
     "401873134": {
       "game_id": "401873134",
@@ -178,8 +186,8 @@
       "opening_home_prob": 0.751,
       "opening_locked_at_est": "Wed 08:50 AM",
       "locked_at_est": "2026-12-20 10:12 AM EST",
-      "graded": false,
-      "correct": null,
+      "graded": true,
+      "correct": false,
       "components": {
         "home_abbr": "TB",
         "away_abbr": "NO",
@@ -187,7 +195,9 @@
         "epa_home_prob": 0.6511,
         "elo_home_prob": 0.7113,
         "final_home_prob": 0.6918
-      }
+      },
+      "actual_winner": "NO",
+      "final_score": "NO 32 - TB 20"
     },
     "401873127": {
       "game_id": "401873127",
@@ -200,8 +210,8 @@
       "opening_home_prob": 0.691,
       "opening_locked_at_est": "Wed 08:50 AM",
       "locked_at_est": "2026-12-20 10:12 AM EST",
-      "graded": false,
-      "correct": null,
+      "graded": true,
+      "correct": false,
       "components": {
         "home_abbr": "WAS",
         "away_abbr": "ATL",
@@ -209,7 +219,9 @@
         "epa_home_prob": 0.59,
         "elo_home_prob": 0.7035,
         "final_home_prob": 0.6959
-      }
+      },
+      "actual_winner": "ATL",
+      "final_score": "ATL 22 - WAS 21"
     },
     "401873129": {
       "game_id": "401873129",
@@ -222,8 +234,8 @@
       "opening_home_prob": 0.326,
       "opening_locked_at_est": "Wed 08:50 AM",
       "locked_at_est": "2026-12-20 10:12 AM EST",
-      "graded": false,
-      "correct": null,
+      "graded": true,
+      "correct": false,
       "components": {
         "home_abbr": "CAR",
         "away_abbr": "CIN",
@@ -231,7 +243,9 @@
         "epa_home_prob": 0.2416,
         "elo_home_prob": 0.3179,
         "final_home_prob": 0.3141
-      }
+      },
+      "actual_winner": "CAR",
+      "final_score": "CIN 20 - CAR 45"
     },
     "401873132": {
       "game_id": "401873132",
@@ -244,8 +258,8 @@
       "opening_home_prob": 0.665,
       "opening_locked_at_est": "Wed 08:50 AM",
       "locked_at_est": "2026-12-20 10:12 AM EST",
-      "graded": false,
-      "correct": null,
+      "graded": true,
+      "correct": false,
       "components": {
         "home_abbr": "HOU",
         "away_abbr": "JAX",
@@ -253,7 +267,9 @@
         "epa_home_prob": 0.6968,
         "elo_home_prob": 0.6169,
         "final_home_prob": 0.7189
-      }
+      },
+      "actual_winner": "JAX",
+      "final_score": "JAX 16 - HOU 10"
     },
     "401873135": {
       "game_id": "401873135",
@@ -266,8 +282,8 @@
       "opening_home_prob": 0.487,
       "opening_locked_at_est": "Wed 08:50 AM",
       "locked_at_est": "2026-12-20 10:12 AM EST",
-      "graded": false,
-      "correct": null,
+      "graded": true,
+      "correct": true,
       "components": {
         "home_abbr": "ARI",
         "away_abbr": "NYJ",
@@ -275,7 +291,9 @@
         "epa_home_prob": 0.4611,
         "elo_home_prob": 0.5952,
         "final_home_prob": 0.4571
-      }
+      },
+      "actual_winner": "NYJ",
+      "final_score": "NYJ 35 - ARI 14"
     },
     "401873137": {
       "game_id": "401873137",
@@ -288,8 +306,8 @@
       "opening_home_prob": 0.3,
       "opening_locked_at_est": "Wed 08:50 AM",
       "locked_at_est": "2026-12-20 10:12 AM EST",
-      "graded": false,
-      "correct": null,
+      "graded": true,
+      "correct": true,
       "components": {
         "home_abbr": "LV",
         "away_abbr": "DEN",
@@ -297,7 +315,9 @@
         "epa_home_prob": 0.2416,
         "elo_home_prob": 0.3155,
         "final_home_prob": 0.3149
-      }
+      },
+      "actual_winner": "DEN",
+      "final_score": "DEN 31 - LV 30"
     },
     "401873136": {
       "game_id": "401873136",
@@ -310,8 +330,8 @@
       "opening_home_prob": 0.57,
       "opening_locked_at_est": "Wed 08:50 AM",
       "locked_at_est": "2026-12-20 10:12 AM EST",
-      "graded": false,
-      "correct": null,
+      "graded": true,
+      "correct": true,
       "components": {
         "home_abbr": "LAR",
         "away_abbr": "DAL",
@@ -319,7 +339,9 @@
         "epa_home_prob": 0.5646,
         "elo_home_prob": 0.6422,
         "final_home_prob": 0.595
-      }
+      },
+      "actual_winner": "LAR",
+      "final_score": "DAL 23 - LAR 30"
     },
     "401873138": {
       "game_id": "401873138",
@@ -332,8 +354,8 @@
       "opening_home_prob": 0.527,
       "opening_locked_at_est": "Wed 08:50 AM",
       "locked_at_est": "2026-12-20 10:12 AM EST",
-      "graded": false,
-      "correct": null,
+      "graded": true,
+      "correct": false,
       "components": {
         "home_abbr": "MIN",
         "away_abbr": "DET",
@@ -341,7 +363,9 @@
         "epa_home_prob": 0.4226,
         "elo_home_prob": 0.4813,
         "final_home_prob": 0.5443
-      }
+      },
+      "actual_winner": "DET",
+      "final_score": "DET 27 - MIN 24"
     },
     "401873139": {
       "game_id": "401873139",
@@ -350,19 +374,19 @@
       "week": 15,
       "matchup": "NE @ KC",
       "predicted_winner": "KC",
-      "win_prob_pct": 83.6,
+      "win_prob_pct": 83.5,
       "opening_home_prob": 0.815,
       "opening_locked_at_est": "Wed 08:50 AM",
-      "locked_at_est": "2026-12-20 10:12 AM EST",
+      "locked_at_est": "2026-12-21 09:22 AM EST",
       "graded": false,
       "correct": null,
       "components": {
         "home_abbr": "KC",
         "away_abbr": "NE",
-        "market_home_prob": 0.8311,
+        "market_home_prob": 0.8288,
         "epa_home_prob": 0.8188,
         "elo_home_prob": 0.8389,
-        "final_home_prob": 0.8358
+        "final_home_prob": 0.8348
       }
     }
   }
