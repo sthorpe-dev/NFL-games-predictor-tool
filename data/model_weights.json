@@ -36,7 +36,9 @@
     "LAR": 7.16,
     "DAL": -7.16,
     "MIN": -9.63,
-    "DET": 9.63
+    "DET": 9.63,
+    "KC": -16.78,
+    "NE": 16.78
   },
   "graded_games_seen": [
     "401873124",
@@ -52,8 +54,9 @@
     "401873135",
     "401873136",
     "401873137",
-    "401873138"
+    "401873138",
+    "401873139"
   ],
-  "brier_score": 0.265,
-  "calibration_notes": "Live K=20 Team Elo learning active (14/16 graded games collected for global weight optimization)."
+  "brier_score": 0.2938,
+  "calibration_notes": "Live K=20 Team Elo learning active (15/16 graded games collected for global weight optimization)."
 }

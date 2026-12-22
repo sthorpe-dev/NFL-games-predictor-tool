@@ -2,9 +2,9 @@
   "summary": {
     "launch_date_est": "2026-12-15",
     "correct_predictions": 7,
-    "total_graded": 14,
-    "accuracy_pct": 50.0,
-    "last_graded_est": "2026-12-21 09:22 AM EST"
+    "total_graded": 15,
+    "accuracy_pct": 46.67,
+    "last_graded_est": "2026-12-22 09:18 AM EST"
   },
   "picks": {
     "401873124": {
@@ -378,8 +378,8 @@
       "opening_home_prob": 0.815,
       "opening_locked_at_est": "Wed 08:50 AM",
       "locked_at_est": "2026-12-21 09:22 AM EST",
-      "graded": false,
-      "correct": null,
+      "graded": true,
+      "correct": false,
       "components": {
         "home_abbr": "KC",
         "away_abbr": "NE",
@@ -387,6 +387,360 @@
         "epa_home_prob": 0.8188,
         "elo_home_prob": 0.8389,
         "final_home_prob": 0.8348
+      },
+      "actual_winner": "NE",
+      "final_score": "NE 23 - KC 20"
+    },
+    "401873140": {
+      "game_id": "401873140",
+      "season": 2026,
+      "season_type": 2,
+      "week": 16,
+      "matchup": "HOU @ PHI",
+      "predicted_winner": "HOU",
+      "win_prob_pct": 53.1,
+      "opening_home_prob": 0.4691,
+      "opening_locked_at_est": "Tue 09:18 AM",
+      "locked_at_est": "2026-12-22 09:18 AM EST",
+      "graded": false,
+      "correct": null,
+      "components": {
+        "home_abbr": "PHI",
+        "away_abbr": "HOU",
+        "market_home_prob": 0.2503,
+        "epa_home_prob": 0.6392,
+        "elo_home_prob": 0.654,
+        "final_home_prob": 0.4691
+      }
+    },
+    "401873141": {
+      "game_id": "401873141",
+      "season": 2026,
+      "season_type": 2,
+      "week": 16,
+      "matchup": "GB @ CHI",
+      "predicted_winner": "CHI",
+      "win_prob_pct": 51.7,
+      "opening_home_prob": 0.5169,
+      "opening_locked_at_est": "Tue 09:18 AM",
+      "locked_at_est": "2026-12-22 09:18 AM EST",
+      "graded": false,
+      "correct": null,
+      "components": {
+        "home_abbr": "CHI",
+        "away_abbr": "GB",
+        "market_home_prob": 0.6402,
+        "epa_home_prob": 0.3851,
+        "elo_home_prob": 0.4657,
+        "final_home_prob": 0.5169
+      }
+    },
+    "401873142": {
+      "game_id": "401873142",
+      "season": 2026,
+      "season_type": 2,
+      "week": 16,
+      "matchup": "BUF @ DEN",
+      "predicted_winner": "BUF",
+      "win_prob_pct": 60.9,
+      "opening_home_prob": 0.3907,
+      "opening_locked_at_est": "Tue 09:18 AM",
+      "locked_at_est": "2026-12-22 09:18 AM EST",
+      "graded": false,
+      "correct": null,
+      "components": {
+        "home_abbr": "DEN",
+        "away_abbr": "BUF",
+        "market_home_prob": 0.3926,
+        "epa_home_prob": 0.3729,
+        "elo_home_prob": 0.3962,
+        "final_home_prob": 0.3907
+      }
+    },
+    "401873143": {
+      "game_id": "401873143",
+      "season": 2026,
+      "season_type": 2,
+      "week": 16,
+      "matchup": "LAR @ SEA",
+      "predicted_winner": "SEA",
+      "win_prob_pct": 59.2,
+      "opening_home_prob": 0.5915,
+      "opening_locked_at_est": "Tue 09:18 AM",
+      "locked_at_est": "2026-12-22 09:18 AM EST",
+      "graded": false,
+      "correct": null,
+      "components": {
+        "home_abbr": "SEA",
+        "away_abbr": "LAR",
+        "market_home_prob": 0.6414,
+        "epa_home_prob": 0.5,
+        "elo_home_prob": 0.5765,
+        "final_home_prob": 0.5915
+      }
+    },
+    "401873145": {
+      "game_id": "401873145",
+      "season": 2026,
+      "season_type": 2,
+      "week": 16,
+      "matchup": "CIN @ IND",
+      "predicted_winner": "CIN",
+      "win_prob_pct": 65.5,
+      "opening_home_prob": 0.3451,
+      "opening_locked_at_est": "Tue 09:18 AM",
+      "locked_at_est": "2026-12-22 09:18 AM EST",
+      "graded": false,
+      "correct": null,
+      "components": {
+        "home_abbr": "IND",
+        "away_abbr": "CIN",
+        "market_home_prob": 0.2571,
+        "epa_home_prob": 0.3975,
+        "elo_home_prob": 0.3957,
+        "final_home_prob": 0.3451
+      }
+    },
+    "401873147": {
+      "game_id": "401873147",
+      "season": 2026,
+      "season_type": 2,
+      "week": 16,
+      "matchup": "WAS @ MIN",
+      "predicted_winner": "MIN",
+      "win_prob_pct": 67.4,
+      "opening_home_prob": 0.6743,
+      "opening_locked_at_est": "Tue 09:18 AM",
+      "locked_at_est": "2026-12-22 09:18 AM EST",
+      "graded": false,
+      "correct": null,
+      "components": {
+        "home_abbr": "MIN",
+        "away_abbr": "WAS",
+        "market_home_prob": 0.7306,
+        "epa_home_prob": 0.6149,
+        "elo_home_prob": 0.668,
+        "final_home_prob": 0.6743
+      }
+    },
+    "401873146": {
+      "game_id": "401873146",
+      "season": 2026,
+      "season_type": 2,
+      "week": 16,
+      "matchup": "TB @ ATL",
+      "predicted_winner": "TB",
+      "win_prob_pct": 61.0,
+      "opening_home_prob": 0.3901,
+      "opening_locked_at_est": "Tue 09:18 AM",
+      "locked_at_est": "2026-12-22 09:18 AM EST",
+      "graded": false,
+      "correct": null,
+      "components": {
+        "home_abbr": "ATL",
+        "away_abbr": "TB",
+        "market_home_prob": 0.409,
+        "epa_home_prob": 0.4226,
+        "elo_home_prob": 0.5056,
+        "final_home_prob": 0.3901
+      }
+    },
+    "401873150": {
+      "game_id": "401873150",
+      "season": 2026,
+      "season_type": 2,
+      "week": 16,
+      "matchup": "LAC @ MIA",
+      "predicted_winner": "LAC",
+      "win_prob_pct": 59.6,
+      "opening_home_prob": 0.4037,
+      "opening_locked_at_est": "Tue 09:18 AM",
+      "locked_at_est": "2026-12-22 09:18 AM EST",
+      "graded": false,
+      "correct": null,
+      "components": {
+        "home_abbr": "MIA",
+        "away_abbr": "LAC",
+        "market_home_prob": 0.3369,
+        "epa_home_prob": 0.41,
+        "elo_home_prob": 0.4816,
+        "final_home_prob": 0.4037
+      }
+    },
+    "401873148": {
+      "game_id": "401873148",
+      "season": 2026,
+      "season_type": 2,
+      "week": 16,
+      "matchup": "ARI @ NO",
+      "predicted_winner": "NO",
+      "win_prob_pct": 57.2,
+      "opening_home_prob": 0.5717,
+      "opening_locked_at_est": "Tue 09:18 AM",
+      "locked_at_est": "2026-12-22 09:18 AM EST",
+      "graded": false,
+      "correct": null,
+      "components": {
+        "home_abbr": "NO",
+        "away_abbr": "ARI",
+        "market_home_prob": 0.7019,
+        "epa_home_prob": 0.487,
+        "elo_home_prob": 0.5688,
+        "final_home_prob": 0.5717
+      }
+    },
+    "401873151": {
+      "game_id": "401873151",
+      "season": 2026,
+      "season_type": 2,
+      "week": 16,
+      "matchup": "NE @ NYJ",
+      "predicted_winner": "NYJ",
+      "win_prob_pct": 58.7,
+      "opening_home_prob": 0.5873,
+      "opening_locked_at_est": "Tue 09:18 AM",
+      "locked_at_est": "2026-12-22 09:18 AM EST",
+      "graded": false,
+      "correct": null,
+      "components": {
+        "home_abbr": "NYJ",
+        "away_abbr": "NE",
+        "market_home_prob": 0.5397,
+        "epa_home_prob": 0.59,
+        "elo_home_prob": 0.5328,
+        "final_home_prob": 0.5873
+      }
+    },
+    "401873144": {
+      "game_id": "401873144",
+      "season": 2026,
+      "season_type": 2,
+      "week": 16,
+      "matchup": "CAR @ PIT",
+      "predicted_winner": "PIT",
+      "win_prob_pct": 59.5,
+      "opening_home_prob": 0.5949,
+      "opening_locked_at_est": "Tue 09:18 AM",
+      "locked_at_est": "2026-12-22 09:18 AM EST",
+      "graded": false,
+      "correct": null,
+      "components": {
+        "home_abbr": "PIT",
+        "away_abbr": "CAR",
+        "market_home_prob": 0.4061,
+        "epa_home_prob": 0.7858,
+        "elo_home_prob": 0.7481,
+        "final_home_prob": 0.5949
+      }
+    },
+    "401873149": {
+      "game_id": "401873149",
+      "season": 2026,
+      "season_type": 2,
+      "week": 16,
+      "matchup": "CLE @ BAL",
+      "predicted_winner": "BAL",
+      "win_prob_pct": 64.6,
+      "opening_home_prob": 0.6461,
+      "opening_locked_at_est": "Tue 09:18 AM",
+      "locked_at_est": "2026-12-22 09:18 AM EST",
+      "graded": false,
+      "correct": null,
+      "components": {
+        "home_abbr": "BAL",
+        "away_abbr": "CLE",
+        "market_home_prob": 0.5709,
+        "epa_home_prob": 0.7389,
+        "elo_home_prob": 0.7299,
+        "final_home_prob": 0.6461
+      }
+    },
+    "401873152": {
+      "game_id": "401873152",
+      "season": 2026,
+      "season_type": 2,
+      "week": 16,
+      "matchup": "TEN @ LV",
+      "predicted_winner": "LV",
+      "win_prob_pct": 55.6,
+      "opening_home_prob": 0.5565,
+      "opening_locked_at_est": "Tue 09:18 AM",
+      "locked_at_est": "2026-12-22 09:18 AM EST",
+      "graded": false,
+      "correct": null,
+      "components": {
+        "home_abbr": "LV",
+        "away_abbr": "TEN",
+        "market_home_prob": 0.5772,
+        "epa_home_prob": 0.487,
+        "elo_home_prob": 0.5736,
+        "final_home_prob": 0.5565
+      }
+    },
+    "401873153": {
+      "game_id": "401873153",
+      "season": 2026,
+      "season_type": 2,
+      "week": 16,
+      "matchup": "SF @ KC",
+      "predicted_winner": "SF",
+      "win_prob_pct": 51.8,
+      "opening_home_prob": 0.4823,
+      "opening_locked_at_est": "Tue 09:18 AM",
+      "locked_at_est": "2026-12-22 09:18 AM EST",
+      "graded": false,
+      "correct": null,
+      "components": {
+        "home_abbr": "KC",
+        "away_abbr": "SF",
+        "market_home_prob": 0.3934,
+        "epa_home_prob": 0.5518,
+        "elo_home_prob": 0.5398,
+        "final_home_prob": 0.4823
+      }
+    },
+    "401873154": {
+      "game_id": "401873154",
+      "season": 2026,
+      "season_type": 2,
+      "week": 16,
+      "matchup": "JAX @ DAL",
+      "predicted_winner": "JAX",
+      "win_prob_pct": 51.6,
+      "opening_home_prob": 0.4841,
+      "opening_locked_at_est": "Tue 09:18 AM",
+      "locked_at_est": "2026-12-22 09:18 AM EST",
+      "graded": false,
+      "correct": null,
+      "components": {
+        "home_abbr": "DAL",
+        "away_abbr": "JAX",
+        "market_home_prob": 0.3511,
+        "epa_home_prob": 0.6025,
+        "elo_home_prob": 0.5221,
+        "final_home_prob": 0.4841
+      }
+    },
+    "401873155": {
+      "game_id": "401873155",
+      "season": 2026,
+      "season_type": 2,
+      "week": 16,
+      "matchup": "NYG @ DET",
+      "predicted_winner": "DET",
+      "win_prob_pct": 80.8,
+      "opening_home_prob": 0.8085,
+      "opening_locked_at_est": "Tue 09:18 AM",
+      "locked_at_est": "2026-12-22 09:18 AM EST",
+      "graded": false,
+      "correct": null,
+      "components": {
+        "home_abbr": "DET",
+        "away_abbr": "NYG",
+        "market_home_prob": 0.7025,
+        "epa_home_prob": 0.8667,
+        "elo_home_prob": 0.8559,
+        "final_home_prob": 0.8085
       }
     }
   }
