@@ -2,20 +2,20 @@
   "season": 2026,
   "season_type": 2,
   "week": 17,
-  "updated_at_est": "Tuesday, Dec 29, 2026 at 09:16 AM EST",
+  "updated_at_est": "Thursday, Dec 31, 2026 at 06:57 PM EST",
   "schedule_cadence": "Pre-Game Only (Locks at Kickoff) \u2022 Rollover Tue 8:30AM EST",
-  "model_calibration": "Self-calibrated on 31 games (Brier 0.2450) \u2022 Learned Weights: Market 40.8% / EPA 31.0% / Elo 28.2%",
+  "model_calibration": "Self-calibrated on 31 games (Brier 0.2450) \u2022 Learned Weights: Market 40.6% / EPA 30.7% / Elo 28.6%",
   "active_weights": {
-    "market": 0.4078,
-    "epa": 0.3097,
-    "elo": 0.2825
+    "market": 0.4063,
+    "epa": 0.3073,
+    "elo": 0.2863
   },
   "brier_score": 0.245,
   "games": [
     {
       "game_id": "401873156",
       "kickoff_est": "Thu, Dec 31 \u2022 08:15 PM EST",
-      "locked_at_est": "2026-12-29 09:16 AM EST",
+      "locked_at_est": "2026-12-31 06:57 PM EST",
       "venue": "Paycor Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -31,12 +31,12 @@
         "elo": 1628,
         "off_epa": 0.11,
         "def_epa": 0.02,
-        "win_prob": 58.4,
+        "win_prob": 59.4,
         "news": [
-          "Dax Hill (CB) \u2014 Questionable (Concussion)",
-          "Swayze Bozeman (LB) \u2014 Questionable (Neck)",
-          "Samaje Perine (RB) \u2014 Questionable (Knee)",
-          "Joe Giles-Harris (LB) \u2014 Questionable (Calf)"
+          "Cedric Johnson (DE) \u2014 Out (Shoulder)",
+          "Shemar Stewart (DE) \u2014 Out (Knee)",
+          "Dax Hill (CB) \u2014 Out (Concussion)",
+          "Swayze Bozeman (LB) \u2014 Out (Neck)"
         ]
       },
       "away": {
@@ -50,27 +50,27 @@
         "elo": 1609,
         "off_epa": 0.14,
         "def_epa": -0.07,
-        "win_prob": 41.6,
+        "win_prob": 40.6,
         "news": [
-          "John Jenkins (DT) \u2014 Injured Reserve (Not Specified)",
-          "Nate Wiggins (CB) \u2014 Questionable (Concussion)",
-          "Keyon Martin (CB) \u2014 Questionable (Concussion)",
-          "Jaylinn Hawkins (S) \u2014 Questionable (Back)"
+          "Ronnie Stanley (OT) \u2014 Out (Ankle)",
+          "Chidobe Awuzie (CB) \u2014 Out (Neck)",
+          "Marlon Humphrey (CB) \u2014 Out (Neck)",
+          "Kyle Hamilton (S) \u2014 Out (Groin)"
         ]
       },
       "betting": {
-        "home_spread": -8.6,
-        "over_under": 51.7,
-        "home_ml": -445,
-        "away_ml": 343,
+        "home_spread": -10.9,
+        "over_under": 51.6,
+        "home_ml": -590,
+        "away_ml": 439,
         "books_sampled": 9,
-        "vig_free_home_pct": 78.3,
-        "model_edge_pct": -19.9
+        "vig_free_home_pct": 82.2,
+        "model_edge_pct": -22.8
       },
       "weather": {
-        "summary": "34\u00b0F \u2022 Wind 4 mph \u2022 Precip 0%",
-        "temp_f": 34,
-        "wind_mph": 4,
+        "summary": "33\u00b0F \u2022 Wind 2 mph \u2022 Precip 0%",
+        "temp_f": 33,
+        "wind_mph": 2,
         "precip_prob": 0,
         "impact_score": 0.0,
         "note": "Clean outdoor conditions; minimal meteorological drag."
@@ -79,16 +79,16 @@
         "winner": "CIN",
         "winner_name": "Cincinnati Bengals",
         "winner_color": "#FB4F14",
-        "confidence_pct": 58.4,
+        "confidence_pct": 59.4,
         "opening_confidence_pct": 58.4,
-        "prob_delta_pct": 0.0,
-        "projected_home_margin": 2.4
+        "prob_delta_pct": 1.0,
+        "projected_home_margin": 2.7
       }
     },
     {
       "game_id": "401873160",
       "kickoff_est": "Sat, Jan 02 \u2022 04:30 PM EST",
-      "locked_at_est": "2026-12-29 09:16 AM EST",
+      "locked_at_est": "2026-12-31 06:57 PM EST",
       "venue": "EverBank Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -104,12 +104,12 @@
         "elo": 1562,
         "off_epa": -0.02,
         "def_epa": 0.04,
-        "win_prob": 54.7,
+        "win_prob": 54.8,
         "news": [
+          "Brian Thomas Jr. (WR) \u2014 Out (Hamstring)",
+          "Wyatt Milum (G) \u2014 Out (Ankle)",
           "Travis Hunter (WR) \u2014 Questionable (Thumb)",
-          "Brian Thomas Jr. (WR) \u2014 Questionable (Hamstring)",
-          "Jessie Bates III (S) \u2014 Questionable (Concussion)",
-          "LeQuint Allen Jr. (RB) \u2014 Questionable (Shoulder)"
+          "Jessie Bates III (S) \u2014 Questionable (Concussion)"
         ]
       },
       "away": {
@@ -123,28 +123,28 @@
         "elo": 1554,
         "off_epa": 0.1,
         "def_epa": 0.02,
-        "win_prob": 45.3,
+        "win_prob": 45.2,
         "news": [
-          "Quan Martin (S) \u2014 Doubtful (Groin)",
-          "Charles Omenihu (DE) \u2014 Questionable (Calf)",
-          "Deatrich Wise Jr. (DE) \u2014 Questionable (Shoulder)",
-          "Treylon Burks (WR) \u2014 Questionable (Quadriceps)"
+          "Treylon Burks (WR) \u2014 Out (Quadriceps)",
+          "Quan Martin (S) \u2014 Out (Groin)",
+          "Percy Butler (S) \u2014 Out (Hamstring)",
+          "Stefon Diggs (WR) \u2014 Questionable (Illness)"
         ]
       },
       "betting": {
-        "home_spread": -6.9,
-        "over_under": 45.6,
-        "home_ml": -312,
-        "away_ml": 251,
+        "home_spread": -6.7,
+        "over_under": 43.4,
+        "home_ml": -310,
+        "away_ml": 249,
         "books_sampled": 9,
-        "vig_free_home_pct": 72.7,
-        "model_edge_pct": -17.9
+        "vig_free_home_pct": 72.5,
+        "model_edge_pct": -17.7
       },
       "weather": {
-        "summary": "67\u00b0F \u2022 Wind 4 mph \u2022 Precip 4%",
+        "summary": "67\u00b0F \u2022 Wind 5 mph \u2022 Precip 0%",
         "temp_f": 67,
-        "wind_mph": 4,
-        "precip_prob": 4,
+        "wind_mph": 5,
+        "precip_prob": 0,
         "impact_score": 0.0,
         "note": "Clean outdoor conditions; minimal meteorological drag."
       },
@@ -152,16 +152,16 @@
         "winner": "JAX",
         "winner_name": "Jacksonville Jaguars",
         "winner_color": "#006778",
-        "confidence_pct": 54.7,
+        "confidence_pct": 54.8,
         "opening_confidence_pct": 54.7,
-        "prob_delta_pct": 0.0,
-        "projected_home_margin": 1.3
+        "prob_delta_pct": 0.1,
+        "projected_home_margin": 1.4
       }
     },
     {
       "game_id": "401873158",
       "kickoff_est": "Sat, Jan 02 \u2022 08:00 PM EST",
-      "locked_at_est": "2026-12-29 09:16 AM EST",
+      "locked_at_est": "2026-12-31 06:57 PM EST",
       "venue": "SoFi Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -177,12 +177,12 @@
         "elo": 1557,
         "off_epa": 0.06,
         "def_epa": -0.06,
-        "win_prob": 33.5,
+        "win_prob": 29.5,
         "news": [
-          "Isaiah World (OT) \u2014 Out (Knee - Acl)",
-          "Tre' Harris (WR) \u2014 Questionable (Back)",
-          "RJ Mickens (S) \u2014 Questionable (Shin)",
-          "Teair Tart (DT) \u2014 Questionable (Hamstring)"
+          "Trey Lance (QB) \u2014 Injured Reserve (Groin)",
+          "Brenen Thompson (WR) \u2014 Injured Reserve (Hamstring)",
+          "Daiyan Henley (LB) \u2014 Out (Knee)",
+          "Alec Ingold (FB) \u2014 Injured Reserve (Shoulder)"
         ]
       },
       "away": {
@@ -196,22 +196,22 @@
         "elo": 1669,
         "off_epa": 0.13,
         "def_epa": -0.08,
-        "win_prob": 66.5,
+        "win_prob": 70.5,
         "news": [
-          "Melvin Smith Jr. (CB) \u2014 Injured Reserve (Hand)",
-          "Tyquan Thornton (WR) \u2014 Injured Reserve (Ankle)",
-          "Felix Anudike-Uzomah (DE) \u2014 Doubtful (Elbow)",
-          "Jadon Canady (CB) \u2014 Questionable (Shoulder)"
+          "Jadon Canady (CB) \u2014 Out (Shoulder)",
+          "Felix Anudike-Uzomah (DE) \u2014 Out (Elbow)",
+          "Xavier Worthy (WR) \u2014 Out (Shoulder)",
+          "Omarr Norman-Lott (DT) \u2014 Out (Knee)"
         ]
       },
       "betting": {
-        "home_spread": 7.0,
-        "over_under": 43.4,
-        "home_ml": 274,
-        "away_ml": -347,
-        "books_sampled": 9,
-        "vig_free_home_pct": 25.6,
-        "model_edge_pct": 7.9
+        "home_spread": 7.4,
+        "over_under": 43.9,
+        "home_ml": 305,
+        "away_ml": -389,
+        "books_sampled": 8,
+        "vig_free_home_pct": 23.7,
+        "model_edge_pct": 5.8
       },
       "weather": {
         "summary": "Climate Controlled (Dome)",
@@ -225,16 +225,16 @@
         "winner": "KC",
         "winner_name": "Kansas City Chiefs",
         "winner_color": "#E31837",
-        "confidence_pct": 66.5,
+        "confidence_pct": 70.5,
         "opening_confidence_pct": 66.5,
-        "prob_delta_pct": 0.0,
-        "projected_home_margin": -4.7
+        "prob_delta_pct": 4.0,
+        "projected_home_margin": -5.9
       }
     },
     {
       "game_id": "401873164",
       "kickoff_est": "Sun, Jan 03 \u2022 01:00 PM EST",
-      "locked_at_est": "2026-12-29 09:16 AM EST",
+      "locked_at_est": "2026-12-31 06:57 PM EST",
       "venue": "Mercedes-Benz Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -250,12 +250,12 @@
         "elo": 1499,
         "off_epa": 0.02,
         "def_epa": 0.01,
-        "win_prob": 51.7,
+        "win_prob": 56.6,
         "news": [
-          "Michael Penix Jr. (QB) \u2014 Injured Reserve (Shoulder - Ac Joint)",
-          "C.J. Henderson (CB) \u2014 Questionable (Ankle)",
-          "Billy Bowman Jr. (CB) \u2014 Questionable (Hamstring)",
-          "Drake London (WR) \u2014 Questionable (Concussion)"
+          "Za'Darius Smith (DE) \u2014 Questionable (Knee)",
+          "Cameron Thomas (DE) \u2014 Questionable (Groin)",
+          "Drake London (WR) \u2014 Questionable (Concussion)",
+          "Kyle Pitts Sr. (TE) \u2014 Questionable (Foot)"
         ]
       },
       "away": {
@@ -269,22 +269,22 @@
         "elo": 1451,
         "off_epa": -0.03,
         "def_epa": 0.02,
-        "win_prob": 48.3,
+        "win_prob": 43.4,
         "news": [
-          "Tyler Shough (QB) \u2014 Out (Shoulder - Ac Joint)",
+          "Tyler Shough (QB) \u2014 Injured Reserve (Shoulder - Ac Joint)",
           "Martin Emerson Jr. (CB) \u2014 Injured Reserve (Shin)",
-          "Barion Brown (WR) \u2014 Doubtful (Knee)",
-          "CJ Donaldson (RB) \u2014 Injured Reserve (Knee)"
+          "Barion Brown (WR) \u2014 Questionable (Knee)",
+          "Audric Estime (RB) \u2014 Questionable (Illness)"
         ]
       },
       "betting": {
-        "home_spread": 3.0,
-        "over_under": 44.8,
-        "home_ml": 137,
-        "away_ml": -163,
+        "home_spread": 1.9,
+        "over_under": 45.2,
+        "home_ml": 113,
+        "away_ml": -135,
         "books_sampled": 9,
-        "vig_free_home_pct": 40.5,
-        "model_edge_pct": 11.2
+        "vig_free_home_pct": 44.9,
+        "model_edge_pct": 11.7
       },
       "weather": {
         "summary": "Climate Controlled (Retractable)",
@@ -298,16 +298,16 @@
         "winner": "ATL",
         "winner_name": "Atlanta Falcons",
         "winner_color": "#A71930",
-        "confidence_pct": 51.7,
+        "confidence_pct": 56.6,
         "opening_confidence_pct": 51.7,
-        "prob_delta_pct": 0.0,
-        "projected_home_margin": 0.5
+        "prob_delta_pct": 4.9,
+        "projected_home_margin": 1.9
       }
     },
     {
       "game_id": "401873162",
       "kickoff_est": "Sun, Jan 03 \u2022 01:00 PM EST",
-      "locked_at_est": "2026-12-29 09:16 AM EST",
+      "locked_at_est": "2026-12-31 06:57 PM EST",
       "venue": "Huntington Bank Field",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -323,12 +323,12 @@
         "elo": 1496,
         "off_epa": -0.05,
         "def_epa": -0.06,
-        "win_prob": 55.9,
+        "win_prob": 62.6,
         "news": [
-          "Deshaun Watson (QB) \u2014 Injured Reserve (Knee - Acl)",
-          "Maliek Collins (DT) \u2014 Out (Achilles)",
-          "Carson Schwesinger (LB) \u2014 Injured Reserve (Lower Leg)",
-          "Tyson Campbell (CB) \u2014 Questionable (Knee)"
+          "Tytus Howard (OT) \u2014 Questionable (Knee)",
+          "Mekhi Blackmon (CB) \u2014 Questionable (Hamstring)",
+          "Jared Verse (DE) \u2014 Questionable (Knee)",
+          "Denzel Boston (WR) \u2014 Questionable (Hamstring)"
         ]
       },
       "away": {
@@ -342,27 +342,27 @@
         "elo": 1448,
         "off_epa": 0.02,
         "def_epa": 0.01,
-        "win_prob": 44.1,
+        "win_prob": 37.4,
         "news": [
-          "Alec Pierce (WR) \u2014 Injured Reserve (Heel)",
+          "Bernhard Raimann (OT) \u2014 Injured Reserve (Hip - Labrum)",
           "Grover Stewart (DT) \u2014 Injured Reserve (Calf)",
           "CJ Allen (LB) \u2014 Injured Reserve (Hamstring)",
-          "Bernhard Raimann (OT) \u2014 Questionable (Hip)"
+          "Justin Walley (CB) \u2014 Questionable (Concussion)"
         ]
       },
       "betting": {
-        "home_spread": -4.6,
-        "over_under": 40.3,
-        "home_ml": -231,
-        "away_ml": 189,
+        "home_spread": -6.6,
+        "over_under": 41.3,
+        "home_ml": -294,
+        "away_ml": 238,
         "books_sampled": 9,
-        "vig_free_home_pct": 66.9,
-        "model_edge_pct": -11.0
+        "vig_free_home_pct": 71.6,
+        "model_edge_pct": -9.0
       },
       "weather": {
-        "summary": "40\u00b0F \u2022 Wind 6 mph \u2022 Precip 0%",
-        "temp_f": 40,
-        "wind_mph": 6,
+        "summary": "42\u00b0F \u2022 Wind 5 mph \u2022 Precip 0%",
+        "temp_f": 42,
+        "wind_mph": 5,
         "precip_prob": 0,
         "impact_score": 0.0,
         "note": "Clean outdoor conditions; minimal meteorological drag."
@@ -371,16 +371,16 @@
         "winner": "CLE",
         "winner_name": "Cleveland Browns",
         "winner_color": "#311D00",
-        "confidence_pct": 55.9,
+        "confidence_pct": 62.6,
         "opening_confidence_pct": 55.9,
-        "prob_delta_pct": 0.0,
-        "projected_home_margin": 1.7
+        "prob_delta_pct": 6.7,
+        "projected_home_margin": 3.6
       }
     },
     {
       "game_id": "401873165",
       "kickoff_est": "Sun, Jan 03 \u2022 01:00 PM EST",
-      "locked_at_est": "2026-12-29 09:16 AM EST",
+      "locked_at_est": "2026-12-31 06:57 PM EST",
       "venue": "AT&T Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -396,12 +396,12 @@
         "elo": 1508,
         "off_epa": 0.03,
         "def_epa": 0.01,
-        "win_prob": 62.3,
+        "win_prob": 61.3,
         "news": [
-          "Shavon Revel Jr. (CB) \u2014 Out (Ankle)",
-          "Luke Schoonmaker (TE) \u2014 Out (Ankle)",
-          "CeeDee Lamb (WR) \u2014 Questionable (Concussion)",
-          "Otito Ogbonnia (DT) \u2014 Questionable (Ankle)"
+          "Shavon Revel Jr. (CB) \u2014 Injured Reserve (Ankle)",
+          "Jonathan Mingo (WR) \u2014 Injured Reserve (Ankle)",
+          "Luke Schoonmaker (TE) \u2014 Injured Reserve (Ankle)",
+          "Ameer Speed (CB) \u2014 Questionable (Knee)"
         ]
       },
       "away": {
@@ -415,22 +415,22 @@
         "elo": 1423,
         "off_epa": -0.09,
         "def_epa": 0.04,
-        "win_prob": 37.7,
+        "win_prob": 38.7,
         "news": [
-          "J.J. McCarthy (QB) \u2014 Questionable (Thumb)",
-          "Paulson Adebo (CB) \u2014 Questionable (Shoulder)",
+          "Greg Newsome II (CB) \u2014 Injured Reserve (Ankle)",
           "Deonte Banks (CB) \u2014 Questionable (Concussion)",
-          "Darnell Mooney (WR) \u2014 Questionable (Knee)"
+          "Darnell Mooney (WR) \u2014 Questionable (Knee)",
+          "Elijah Campbell (S) \u2014 Questionable (Calf)"
         ]
       },
       "betting": {
-        "home_spread": -3.0,
-        "over_under": 53.2,
-        "home_ml": -161,
-        "away_ml": 134,
-        "books_sampled": 4,
-        "vig_free_home_pct": 59.2,
-        "model_edge_pct": 3.2
+        "home_spread": -2.9,
+        "over_under": 53.5,
+        "home_ml": -157,
+        "away_ml": 132,
+        "books_sampled": 9,
+        "vig_free_home_pct": 58.6,
+        "model_edge_pct": 2.7
       },
       "weather": {
         "summary": "Climate Controlled (Retractable)",
@@ -444,16 +444,16 @@
         "winner": "DAL",
         "winner_name": "Dallas Cowboys",
         "winner_color": "#003594",
-        "confidence_pct": 62.3,
+        "confidence_pct": 61.3,
         "opening_confidence_pct": 62.3,
-        "prob_delta_pct": 0.0,
-        "projected_home_margin": 3.5
+        "prob_delta_pct": -1.0,
+        "projected_home_margin": 3.2
       }
     },
     {
       "game_id": "401873166",
       "kickoff_est": "Sun, Jan 03 \u2022 01:00 PM EST",
-      "locked_at_est": "2026-12-29 09:16 AM EST",
+      "locked_at_est": "2026-12-31 06:57 PM EST",
       "venue": "Nissan Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -469,12 +469,12 @@
         "elo": 1413,
         "off_epa": -0.07,
         "def_epa": 0.03,
-        "win_prob": 39.7,
+        "win_prob": 35.5,
         "news": [
-          "Truman Jones (DE) \u2014 Questionable (Hamstring)",
-          "John Franklin-Myers (DE) \u2014 Questionable (Concussion)",
-          "Cor'Dale Flott (CB) \u2014 Questionable (Concussion)",
-          "Alontae Taylor (CB) \u2014 Questionable (Concussion)"
+          "Alontae Taylor (CB) \u2014 Injured Reserve (Knee)",
+          "David Martin-Robinson (TE) \u2014 Injured Reserve (Thumb)",
+          "Carnell Tate (WR) \u2014 Questionable (Ankle)",
+          "Kevin Winston Jr. (S) \u2014 Questionable (Hamstring)"
         ]
       },
       "away": {
@@ -488,28 +488,28 @@
         "elo": 1566,
         "off_epa": 0.03,
         "def_epa": -0.09,
-        "win_prob": 60.3,
+        "win_prob": 64.5,
         "news": [
           "Mason Rudolph (QB) \u2014 Out (Hamstring)",
-          "Sean Murphy-Bunting (CB) \u2014 Injured Reserve (Quadriceps)",
-          "Donte Kent (CB) \u2014 Out (Knee - Acl)",
-          "Jamel Dean (CB) \u2014 Questionable (Quadriceps)"
+          "Wire: Steelers' playoff hopes rest on rookie QB Drew Allar starting with trip to Tennessee",
+          "Pat Freiermuth (TE) \u2014 Questionable (Knee)",
+          "Robert Tonyan (TE) \u2014 Questionable (Hip)"
         ]
       },
       "betting": {
-        "home_spread": 1.5,
-        "over_under": 37.7,
-        "home_ml": 106,
-        "away_ml": -126,
+        "home_spread": 2.4,
+        "over_under": 38.3,
+        "home_ml": 122,
+        "away_ml": -145,
         "books_sampled": 9,
-        "vig_free_home_pct": 46.6,
-        "model_edge_pct": -6.9
+        "vig_free_home_pct": 43.2,
+        "model_edge_pct": -7.7
       },
       "weather": {
-        "summary": "59\u00b0F \u2022 Wind 3 mph \u2022 Precip 5%",
-        "temp_f": 59,
-        "wind_mph": 3,
-        "precip_prob": 5,
+        "summary": "52\u00b0F \u2022 Wind 7 mph \u2022 Precip 12%",
+        "temp_f": 52,
+        "wind_mph": 7,
+        "precip_prob": 12,
         "impact_score": 0.0,
         "note": "Clean outdoor conditions; minimal meteorological drag."
       },
@@ -517,16 +517,16 @@
         "winner": "PIT",
         "winner_name": "Pittsburgh Steelers",
         "winner_color": "#FFB612",
-        "confidence_pct": 60.3,
+        "confidence_pct": 64.5,
         "opening_confidence_pct": 60.3,
-        "prob_delta_pct": 0.0,
-        "projected_home_margin": -2.9
+        "prob_delta_pct": 4.2,
+        "projected_home_margin": -4.1
       }
     },
     {
       "game_id": "401873161",
       "kickoff_est": "Sun, Jan 03 \u2022 01:00 PM EST",
-      "locked_at_est": "2026-12-29 09:16 AM EST",
+      "locked_at_est": "2026-12-31 06:57 PM EST",
       "venue": "Hard Rock Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -542,12 +542,12 @@
         "elo": 1473,
         "off_epa": 0.05,
         "def_epa": 0.0,
-        "win_prob": 15.5,
+        "win_prob": 14.6,
         "news": [
-          "Malik Willis (QB) \u2014 Out (Groin)",
-          "JuJu Brents (CB) \u2014 Questionable (Knee)",
-          "Jalen Reagor (WR) \u2014 Questionable (Groin)",
-          "Zayne Anderson (S) \u2014 Questionable (Neck)"
+          "Malik Willis (QB) \u2014 Injured Reserve (Abdomen)",
+          "Jaylin Simpson (S) \u2014 Injured Reserve (Knee)",
+          "Jarrett Kingston (OT) \u2014 Questionable (Knee)",
+          "Michael Taaffe (S) \u2014 Questionable (Elbow)"
         ]
       },
       "away": {
@@ -561,28 +561,28 @@
         "elo": 1712,
         "off_epa": 0.16,
         "def_epa": -0.05,
-        "win_prob": 84.5,
+        "win_prob": 85.4,
         "news": [
-          "Zane Durant (DT) \u2014 Injured Reserve (Neck)",
-          "Landon Jackson (DE) \u2014 Questionable (Concussion)",
           "DJ Moore (WR) \u2014 Questionable (Knee)",
-          "Keleki Latu (TE) \u2014 Questionable (Thumb)"
+          "DeWayne Carter (DT) \u2014 Questionable (Calf)",
+          "Dalton Kincaid (TE) \u2014 Questionable (Hip)",
+          "Dawson Knox (TE) \u2014 Questionable (Ankle)"
         ]
       },
       "betting": {
-        "home_spread": 17.0,
-        "over_under": 43.7,
-        "home_ml": 966,
-        "away_ml": -1799,
+        "home_spread": 16.3,
+        "over_under": 43.9,
+        "home_ml": 924,
+        "away_ml": -1680,
         "books_sampled": 9,
-        "vig_free_home_pct": 9.0,
-        "model_edge_pct": 6.5
+        "vig_free_home_pct": 9.4,
+        "model_edge_pct": 5.2
       },
       "weather": {
-        "summary": "75\u00b0F \u2022 Wind 10 mph \u2022 Precip 3%",
-        "temp_f": 75,
-        "wind_mph": 10,
-        "precip_prob": 3,
+        "summary": "73\u00b0F \u2022 Wind 9 mph \u2022 Precip 0%",
+        "temp_f": 73,
+        "wind_mph": 9,
+        "precip_prob": 0,
         "impact_score": 0.0,
         "note": "Clean outdoor conditions; minimal meteorological drag."
       },
@@ -590,16 +590,16 @@
         "winner": "BUF",
         "winner_name": "Buffalo Bills",
         "winner_color": "#00338D",
-        "confidence_pct": 84.5,
+        "confidence_pct": 85.4,
         "opening_confidence_pct": 84.5,
-        "prob_delta_pct": 0.0,
-        "projected_home_margin": -9.8
+        "prob_delta_pct": 0.9,
+        "projected_home_margin": -10.1
       }
     },
     {
       "game_id": "401873163",
       "kickoff_est": "Sun, Jan 03 \u2022 01:00 PM EST",
-      "locked_at_est": "2026-12-29 09:16 AM EST",
+      "locked_at_est": "2026-12-31 06:57 PM EST",
       "venue": "MetLife Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -615,12 +615,12 @@
         "elo": 1497,
         "off_epa": -0.04,
         "def_epa": -0.03,
-        "win_prob": 31.9,
+        "win_prob": 31.2,
         "news": [
+          "Blake Freeland (OT) \u2014 Injured Reserve (Back)",
           "Tyler Baron (DE) \u2014 Out (Knee)",
           "Geno Smith (QB) \u2014 Questionable (Knee - Mcl)",
-          "Jordan Meredith (C) \u2014 Injured Reserve (Knee)",
-          "Dylan Parham (G) \u2014 Doubtful (Knee)"
+          "Jordan Meredith (C) \u2014 Injured Reserve (Knee)"
         ]
       },
       "away": {
@@ -634,28 +634,28 @@
         "elo": 1594,
         "off_epa": 0.08,
         "def_epa": -0.09,
-        "win_prob": 68.1,
+        "win_prob": 68.8,
         "news": [
           "Josh Oliver (TE) \u2014 Injured Reserve (Biceps)",
-          "Gavin Bartholomew (TE) \u2014 Injured Reserve (Knee - Mcl)",
-          "Andrew Van Ginkel (LB) \u2014 Injured Reserve (Shoulder)",
-          "James Pierre (CB) \u2014 Questionable (Concussion)"
+          "Christian Darrisaw (OT) \u2014 Questionable (Ankle)",
+          "James Pierre (CB) \u2014 Questionable (Concussion)",
+          "Tyrion Ingram-Dawkins (DE) \u2014 Questionable (Ankle)"
         ]
       },
       "betting": {
-        "home_spread": 4.5,
-        "over_under": 37.5,
-        "home_ml": 181,
-        "away_ml": -219,
+        "home_spread": 4.0,
+        "over_under": 38.3,
+        "home_ml": 169,
+        "away_ml": -202,
         "books_sampled": 9,
-        "vig_free_home_pct": 34.2,
-        "model_edge_pct": -2.2
+        "vig_free_home_pct": 35.7,
+        "model_edge_pct": -4.6
       },
       "weather": {
-        "summary": "42\u00b0F \u2022 Wind 9 mph \u2022 Precip 9%",
+        "summary": "42\u00b0F \u2022 Wind 12 mph \u2022 Precip 0%",
         "temp_f": 42,
-        "wind_mph": 9,
-        "precip_prob": 9,
+        "wind_mph": 12,
+        "precip_prob": 0,
         "impact_score": 0.0,
         "note": "Clean outdoor conditions; minimal meteorological drag."
       },
@@ -663,16 +663,16 @@
         "winner": "MIN",
         "winner_name": "Minnesota Vikings",
         "winner_color": "#4F2683",
-        "confidence_pct": 68.1,
+        "confidence_pct": 68.8,
         "opening_confidence_pct": 68.1,
-        "prob_delta_pct": 0.0,
-        "projected_home_margin": -5.1
+        "prob_delta_pct": 0.7,
+        "projected_home_margin": -5.4
       }
     },
     {
       "game_id": "401873159",
       "kickoff_est": "Sun, Jan 03 \u2022 01:00 PM EST",
-      "locked_at_est": "2026-12-29 09:16 AM EST",
+      "locked_at_est": "2026-12-31 06:57 PM EST",
       "venue": "Raymond James Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -688,11 +688,11 @@
         "elo": 1567,
         "off_epa": 0.08,
         "def_epa": 0.01,
-        "win_prob": 44.7,
+        "win_prob": 48.2,
         "news": [
-          "Josiah Trotter (LB) \u2014 Out (Knee - Acl)",
+          "Antoine Winfield Jr. (S) \u2014 Injured Reserve (Ankle)",
           "Bucky Irving (RB) \u2014 Out (Personal)",
-          "Kenny Gainwell (RB) \u2014 Injured Reserve (Shoulder)",
+          "Josiah Trotter (LB) \u2014 Injured Reserve (Knee - Acl)",
           "Jacob Parrish (CB) \u2014 Questionable (Concussion)"
         ]
       },
@@ -707,27 +707,27 @@
         "elo": 1549,
         "off_epa": 0.07,
         "def_epa": 0.0,
-        "win_prob": 55.3,
+        "win_prob": 51.8,
         "news": [
+          "Stetson Bennett IV (QB) \u2014 Suspension (Not Specified)",
           "Davante Adams (WR) \u2014 Injured Reserve (Hamstring)",
           "Omar Speights (LB) \u2014 Doubtful (Knee - Mcl)",
-          "David Quessenberry (OT) \u2014 Questionable (Shin)",
-          "Emmanuel Forbes Jr. (CB) \u2014 Questionable (Elbow)"
+          "Myles Garrett (DE) \u2014 Questionable (Knee)"
         ]
       },
       "betting": {
-        "home_spread": 3.9,
-        "over_under": 40.4,
-        "home_ml": 167,
-        "away_ml": -199,
+        "home_spread": 4.0,
+        "over_under": 40.2,
+        "home_ml": 168,
+        "away_ml": -200,
         "books_sampled": 9,
-        "vig_free_home_pct": 36.0,
-        "model_edge_pct": 8.6
+        "vig_free_home_pct": 35.9,
+        "model_edge_pct": 12.3
       },
       "weather": {
-        "summary": "70\u00b0F \u2022 Wind 4 mph \u2022 Precip 0%",
-        "temp_f": 70,
-        "wind_mph": 4,
+        "summary": "68\u00b0F \u2022 Wind 8 mph \u2022 Precip 0%",
+        "temp_f": 68,
+        "wind_mph": 8,
         "precip_prob": 0,
         "impact_score": 0.0,
         "note": "Clean outdoor conditions; minimal meteorological drag."
@@ -736,16 +736,16 @@
         "winner": "LAR",
         "winner_name": "Los Angeles Rams",
         "winner_color": "#003594",
-        "confidence_pct": 55.3,
+        "confidence_pct": 51.8,
         "opening_confidence_pct": 55.3,
-        "prob_delta_pct": 0.0,
-        "projected_home_margin": -1.5
+        "prob_delta_pct": -3.5,
+        "projected_home_margin": -0.5
       }
     },
     {
       "game_id": "401873167",
       "kickoff_est": "Sun, Jan 03 \u2022 01:00 PM EST",
-      "locked_at_est": "2026-12-29 09:16 AM EST",
+      "locked_at_est": "2026-12-31 06:57 PM EST",
       "venue": "Bank of America Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -761,12 +761,12 @@
         "elo": 1502,
         "off_epa": -0.07,
         "def_epa": 0.06,
-        "win_prob": 34.8,
+        "win_prob": 32.8,
         "news": [
           "Jaycee Horn (CB) \u2014 Injured Reserve (Quadriceps)",
           "Damien Lewis (G) \u2014 Doubtful (Knee - Mcl)",
-          "Ikem Ekwonu (OT) \u2014 Questionable (Knee)",
-          "Darren Waller (TE) \u2014 Questionable (Knee)"
+          "Darren Waller (TE) \u2014 Questionable (Knee)",
+          "Patrick Jones II (LB) \u2014 Questionable (Ankle)"
         ]
       },
       "away": {
@@ -780,27 +780,27 @@
         "elo": 1587,
         "off_epa": 0.05,
         "def_epa": -0.02,
-        "win_prob": 65.2,
+        "win_prob": 67.2,
         "news": [
-          "Julian Neal (CB) \u2014 Injured Reserve (Hamstring)",
           "George Holani (RB) \u2014 Injured Reserve (Knee - Mcl)",
-          "Josh Jobe (CB) \u2014 Questionable (Knee - Mcl)",
-          "Irv Charles (WR) \u2014 Questionable (Ribs)"
+          "Abraham Lucas (OT) \u2014 Questionable (Knee)",
+          "DeMarcus Lawrence (LB) \u2014 Questionable (Shoulder)",
+          "Derick Hall (LB) \u2014 Questionable (Shoulder)"
         ]
       },
       "betting": {
-        "home_spread": 3.1,
-        "over_under": 45.3,
-        "home_ml": 150,
-        "away_ml": -178,
+        "home_spread": 3.8,
+        "over_under": 45.4,
+        "home_ml": 169,
+        "away_ml": -203,
         "books_sampled": 9,
-        "vig_free_home_pct": 38.5,
-        "model_edge_pct": -3.7
+        "vig_free_home_pct": 35.7,
+        "model_edge_pct": -2.9
       },
       "weather": {
-        "summary": "58\u00b0F \u2022 Wind 4 mph \u2022 Precip 0%",
-        "temp_f": 58,
-        "wind_mph": 4,
+        "summary": "47\u00b0F \u2022 Wind 5 mph \u2022 Precip 0%",
+        "temp_f": 47,
+        "wind_mph": 5,
         "precip_prob": 0,
         "impact_score": 0.0,
         "note": "Clean outdoor conditions; minimal meteorological drag."
@@ -809,16 +809,16 @@
         "winner": "SEA",
         "winner_name": "Seattle Seahawks",
         "winner_color": "#002244",
-        "confidence_pct": 65.2,
+        "confidence_pct": 67.2,
         "opening_confidence_pct": 65.2,
-        "prob_delta_pct": 0.0,
-        "projected_home_margin": -4.3
+        "prob_delta_pct": 2.0,
+        "projected_home_margin": -4.9
       }
     },
     {
       "game_id": "401873168",
       "kickoff_est": "Sun, Jan 03 \u2022 04:05 PM EST",
-      "locked_at_est": "2026-12-29 09:16 AM EST",
+      "locked_at_est": "2026-12-31 06:57 PM EST",
       "venue": "State Farm Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -834,12 +834,12 @@
         "elo": 1459,
         "off_epa": -0.01,
         "def_epa": 0.03,
-        "win_prob": 46.6,
+        "win_prob": 47.4,
         "news": [
-          "Kedon Slovis (QB) \u2014 Questionable (Abdomen)",
-          "Jon Gaines II (G) \u2014 Out (Ankle)",
-          "Wydett Williams Jr. (S) \u2014 Questionable (Knee)",
-          "Karson Sharar (LB) \u2014 Questionable (Concussion)"
+          "Kedon Slovis (QB) \u2014 Questionable (Chest)",
+          "Jedrick Wills Jr. (OT) \u2014 Questionable (Foot)",
+          "Andrew Wingard (S) \u2014 Questionable (Back)",
+          "Trey McBride (TE) \u2014 Questionable (Knee)"
         ]
       },
       "away": {
@@ -853,22 +853,22 @@
         "elo": 1406,
         "off_epa": -0.08,
         "def_epa": 0.03,
-        "win_prob": 53.4,
+        "win_prob": 52.6,
         "news": [
-          "Tyler Linderbaum (C) \u2014 Out (Biceps)",
+          "Tyler Linderbaum (C) \u2014 Injured Reserve (Biceps)",
           "Maxx Crosby (DE) \u2014 Questionable (Shoulder)",
-          "Jeremy Chinn (S) \u2014 Questionable (Back)",
-          "Michael Mayer (TE) \u2014 Questionable (Knee)"
+          "Folorunso Fatukasi (DT) \u2014 Questionable (Toe)",
+          "Ian Thomas (TE) \u2014 Questionable (Concussion)"
         ]
       },
       "betting": {
-        "home_spread": 5.6,
-        "over_under": 46.7,
-        "home_ml": 210,
-        "away_ml": -256,
+        "home_spread": 4.9,
+        "over_under": 46.6,
+        "home_ml": 202,
+        "away_ml": -245,
         "books_sampled": 9,
-        "vig_free_home_pct": 31.0,
-        "model_edge_pct": 15.7
+        "vig_free_home_pct": 31.8,
+        "model_edge_pct": 15.6
       },
       "weather": {
         "summary": "Climate Controlled (Retractable)",
@@ -882,16 +882,16 @@
         "winner": "LV",
         "winner_name": "Las Vegas Raiders",
         "winner_color": "#000000",
-        "confidence_pct": 53.4,
+        "confidence_pct": 52.6,
         "opening_confidence_pct": 53.4,
-        "prob_delta_pct": 0.0,
-        "projected_home_margin": -1.0
+        "prob_delta_pct": -0.8,
+        "projected_home_margin": -0.7
       }
     },
     {
       "game_id": "401873169",
       "kickoff_est": "Sun, Jan 03 \u2022 04:25 PM EST",
-      "locked_at_est": "2026-12-29 09:16 AM EST",
+      "locked_at_est": "2026-12-31 06:57 PM EST",
       "venue": "Soldier Field",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -907,12 +907,12 @@
         "elo": 1591,
         "off_epa": 0.01,
         "def_epa": -0.04,
-        "win_prob": 44.5,
+        "win_prob": 46.7,
         "news": [
-          "Kyler Gordon (CB) \u2014 Doubtful (Hamstring)",
-          "Kyle Monangai (RB) \u2014 Doubtful (Knee - Mcl)",
+          "Cam Lewis (CB) \u2014 Questionable (Illness)",
           "Clark Phillips III (CB) \u2014 Questionable (Knee)",
-          "Buddy Johnson (LB) \u2014 Questionable (Hamstring)"
+          "Garrett Bradbury (C) \u2014 Questionable (Elbow)",
+          "Sam Roush (TE) \u2014 Questionable (Abdomen)"
         ]
       },
       "away": {
@@ -926,28 +926,28 @@
         "elo": 1706,
         "off_epa": 0.17,
         "def_epa": -0.06,
-        "win_prob": 55.5,
+        "win_prob": 53.3,
         "news": [
-          "Blake Miller (OT) \u2014 Doubtful (Knee)",
-          "Wire: Amon-Ra St. Brown talks about playing through a broken rib in Lions' win",
+          "Malcolm Rodriguez (LB) \u2014 Injured Reserve (Ankle)",
           "Brian Branch (S) \u2014 Questionable (Concussion)",
-          "Tyler Lacy (DT) \u2014 Questionable (Finger)"
+          "DJ Wonnum (LB) \u2014 Questionable (Back)",
+          "Jahmyr Gibbs (RB) \u2014 Questionable (Ankle)"
         ]
       },
       "betting": {
-        "home_spread": -4.1,
-        "over_under": 50.5,
-        "home_ml": -213,
-        "away_ml": 174,
-        "books_sampled": 4,
-        "vig_free_home_pct": 65.1,
-        "model_edge_pct": -20.6
+        "home_spread": -5.5,
+        "over_under": 49.3,
+        "home_ml": -252,
+        "away_ml": 207,
+        "books_sampled": 9,
+        "vig_free_home_pct": 68.7,
+        "model_edge_pct": -22.0
       },
       "weather": {
-        "summary": "41\u00b0F \u2022 Wind 10 mph \u2022 Precip 6%",
-        "temp_f": 41,
-        "wind_mph": 10,
-        "precip_prob": 6,
+        "summary": "43\u00b0F \u2022 Wind 11 mph \u2022 Precip 1%",
+        "temp_f": 43,
+        "wind_mph": 11,
+        "precip_prob": 1,
         "impact_score": 0.0,
         "note": "Clean outdoor conditions; minimal meteorological drag."
       },
@@ -955,16 +955,16 @@
         "winner": "DET",
         "winner_name": "Detroit Lions",
         "winner_color": "#0076B6",
-        "confidence_pct": 55.5,
+        "confidence_pct": 53.3,
         "opening_confidence_pct": 55.5,
-        "prob_delta_pct": 0.0,
-        "projected_home_margin": -1.6
+        "prob_delta_pct": -2.2,
+        "projected_home_margin": -0.9
       }
     },
     {
       "game_id": "401873170",
       "kickoff_est": "Sun, Jan 03 \u2022 04:25 PM EST",
-      "locked_at_est": "2026-12-29 09:16 AM EST",
+      "locked_at_est": "2026-12-31 06:57 PM EST",
       "venue": "Levi's Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -980,12 +980,12 @@
         "elo": 1693,
         "off_epa": 0.12,
         "def_epa": -0.05,
-        "win_prob": 70.2,
+        "win_prob": 70.6,
         "news": [
-          "Romello Height (DE) \u2014 Out (Knee - Mcl)",
-          "Mykel Williams (DE) \u2014 Questionable (Concussion)",
-          "Deommodore Lenoir (CB) \u2014 Questionable (Knee - Mcl)",
-          "Deebo Samuel Sr. (WR) \u2014 Questionable (Shoulder)"
+          "Christian McCaffrey (RB) \u2014 Doubtful (Abdomen)",
+          "Wire: Sources: 49ers expected to be without Christian McCaffrey (kidney) vs. Eagles",
+          "Renardo Green (CB) \u2014 Questionable (Knee)",
+          "Upton Stout (CB) \u2014 Questionable (Shoulder)"
         ]
       },
       "away": {
@@ -999,45 +999,45 @@
         "elo": 1567,
         "off_epa": 0.13,
         "def_epa": -0.08,
-        "win_prob": 29.8,
+        "win_prob": 29.4,
         "news": [
-          "Jeremiah Trotter Jr. (LB) \u2014 Doubtful (Knee)",
-          "Riq Woolen (CB) \u2014 Questionable (Quadriceps)",
-          "Jonathan Jones (CB) \u2014 Questionable (Ankle)",
+          "Marcus Epps (S) \u2014 Injured Reserve (Shoulder)",
+          "Wire: Sources: 49ers expected to be without Christian McCaffrey (kidney) vs. Eagles",
+          "DeVonta Smith (WR) \u2014 Questionable (Calf)",
           "Darius Cooper (WR) \u2014 Questionable (Knee)"
         ]
       },
       "betting": {
-        "home_spread": -17.1,
-        "over_under": 41.2,
-        "home_ml": -1782,
-        "away_ml": 946,
-        "books_sampled": 9,
-        "vig_free_home_pct": 90.8,
-        "model_edge_pct": -20.7
+        "home_spread": -16.1,
+        "over_under": 39.3,
+        "home_ml": -1623,
+        "away_ml": 901,
+        "books_sampled": 8,
+        "vig_free_home_pct": 90.4,
+        "model_edge_pct": -19.8
       },
       "weather": {
-        "summary": "51\u00b0F \u2022 Wind 13 mph \u2022 Precip 89%",
+        "summary": "51\u00b0F \u2022 Wind 6 mph \u2022 Precip 64%",
         "temp_f": 51,
-        "wind_mph": 13,
-        "precip_prob": 89,
+        "wind_mph": 6,
+        "precip_prob": 64,
         "impact_score": -0.025,
-        "note": "Elevated precipitation risk (89%)"
+        "note": "Elevated precipitation risk (64%)"
       },
       "prediction": {
         "winner": "SF",
         "winner_name": "San Francisco 49ers",
         "winner_color": "#AA0000",
-        "confidence_pct": 70.2,
+        "confidence_pct": 70.6,
         "opening_confidence_pct": 70.2,
-        "prob_delta_pct": 0.0,
-        "projected_home_margin": 5.7
+        "prob_delta_pct": 0.4,
+        "projected_home_margin": 5.9
       }
     },
     {
       "game_id": "401873157",
       "kickoff_est": "Sun, Jan 03 \u2022 08:20 PM EST",
-      "locked_at_est": "2026-12-29 09:16 AM EST",
+      "locked_at_est": "2026-12-31 06:57 PM EST",
       "venue": "Gillette Stadium",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -1053,12 +1053,12 @@
         "elo": 1485,
         "off_epa": -0.06,
         "def_epa": 0.02,
-        "win_prob": 33.6,
+        "win_prob": 38.8,
         "news": [
-          "Drake Maye (QB) \u2014 Out (Lower Leg)",
           "TreVeyon Henderson (RB) \u2014 Injured Reserve (Illness)",
-          "Cory Durden (DT) \u2014 Questionable (Chest)",
-          "Darius Muasau (LB) \u2014 Questionable (Shoulder)"
+          "Kyle Williams (WR) \u2014 Questionable (Knee)",
+          "Eric Gregory (DT) \u2014 Questionable (Ankle)",
+          "Cory Durden (DT) \u2014 Questionable (Illness)"
         ]
       },
       "away": {
@@ -1072,45 +1072,45 @@
         "elo": 1571,
         "off_epa": 0.03,
         "def_epa": -0.08,
-        "win_prob": 66.4,
+        "win_prob": 61.2,
         "news": [
+          "Frank Crum (OT) \u2014 Injured Reserve (Knee)",
           "Sai'vion Jones (DE) \u2014 Injured Reserve (Hamstring)",
-          "Alex Singleton (LB) \u2014 Out (Ankle)",
-          "Caleb Lohner (TE) \u2014 Injured Reserve (Foot)",
-          "Riley Moss (CB) \u2014 Questionable (Migraine)"
+          "Jonah Elliss (LB) \u2014 Injured Reserve (Ankle)",
+          "Nick Gargiulo (G) \u2014 Out (Knee - Acl)"
         ]
       },
       "betting": {
-        "home_spread": 3.0,
-        "over_under": 38.3,
-        "home_ml": 138,
-        "away_ml": -164,
+        "home_spread": 2.5,
+        "over_under": 38.6,
+        "home_ml": 124,
+        "away_ml": -146,
         "books_sampled": 9,
-        "vig_free_home_pct": 40.3,
-        "model_edge_pct": -6.7
+        "vig_free_home_pct": 43.0,
+        "model_edge_pct": -4.2
       },
       "weather": {
-        "summary": "28\u00b0F \u2022 Wind 7 mph \u2022 Precip 7%",
-        "temp_f": 28,
-        "wind_mph": 7,
-        "precip_prob": 7,
-        "impact_score": -0.015,
-        "note": "Sub-freezing turf/ball handling (28\u00b0F)"
+        "summary": "29\u00b0F \u2022 Wind 5 mph \u2022 Precip 0%",
+        "temp_f": 29,
+        "wind_mph": 5,
+        "precip_prob": 0,
+        "impact_score": 0.0,
+        "note": "Clean outdoor conditions; minimal meteorological drag."
       },
       "prediction": {
         "winner": "DEN",
         "winner_name": "Denver Broncos",
         "winner_color": "#FB4F14",
-        "confidence_pct": 66.4,
+        "confidence_pct": 61.2,
         "opening_confidence_pct": 66.4,
-        "prob_delta_pct": 0.0,
-        "projected_home_margin": -4.7
+        "prob_delta_pct": -5.2,
+        "projected_home_margin": -3.2
       }
     },
     {
       "game_id": "401873171",
       "kickoff_est": "Mon, Jan 04 \u2022 08:15 PM EST",
-      "locked_at_est": "2026-12-29 09:16 AM EST",
+      "locked_at_est": "2026-12-31 06:57 PM EST",
       "venue": "Lambeau Field",
       "status": "PRE-GAME PROJECTION",
       "is_completed": false,
@@ -1126,10 +1126,10 @@
         "elo": 1627,
         "off_epa": 0.1,
         "def_epa": -0.04,
-        "win_prob": 59.2,
+        "win_prob": 60.5,
         "news": [
-          "Collin Oliver (DE) \u2014 Injured Reserve (Calf)",
-          "Karl Brooks (DT) \u2014 Injured Reserve (Knee)",
+          "Aaron Banks (G) \u2014 Injured Reserve (Knee)",
+          "Wire: Packers' Franklin hasn't heard from Monangai since reaching out",
           "Kamal Hadden (CB) \u2014 Questionable (Hamstring)",
           "Brandon Cisse (CB) \u2014 Questionable (Ankle)"
         ]
@@ -1145,39 +1145,39 @@
         "elo": 1535,
         "off_epa": 0.05,
         "def_epa": -0.05,
-        "win_prob": 40.8,
+        "win_prob": 39.5,
         "news": [
+          "Logan Hall (DE) \u2014 Questionable (Knee)",
           "Tank Dell (WR) \u2014 Questionable (Abdomen)",
-          "Tommy Togiai (DT) \u2014 Questionable (Hip)",
-          "Henry To'oTo'o (LB) \u2014 Questionable (Hand)",
-          "Marlin Klein (TE) \u2014 Questionable (Concussion)"
+          "Nikko Remigio (WR) \u2014 Questionable (Concussion)",
+          "Christian Barmore (DT) \u2014 Questionable (Knee)"
         ]
       },
       "betting": {
-        "home_spread": -3.5,
-        "over_under": 42.3,
-        "home_ml": -192,
-        "away_ml": 162,
+        "home_spread": -3.6,
+        "over_under": 41.2,
+        "home_ml": -187,
+        "away_ml": 157,
         "books_sampled": 9,
-        "vig_free_home_pct": 63.2,
-        "model_edge_pct": -4.0
+        "vig_free_home_pct": 62.6,
+        "model_edge_pct": -2.1
       },
       "weather": {
-        "summary": "33\u00b0F \u2022 Wind 16 mph \u2022 Precip 41%",
-        "temp_f": 33,
-        "wind_mph": 16,
-        "precip_prob": 41,
-        "impact_score": -0.008,
-        "note": "High crosswinds (16 mph) compress aDOT & FG accuracy"
+        "summary": "46\u00b0F \u2022 Wind 18 mph \u2022 Precip 36%",
+        "temp_f": 46,
+        "wind_mph": 18,
+        "precip_prob": 36,
+        "impact_score": -0.016,
+        "note": "High crosswinds (18 mph) compress aDOT & FG accuracy"
       },
       "prediction": {
         "winner": "GB",
         "winner_name": "Green Bay Packers",
         "winner_color": "#203731",
-        "confidence_pct": 59.2,
+        "confidence_pct": 60.5,
         "opening_confidence_pct": 59.2,
-        "prob_delta_pct": 0.0,
-        "projected_home_margin": 2.6
+        "prob_delta_pct": 1.3,
+        "projected_home_margin": 3.0
       }
     }
   ]

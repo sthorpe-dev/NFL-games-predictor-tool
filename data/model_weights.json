@@ -1,12 +1,12 @@
 {
   "weights": {
-    "market": 0.4078,
-    "epa": 0.3097,
-    "elo": 0.2825
+    "market": 0.4063,
+    "epa": 0.3073,
+    "elo": 0.2863
   },
   "modifiers": {
-    "news_scale": 0.75,
-    "weather_scale": 0.75
+    "news_scale": 0.7,
+    "weather_scale": 0.7
   },
   "team_elo_offsets": {
     "LAC": 2.85,
@@ -76,5 +76,5 @@
     "401873155"
   ],
   "brier_score": 0.245,
-  "calibration_notes": "Self-calibrated on 31 games (Brier 0.2450) \u2022 Learned Weights: Market 40.8% / EPA 31.0% / Elo 28.2%"
+  "calibration_notes": "Self-calibrated on 31 games (Brier 0.2450) \u2022 Learned Weights: Market 40.6% / EPA 30.7% / Elo 28.6%"
 }
