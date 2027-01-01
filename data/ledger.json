@@ -1,10 +1,10 @@
 {
   "summary": {
     "launch_date_est": "2026-12-15",
-    "correct_predictions": 20,
-    "total_graded": 31,
-    "accuracy_pct": 64.52,
-    "last_graded_est": "2026-12-31 06:57 PM EST"
+    "correct_predictions": 21,
+    "total_graded": 32,
+    "accuracy_pct": 65.62,
+    "last_graded_est": "2027-01-01 10:40 AM EST"
   },
   "picks": {
     "401873124": {
@@ -786,8 +786,8 @@
       "opening_home_prob": 0.5841,
       "opening_locked_at_est": "Tue 09:16 AM",
       "locked_at_est": "2026-12-31 06:57 PM EST",
-      "graded": false,
-      "correct": null,
+      "graded": true,
+      "correct": true,
       "components": {
         "home_abbr": "CIN",
         "away_abbr": "BAL",
@@ -795,7 +795,9 @@
         "epa_home_prob": 0.3489,
         "elo_home_prob": 0.5271,
         "final_home_prob": 0.5941
-      }
+      },
+      "actual_winner": "CIN",
+      "final_score": "BAL 30 - CIN 37"
     },
     "401873160": {
       "game_id": "401873160",
@@ -807,16 +809,16 @@
       "win_prob_pct": 54.8,
       "opening_home_prob": 0.5472,
       "opening_locked_at_est": "Tue 09:16 AM",
-      "locked_at_est": "2026-12-31 06:57 PM EST",
+      "locked_at_est": "2027-01-01 10:40 AM EST",
       "graded": false,
       "correct": null,
       "components": {
         "home_abbr": "JAX",
         "away_abbr": "WAS",
-        "market_home_prob": 0.7254,
+        "market_home_prob": 0.725,
         "epa_home_prob": 0.3256,
         "elo_home_prob": 0.5113,
-        "final_home_prob": 0.5482
+        "final_home_prob": 0.5481
       }
     },
     "401873158": {
@@ -826,19 +828,19 @@
       "week": 17,
       "matchup": "KC @ LAC",
       "predicted_winner": "KC",
-      "win_prob_pct": 70.5,
+      "win_prob_pct": 68.0,
       "opening_home_prob": 0.3354,
       "opening_locked_at_est": "Tue 09:16 AM",
-      "locked_at_est": "2026-12-31 06:57 PM EST",
+      "locked_at_est": "2027-01-01 10:40 AM EST",
       "graded": false,
       "correct": null,
       "components": {
         "home_abbr": "LAC",
         "away_abbr": "KC",
-        "market_home_prob": 0.2369,
+        "market_home_prob": 0.2391,
         "epa_home_prob": 0.3851,
         "elo_home_prob": 0.3439,
-        "final_home_prob": 0.2947
+        "final_home_prob": 0.3199
       }
     },
     "401873164": {
@@ -848,10 +850,10 @@
       "week": 17,
       "matchup": "NO @ ATL",
       "predicted_winner": "ATL",
-      "win_prob_pct": 56.6,
+      "win_prob_pct": 56.3,
       "opening_home_prob": 0.5168,
       "opening_locked_at_est": "Tue 09:16 AM",
-      "locked_at_est": "2026-12-31 06:57 PM EST",
+      "locked_at_est": "2027-01-01 10:40 AM EST",
       "graded": false,
       "correct": null,
       "components": {
@@ -860,7 +862,7 @@
         "market_home_prob": 0.4491,
         "epa_home_prob": 0.5774,
         "elo_home_prob": 0.5679,
-        "final_home_prob": 0.566
+        "final_home_prob": 0.563
       }
     },
     "401873162": {
@@ -870,19 +872,19 @@
       "week": 17,
       "matchup": "IND @ CLE",
       "predicted_winner": "CLE",
-      "win_prob_pct": 62.6,
+      "win_prob_pct": 63.2,
       "opening_home_prob": 0.5587,
       "opening_locked_at_est": "Tue 09:16 AM",
-      "locked_at_est": "2026-12-31 06:57 PM EST",
+      "locked_at_est": "2027-01-01 10:40 AM EST",
       "graded": false,
       "correct": null,
       "components": {
         "home_abbr": "CLE",
         "away_abbr": "IND",
-        "market_home_prob": 0.7163,
+        "market_home_prob": 0.7165,
         "epa_home_prob": 0.5,
         "elo_home_prob": 0.5694,
-        "final_home_prob": 0.6259
+        "final_home_prob": 0.6321
       }
     },
     "401873165": {
@@ -892,19 +894,19 @@
       "week": 17,
       "matchup": "NYG @ DAL",
       "predicted_winner": "DAL",
-      "win_prob_pct": 61.3,
+      "win_prob_pct": 62.1,
       "opening_home_prob": 0.6232,
       "opening_locked_at_est": "Tue 09:16 AM",
-      "locked_at_est": "2026-12-31 06:57 PM EST",
+      "locked_at_est": "2027-01-01 10:40 AM EST",
       "graded": false,
       "correct": null,
       "components": {
         "home_abbr": "DAL",
         "away_abbr": "NYG",
-        "market_home_prob": 0.5863,
+        "market_home_prob": 0.5846,
         "epa_home_prob": 0.6857,
         "elo_home_prob": 0.6189,
-        "final_home_prob": 0.6128
+        "final_home_prob": 0.6209
       }
     },
     "401873166": {
@@ -914,19 +916,19 @@
       "week": 17,
       "matchup": "PIT @ TEN",
       "predicted_winner": "PIT",
-      "win_prob_pct": 64.5,
+      "win_prob_pct": 67.3,
       "opening_home_prob": 0.3974,
       "opening_locked_at_est": "Tue 09:16 AM",
-      "locked_at_est": "2026-12-31 06:57 PM EST",
+      "locked_at_est": "2027-01-01 10:40 AM EST",
       "graded": false,
       "correct": null,
       "components": {
         "home_abbr": "TEN",
         "away_abbr": "PIT",
-        "market_home_prob": 0.4319,
+        "market_home_prob": 0.4323,
         "epa_home_prob": 0.2416,
         "elo_home_prob": 0.2928,
-        "final_home_prob": 0.3546
+        "final_home_prob": 0.3274
       }
     },
     "401873161": {
@@ -936,19 +938,19 @@
       "week": 17,
       "matchup": "BUF @ MIA",
       "predicted_winner": "BUF",
-      "win_prob_pct": 85.4,
+      "win_prob_pct": 85.2,
       "opening_home_prob": 0.1547,
       "opening_locked_at_est": "Tue 09:16 AM",
-      "locked_at_est": "2026-12-31 06:57 PM EST",
+      "locked_at_est": "2027-01-01 10:40 AM EST",
       "graded": false,
       "correct": null,
       "components": {
         "home_abbr": "MIA",
         "away_abbr": "BUF",
-        "market_home_prob": 0.0938,
+        "market_home_prob": 0.0924,
         "epa_home_prob": 0.3032,
         "elo_home_prob": 0.2019,
-        "final_home_prob": 0.1459
+        "final_home_prob": 0.1481
       }
     },
     "401873163": {
@@ -958,19 +960,19 @@
       "week": 17,
       "matchup": "MIN @ NYJ",
       "predicted_winner": "MIN",
-      "win_prob_pct": 68.8,
+      "win_prob_pct": 68.6,
       "opening_home_prob": 0.3194,
       "opening_locked_at_est": "Tue 09:16 AM",
-      "locked_at_est": "2026-12-31 06:57 PM EST",
+      "locked_at_est": "2027-01-01 10:40 AM EST",
       "graded": false,
       "correct": null,
       "components": {
         "home_abbr": "NYJ",
         "away_abbr": "MIN",
-        "market_home_prob": 0.3574,
+        "market_home_prob": 0.3575,
         "epa_home_prob": 0.2817,
         "elo_home_prob": 0.3647,
-        "final_home_prob": 0.3117
+        "final_home_prob": 0.3138
       }
     },
     "401873159": {
@@ -980,19 +982,19 @@
       "week": 17,
       "matchup": "LAR @ TB",
       "predicted_winner": "LAR",
-      "win_prob_pct": 51.8,
+      "win_prob_pct": 52.1,
       "opening_home_prob": 0.4467,
       "opening_locked_at_est": "Tue 09:16 AM",
-      "locked_at_est": "2026-12-31 06:57 PM EST",
+      "locked_at_est": "2027-01-01 10:40 AM EST",
       "graded": false,
       "correct": null,
       "components": {
         "home_abbr": "TB",
         "away_abbr": "LAR",
-        "market_home_prob": 0.3587,
+        "market_home_prob": 0.3568,
         "epa_home_prob": 0.5,
         "elo_home_prob": 0.5257,
-        "final_home_prob": 0.4817
+        "final_home_prob": 0.479
       }
     },
     "401873167": {
@@ -1005,16 +1007,16 @@
       "win_prob_pct": 67.2,
       "opening_home_prob": 0.348,
       "opening_locked_at_est": "Tue 09:16 AM",
-      "locked_at_est": "2026-12-31 06:57 PM EST",
+      "locked_at_est": "2027-01-01 10:40 AM EST",
       "graded": false,
       "correct": null,
       "components": {
         "home_abbr": "CAR",
         "away_abbr": "SEA",
-        "market_home_prob": 0.3572,
+        "market_home_prob": 0.3546,
         "epa_home_prob": 0.2611,
         "elo_home_prob": 0.3789,
-        "final_home_prob": 0.3284
+        "final_home_prob": 0.3281
       }
     },
     "401873168": {
@@ -1024,19 +1026,19 @@
       "week": 17,
       "matchup": "LV @ ARI",
       "predicted_winner": "LV",
-      "win_prob_pct": 52.6,
+      "win_prob_pct": 53.1,
       "opening_home_prob": 0.4664,
       "opening_locked_at_est": "Tue 09:16 AM",
-      "locked_at_est": "2026-12-31 06:57 PM EST",
+      "locked_at_est": "2027-01-01 10:40 AM EST",
       "graded": false,
       "correct": null,
       "components": {
         "home_abbr": "ARI",
         "away_abbr": "LV",
-        "market_home_prob": 0.3179,
+        "market_home_prob": 0.3199,
         "epa_home_prob": 0.59,
         "elo_home_prob": 0.5756,
-        "final_home_prob": 0.4739
+        "final_home_prob": 0.4688
       }
     },
     "401873169": {
@@ -1046,19 +1048,19 @@
       "week": 17,
       "matchup": "DET @ CHI",
       "predicted_winner": "DET",
-      "win_prob_pct": 53.3,
+      "win_prob_pct": 53.4,
       "opening_home_prob": 0.4452,
       "opening_locked_at_est": "Tue 09:16 AM",
-      "locked_at_est": "2026-12-31 06:57 PM EST",
+      "locked_at_est": "2027-01-01 10:40 AM EST",
       "graded": false,
       "correct": null,
       "components": {
         "home_abbr": "CHI",
         "away_abbr": "DET",
-        "market_home_prob": 0.6871,
+        "market_home_prob": 0.6866,
         "epa_home_prob": 0.2817,
         "elo_home_prob": 0.3404,
-        "final_home_prob": 0.4667
+        "final_home_prob": 0.4661
       }
     },
     "401873170": {
@@ -1068,19 +1070,19 @@
       "week": 17,
       "matchup": "PHI @ SF",
       "predicted_winner": "SF",
-      "win_prob_pct": 70.6,
+      "win_prob_pct": 69.5,
       "opening_home_prob": 0.7016,
       "opening_locked_at_est": "Tue 09:16 AM",
-      "locked_at_est": "2026-12-31 06:57 PM EST",
+      "locked_at_est": "2027-01-01 10:40 AM EST",
       "graded": false,
       "correct": null,
       "components": {
         "home_abbr": "SF",
         "away_abbr": "PHI",
-        "market_home_prob": 0.9041,
+        "market_home_prob": 0.9044,
         "epa_home_prob": 0.4482,
         "elo_home_prob": 0.6738,
-        "final_home_prob": 0.7059
+        "final_home_prob": 0.6946
       }
     },
     "401873157": {
@@ -1090,19 +1092,19 @@
       "week": 17,
       "matchup": "DEN @ NE",
       "predicted_winner": "DEN",
-      "win_prob_pct": 61.2,
+      "win_prob_pct": 61.4,
       "opening_home_prob": 0.3364,
       "opening_locked_at_est": "Tue 09:16 AM",
-      "locked_at_est": "2026-12-31 06:57 PM EST",
+      "locked_at_est": "2027-01-01 10:40 AM EST",
       "graded": false,
       "correct": null,
       "components": {
         "home_abbr": "NE",
         "away_abbr": "DEN",
-        "market_home_prob": 0.4296,
+        "market_home_prob": 0.4283,
         "epa_home_prob": 0.2713,
         "elo_home_prob": 0.3788,
-        "final_home_prob": 0.3881
+        "final_home_prob": 0.3863
       }
     },
     "401873171": {
@@ -1112,10 +1114,10 @@
       "week": 17,
       "matchup": "HOU @ GB",
       "predicted_winner": "GB",
-      "win_prob_pct": 60.5,
+      "win_prob_pct": 60.4,
       "opening_home_prob": 0.5923,
       "opening_locked_at_est": "Tue 09:16 AM",
-      "locked_at_est": "2026-12-31 06:57 PM EST",
+      "locked_at_est": "2027-01-01 10:40 AM EST",
       "graded": false,
       "correct": null,
       "components": {
@@ -1124,7 +1126,7 @@
         "market_home_prob": 0.6264,
         "epa_home_prob": 0.5518,
         "elo_home_prob": 0.6294,
-        "final_home_prob": 0.6051
+        "final_home_prob": 0.6043
       }
     }
   }

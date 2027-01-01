@@ -1,12 +1,12 @@
 {
   "weights": {
-    "market": 0.4063,
-    "epa": 0.3073,
-    "elo": 0.2863
+    "market": 0.4062,
+    "epa": 0.3043,
+    "elo": 0.2895
   },
   "modifiers": {
-    "news_scale": 0.7,
-    "weather_scale": 0.7
+    "news_scale": 0.65,
+    "weather_scale": 0.65
   },
   "team_elo_offsets": {
     "LAC": 2.85,
@@ -26,7 +26,7 @@
     "WAS": -0.71,
     "ATL": 3.96,
     "CAR": 28.6,
-    "CIN": -5.73,
+    "CIN": 3.73,
     "HOU": 0.74,
     "JAX": 22.78,
     "ARI": -20.52,
@@ -40,7 +40,7 @@
     "KC": -7.58,
     "NE": 7.44,
     "PIT": -14.96,
-    "BAL": 5.4
+    "BAL": -4.06
   },
   "graded_games_seen": [
     "401873124",
@@ -73,8 +73,9 @@
     "401873152",
     "401873153",
     "401873154",
-    "401873155"
+    "401873155",
+    "401873156"
   ],
-  "brier_score": 0.245,
-  "calibration_notes": "Self-calibrated on 31 games (Brier 0.2450) \u2022 Learned Weights: Market 40.6% / EPA 30.7% / Elo 28.6%"
+  "brier_score": 0.2425,
+  "calibration_notes": "Self-calibrated on 32 games (Brier 0.2425) \u2022 Learned Weights: Market 40.6% / EPA 30.4% / Elo 28.9%"
 }
